@@ -289,7 +289,7 @@ function regForm(pre){return`<form class="reg" data-reg novalidate>
   <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#475569"><span>Mong muốn học mấy buổi mỗi tuần <b class="req" aria-hidden="true">*</b></span><div class="days">${[1,2,3].map(n=>`<label><input type="radio" name="bpt" value="${n}" ${n===1?'checked':''}> ${n} buổi/tuần</label>`).join('')}</div></div>
   <div class="row2"><label class="f"><span>Tên phụ huynh <b class="req" aria-hidden="true">*</b></span><input type="text" name="ph" required></label><label class="f"><span>SĐT / Zalo phụ huynh <b class="req" aria-hidden="true">*</b></span><input type="tel" name="sdt" inputmode="tel" required></label></div>
   <button class="btn btn--primary" type="submit">Tạo phiếu đăng ký</button><p class="err" role="alert"></p>
-  <div class="sent" hidden style="display:flex;flex-direction:column;gap:12px"><p><b>Bước cuối:</b> gửi phiếu này cho gia sư qua Zalo <b>0889 083 645</b>. Gia sư xếp lớp và phản hồi trong buổi tối (20h–23h).</p><div class="msg"></div><div class="btn-row"><button class="btn btn--primary btn--sm" type="button" data-copy>Sao chép phiếu</button><a class="btn btn--ghost btn--sm" href="https://zalo.me/0889083645">Mở Zalo của gia sư</a></div><p class="muted" aria-live="polite" data-copied></p></div>
+  <div class="sent" hidden style="display:flex;flex-direction:column;gap:12px"><p class="sendst" aria-live="polite"><b>Đang gửi phiếu cho trung tâm…</b></p><div class="msg"></div><div class="btn-row"><button class="btn btn--primary btn--sm" type="button" data-copy>Sao chép phiếu</button><a class="btn btn--ghost btn--sm" href="https://zalo.me/0889083645">Mở Zalo của gia sư</a></div><p class="muted" aria-live="polite" data-copied></p></div>
 </form>`}
 
 let lastTest=null;
@@ -482,7 +482,10 @@ Nguyện vọng gia sư: ${v('gs')||'Không yêu cầu'}
 Lịch rảnh:
 ${byDay.map(d=>`- ${d[0]}: ${d[1].join(', ')}`).join('\n')}
 Phụ huynh: ${v('ph')} – ${v('sdt')}`;
-  f.querySelector('.sent').hidden=false;
+  const sent=f.querySelector('.sent'),st=f.querySelector('.sendst');sent.hidden=false;st.innerHTML='<b>Đang gửi phiếu cho trung tâm…</b>';
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+  const payload={hs:v('hs'),lop:v('lop'),kh:kh?kh.title:'Chưa rõ',truong:v('truong'),test:t,bpt,gs:v('gs'),slots:picked.map(p=>p.join('|')),ph:v('ph'),sdt:v('sdt'),ghichu:v('ghichu'),phieu:f.querySelector('.msg').textContent};
+  fetch('https://gia-su-chatbot.trinhvanson0807.workers.dev/dang-ky',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(()=>{st.innerHTML='<b>Đã gửi phiếu cho trung tâm.</b> Gia sư sẽ xếp lớp và gọi hoặc nhắn Zalo cho phụ huynh trong buổi tối (20h–23h). Muốn chắc chắn hơn, phụ huynh có thể gửi thêm phiếu dưới đây qua Zalo <b>0889 083 645</b>.'}).catch(()=>{st.innerHTML='<b>Bước cuối:</b> gửi phiếu này cho gia sư qua Zalo <b>0889 083 645</b>. Gia sư xếp lớp và phản hồi trong buổi tối (20h–23h).'}).finally(()=>{btn.disabled=false});
 });
 route();
 }
