@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GIA SƯ LẬP TRÌNH</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
-<script src="wiki.js"></script><script src="pmeta.js"></script>
+<script src="wiki.js?v=20261129b"></script><script src="pmeta.js?v=20261129b"></script>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: giữ giọng và bố cục web cũ của Gia Sư Lập Trình, thân thiện với học sinh và phụ huynh
@@ -439,7 +439,7 @@ const V={
   <li><h3>Lớp nhỏ, chữa code từng dòng</h3><p>Tối đa 6 bạn cùng trình độ và cùng lịch. Gia sư xem code từng bạn, chỉ ra lỗi tư duy và cách sửa.</p></li>
   <li><h3>Thi thử có xếp hạng và thưởng</h3><p>Mock test sau mỗi giai đoạn, bấm giờ như thi thật, xếp hạng và trao thưởng. Kết quả gửi phụ huynh để biết con tiến bộ đến đâu.</p></li>
 </ul></div></section>
-<section class="section section--alt"><div class="container"><div class="tk-teaser"><div class="tk-teaser__txt"><span class="kicker">Thống kê đề thi</span><h2 style="margin:6px 0 10px">Đề thi hay ra dạng bài nào?</h2><p class="muted" style="font-size:16px;margin:0 0 16px">Tổng hợp từ ${EXAMS.length} đề HSG lớp 9 và thi vào 10 chuyên Tin đã có trên trang, tự cập nhật khi thêm đề mới.</p><a class="btn btn--primary" href="#thong-ke">Xem thống kê đầy đủ</a></div><div class="tk-teaser__bars">${tkBars(TK().cats.slice(0,5),true)}</div></div></div></section>
+${TK().cats.length?`<section class="section section--alt"><div class="container"><div class="tk-teaser"><div class="tk-teaser__txt"><span class="kicker">Thống kê đề thi</span><h2 style="margin:6px 0 10px">Đề thi hay ra dạng bài nào?</h2><p class="muted" style="font-size:16px;margin:0 0 16px">Tổng hợp từ ${EXAMS.length} đề HSG lớp 9 và thi vào 10 chuyên Tin đã có trên trang, tự cập nhật khi thêm đề mới.</p><a class="btn btn--primary" href="#thong-ke">Xem thống kê đầy đủ</a></div><div class="tk-teaser__bars">${tkBars(TK().cats.slice(0,5),true)}</div></div></div></section>`:''}
 <section class="section"><div class="container"><div class="cta"><div><h2>Chưa biết con hợp khoá nào?</h2><p class="muted" style="font-size:16px">Làm bài test 10 câu, khoảng 20 phút, biết ngay trình độ và khoá học phù hợp.</p></div><a class="btn btn--primary" href="#test">Làm test miễn phí</a></div></div></section>`,
 
 'wiki':()=>`<section class="page page--alt"><div class="container"><div class="page-head"><span class="kicker">Wiki</span><h1>Bài giảng theo trình độ kì thi</h1><p>Kiến thức chia thành từng nấc, từ dòng code đầu tiên đến kì thi Quốc gia. Mỗi chủ đề: ý tưởng ngắn gọn, hình minh hoạ, code mẫu C++ chạy được ngay và 4 bài luyện tập chấm tự động. Mới bắt đầu thì đọc bài <a href="#w-nhap-mon-lap-trinh">Nhập môn lập trình</a> trước nhé.</p><div class="wk-cmp"><div><span class="wk-tag">Miễn phí</span><h3>Ai cũng đọc được</h3><ul><li>Kiến thức nền từng chủ đề, có ví dụ minh hoạ</li><li>Code mẫu C++ chạy được ngay</li><li>Lỗi hay gặp và cách tránh</li><li>Contest 4 bài mỗi chủ đề, chấm tự động trên web</li><li>Tài liệu tham khảo trong nước và quốc tế</li></ul></div><div class="wk-cmp__pro"><span class="wk-tag wk-tag--pro">Học viên</span><h3>Đã đăng ký khoá học</h3><ul><li>Chứng minh, biến thể và kỹ thuật nâng cao của từng chủ đề</li><li>Template thi đấu đầy đủ, đã kiểm tra kỹ</li><li>Dấu hiệu nhận dạng dạng bài trong đề HSG, chiến thuật gom subtask</li><li>Bài mẫu có lời giải chi tiết kèm code</li><li>Gia sư giao bài theo lộ trình và chữa trên lớp</li></ul><p style="margin-top:10px"><a class="btn btn--primary btn--sm" href="#khoa-hoc">Xem khoá học</a></p></div></div><div class="muted" style="font-size:15px;margin-top:8px">Độ khó từng bài theo kì thi:<ul style="list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:4px">${[1,2,3,4].map(k=>`<li style="display:flex;align-items:center;gap:10px">${stars(k)}<span>${LVNAME[k]}</span></li>`).join('')}</ul></div></div>${LEVELS.map(l=>`<div class="lvl"><div class="lvl__head"><span class="lvl__n">${l[0]}</span><div><h2>${esc(l[1])}</h2><p class="muted">${esc(l[2])}</p></div></div><div class="grid g3">${WIKI.filter(w=>w.cap===l[0]).map(wikiCard).join('')}</div></div>`).join('')}
@@ -653,8 +653,8 @@ form.addEventListener('submit',e=>{e.preventDefault();ask(inp.value);inp.value='
 window.__botAnswer=answer;window.openBot=()=>toggle(true);
 })();
 </script>
-<link rel="stylesheet" href="judge.css"><link rel="stylesheet" href="baitap.css">
-<script src="judge.js"></script>
-<script src="service.js"></script><script src="baitap.js"></script><script src="voi.js"></script>
+<link rel="stylesheet" href="judge.css?v=20261129b"><link rel="stylesheet" href="baitap.css?v=20261129b">
+<script src="judge.js?v=20261129b"></script>
+<script src="service.js?v=20261129b"></script><script src="baitap.js?v=20261129b"></script><script src="voi.js?v=20261129b"></script>
 </body>
 </html>
