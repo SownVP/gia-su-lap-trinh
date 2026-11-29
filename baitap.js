@@ -9,7 +9,7 @@ const LVN=['','Nhập môn','HSG THCS, vào 10 chuyên','HSG THPT tỉnh','HSG Q
 const STAR=k=>k?`<span class="stars" title="${LVN[k]}" aria-label="Độ khó ${k}/4: ${LVN[k]}">${'★'.repeat(k)}<span class="off">${'★'.repeat(4-k)}</span></span>`:'<span class="muted">–</span>';
 const SRC={cd:'Chuyên đề Wiki',hsg9:'Đề HSG lớp 9',ts10:'Đề tuyển sinh 10',test:'Test trình độ',khac:'Bài khác'};
 const PER=50;
-let stats=null,statsAt=0,rank=null,rankAt=0,waited=false;
+let stats=null,statsAt=0,rank=null,rankAt=0,waited=false,picking=false;const picked=[];const PMAX=15,PMIN=2;
 const S=Object.assign({q:'',src:'',topic:'',tag:'',st:[],status:'',tags:false,sort:'',dir:1,page:1},LS.get('gslt_bt')||{},{page:1});
 const save=()=>{const {q,page,...k}=S;LS.set('gslt_bt',k)};
 
@@ -80,22 +80,30 @@ function table(all,me){
   const rows=list.slice((S.page-1)*PER,S.page*PER);
   const nAc=me&&me.best?all.filter(i=>(me.best[i.code]??-1)>=i.max).length:0;
   const pctTxt=c=>{if(!stats)return'–';const x=stats[c];return x&&x.subs?Math.round(x.ac_subs*100/x.subs)+'%':'–'};
-  return`<p class="bt-count"><b>${list.length}</b> / ${all.length} bài${me?` · bạn đã đúng hết <b>${nAc}</b> bài`:''}${!G.ready()?' · <span class="muted">máy chấm chưa phản hồi, đang hiện danh sách trên trang</span>':''}</p>
-  <div class="bt-wrap"><table class="bt-tbl"><thead><tr><th class="bt-c-st"><span class="sr-only">Trạng thái</span></th>${th('code','Mã bài','bt-c-code')}${th('name','Tên bài')}${th('topic','Chủ đề','bt-c-topic')}${th('st','Độ khó')}${th('pts','Điểm','bt-c-num')}${th('ac','Người giải','bt-c-num bt-c-ac')}${th('pct','% AC','bt-c-num bt-c-pct')}</tr></thead>
+  return`<div class="bt-bar"><p class="bt-count"><b>${list.length}</b> / ${all.length} bài${me?` · bạn đã đúng hết <b>${nAc}</b> bài`:''}${!G.ready()?' · <span class="muted">máy chấm chưa phản hồi, đang hiện danh sách trên trang</span>':''}</p>${picking?'':'<button type="button" class="btn btn--ghost btn--sm" data-pickon>Tạo contest từ kho (miễn phí)</button>'}</div>
+  <div class="bt-wrap"><table class="bt-tbl"><thead><tr>${picking?'<th class="bt-c-pick"><span class="sr-only">Chọn</span></th>':''}<th class="bt-c-st"><span class="sr-only">Trạng thái</span></th>${th('code','Mã bài','bt-c-code')}${th('name','Tên bài')}${th('topic','Chủ đề','bt-c-topic')}${th('st','Độ khó')}${th('pts','Điểm','bt-c-num')}${th('ac','Người giải','bt-c-num bt-c-ac')}${th('pct','% AC','bt-c-num bt-c-pct')}</tr></thead>
   <tbody>${rows.length?rows.map(i=>{const b=me&&me.best?me.best[i.code]:undefined,ac=b!=null&&b>=i.max,tr=b!=null&&!ac;
-    return`<tr class="${ac?'is-ac':tr?'is-try':''}"><td class="bt-c-st">${ac?'<span class="bt-ok" title="Đã đúng hết">✓</span>':tr?`<span class="bt-try" title="Đang ${b}/${i.max} điểm">${b}</span>`:''}</td>
+    return`<tr class="${ac?'is-ac':tr?'is-try':''}${picking&&picked.includes(i.code)?' is-pick':''}">${picking?`<td class="bt-c-pick"><input type="checkbox" data-pick="${H(i.code)}" aria-label="Chọn bài ${H(i.name)}"${picked.includes(i.code)?' checked':''}></td>`:''}<td class="bt-c-st">${ac?'<span class="bt-ok" title="Đã đúng hết">✓</span>':tr?`<span class="bt-try" title="Đang ${b}/${i.max} điểm">${b}</span>`:''}</td>
     <td class="bt-c-code"><code>${H(i.code)}</code></td>
     <td><a class="bt-name" href="#lam/${H(i.code)}">${H(i.name)}</a>${S.tags&&i.tags.length?`<div class="bt-tagrow">${i.tags.map(t=>`<button type="button" class="bt-tag" data-tag="${H(t)}">${H(t)}</button>`).join('')}</div>`:''}<div class="bt-sub">${H(i.topic||SRC[i.kind])}</div></td>
     <td class="bt-c-topic">${i.href?`<a href="${H(i.href)}">${H(i.topic)}</a>`:H(i.topic||SRC[i.kind])}</td>
     <td>${STAR(i.st)}</td><td class="bt-c-num">${i.pts?'+'+i.pts:'–'}</td>
-    <td class="bt-c-num bt-c-ac">${stats?(stats[i.code]?.solvers||0):'–'}</td><td class="bt-c-num bt-c-pct">${pctTxt(i.code)}</td></tr>`}).join(''):`<tr><td colspan="8" class="bt-empty">Không có bài nào khớp bộ lọc. <button type="button" class="wk-link" data-clear>Xoá bộ lọc</button></td></tr>`}</tbody></table></div>
+    <td class="bt-c-num bt-c-ac">${stats?(stats[i.code]?.solvers||0):'–'}</td><td class="bt-c-num bt-c-pct">${pctTxt(i.code)}</td></tr>`}).join(''):`<tr><td colspan="${picking?9:8}" class="bt-empty">Không có bài nào khớp bộ lọc. <button type="button" class="wk-link" data-clear>Xoá bộ lọc</button></td></tr>`}</tbody></table></div>
   ${pages>1?`<nav class="bt-pages" aria-label="Trang">${Array.from({length:pages},(_,k)=>`<button type="button" data-page="${k+1}"${k+1===S.page?' aria-current="page"':''}>${k+1}</button>`).join('')}</nav>`:''}`;
 }
 async function mountList(box){
   const me=await G.me(),all=items();
-  box.innerHTML=shell('bai',`<div class="bt-grid"><div class="bt-main" data-tbl>${table(all,me)}</div>${sidebar(all)}</div>`);poses(box);
+  picking=/\/chon$/.test(location.hash);
+  box.innerHTML=shell('bai',`<div class="bt-grid"><div class="bt-main" data-tbl>${table(all,me)}</div>${sidebar(all)}</div><div class="bt-pick" data-pickbar hidden></div>`);poses(box);
+  const pbar=box.querySelector('[data-pickbar]');
+  const drawPick=()=>{pbar.hidden=!picking;if(!picking)return;const n=picked.length;
+    pbar.innerHTML=`<div class="bt-pick__in"><div class="bt-pick__t"><b>Tạo contest miễn phí</b><span>Đã chọn <b>${n}</b>/${PMAX} bài${n<PMIN?` · chọn ít nhất ${PMIN} bài`:''}. Bấm ô vuông đầu mỗi dòng để chọn.</span></div>
+    <label class="sr-only" for="bt-ctname">Tên contest</label><input id="bt-ctname" maxlength="120" placeholder="Tên contest, ví dụ: Luyện mảng lớp 8A" value="${H(pbar.dataset.nm||'')}">
+    <button type="button" class="btn btn--primary btn--sm" data-mkct${n<PMIN?' disabled':''}>Tạo contest</button><button type="button" class="btn btn--ghost btn--sm" data-pickoff>Thoát</button><p class="bt-pick__e" role="alert"></p></div>`;
+    pbar.querySelector('#bt-ctname').oninput=e=>pbar.dataset.nm=e.target.value};
+  drawPick();
   const nf=()=>{const n=[S.q.trim(),S.src,S.topic,S.tag,S.status].filter(Boolean).length+(S.st.length?1:0);const e=box.querySelector('[data-nf]');if(e)e.textContent=n?` · ${n} đang bật`:''};
-  const redraw=()=>{save();nf();box.querySelector('[data-tbl]').innerHTML=table(all,me)};
+  const redraw=()=>{save();nf();box.querySelector('[data-tbl]').innerHTML=table(all,me);drawPick()};
   mine(box,all,me);nf();
   const f=box.querySelector('#bt-f');
   f.addEventListener('input',e=>{const t=e.target;
@@ -106,7 +114,16 @@ async function mountList(box){
   f.addEventListener('submit',e=>e.preventDefault());
   const clear=()=>{Object.assign(S,{q:'',src:'',topic:'',tag:'',st:[],status:'',page:1});mountList(box)};
   box.querySelector('#bt-clear').onclick=clear;
-  box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  box.addEventListener('change',e=>{const c=e.target.closest('[data-pick]');if(!c)return;const k=picked.indexOf(c.dataset.pick);
+    if(c.checked&&k<0){if(picked.length>=PMAX){c.checked=false;return}picked.push(c.dataset.pick)}else if(!c.checked&&k>=0)picked.splice(k,1);
+    c.closest('tr').classList.toggle('is-pick',c.checked);drawPick()});
+  box.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+    if('pickon' in t.dataset){picking=true;history.replaceState(null,'','#bai-tap/chon');redraw();return}
+    if('pickoff' in t.dataset){picking=false;picked.length=0;history.replaceState(null,'','#bai-tap');redraw();return}
+    if('mkct' in t.dataset){const er=pbar.querySelector('.bt-pick__e'),nm=pbar.querySelector('#bt-ctname').value.trim();er.textContent='';
+      if(!nm){er.textContent='Bạn đặt tên cho contest nhé.';pbar.querySelector('#bt-ctname').focus();return}
+      const go=async()=>{t.disabled=true;try{const r=await api('/api/contest/create',{title:nm,problems:picked});picked.length=0;picking=false;pbar.dataset.nm='';location.hash='#ct-'+r.id}catch(x){er.textContent=x.status===404?'Máy chấm chưa cập nhật tính năng này.':x.message;t.disabled=false}};
+      if(!await G.me())G.login(()=>go());else go();return}
     if(t.dataset.sort){const k=t.dataset.sort;if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=(k==='ac'||k==='pct'||k==='pts')?-1:1}redraw();box.querySelector(`[data-sort="${k}"]`)?.focus()}
     else if(t.dataset.page){S.page=+t.dataset.page;redraw();box.querySelector('.bt-head').scrollIntoView()}
     else if(t.dataset.tag){S.tag=t.dataset.tag;const s=f.querySelector('#bt-tag');s.value=S.tag;S.page=1;redraw()}

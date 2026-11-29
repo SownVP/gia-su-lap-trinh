@@ -44,8 +44,13 @@ function demoApi(path,body){demoSeed();const P=path.split('?')[0],ps=demoProbs()
   if(P==='/api/submit')return{id:demoSub(body.problem,body.code||'').id};
   if((m=P.match(/^\/api\/sub\/(\d+)$/))){const s=DM.subs.find(x=>x.id===+m[1]);return{...s,code:'// code đã nộp (bản xem thử)'}}
   if(P==='/api/subs'){const pr=new URLSearchParams(path.split('?')[1]||'').get('problem');return{subs:DM.subs.filter(s=>!pr||s.problem===pr)}}
-  if(P==='/api/prices')return{plans:{pack10:{name:'Gói 10 bài',price:30000,credits:10,days:null},week:{name:'Gói tuần',price:59000,credits:30,days:7},month:{name:'Gói tháng',price:199000,credits:120,days:30}},contest_per_problem:5000,contest_min:2,contest_max:15,req_max:10,pay_ready:false};
-  if(P==='/api/requests')return{requests:[]};if(P==='/api/myproblems')return{problems:[]};if(P==='/api/contests')return{own:[],joined:[]};if(P==='/api/orders')return{orders:[]};
+  if(P==='/api/prices')return{plans:{pack5:{name:'Gói 5 bài',price:29000,list_price:49000,credits:5,days:null},pack20:{name:'Gói 20 bài',price:99000,list_price:149000,credits:20,days:null}},contest_per_problem:7000,contest_list_price:10000,promo_until:1798736399,contest_min:2,contest_max:15,req_max:10,pay_ready:false};
+  DM.cts=DM.cts||[];const cj=c=>({id:c.id,title:c.title,owner:meObj.name,is_owner:true,join_code:c.jc,problems:c.codes.map(x=>by[x]).filter(Boolean)});
+  if(P==='/api/contest/create'){const c={id:DM.cts.length+1,title:body.title,codes:[...body.problems],jc:'DEMO'+(DM.cts.length+1)};DM.cts.push(c);return{ok:true,id:c.id,join_code:c.jc}}
+  if((m=P.match(/^\/api\/contest\/(\d+)(\/board)?$/))){const c=DM.cts.find(x=>x.id===+m[1]);if(!c){const e=new Error('Không có contest này');e.status=404;throw e}
+    if(m[2])return{problems:c.codes,rows:[{name:meObj.name,username:meObj.username,scores:Object.fromEntries(c.codes.map(x=>[x,{score:DM.best[x]||0,tries:DM.best[x]?1:0}])),total:c.codes.reduce((a,x)=>a+(DM.best[x]||0),0)}]};return cj(c)}
+  if(P==='/api/report'){DM.reps=(DM.reps||0)+1;return{id:DM.reps}}
+  if(P==='/api/requests')return{requests:[]};if(P==='/api/myproblems')return{problems:[]};if(P==='/api/contests')return{own:DM.cts.map(cj),joined:[]};if(P==='/api/orders')return{orders:[]};
   if(P.startsWith('/api/wiki/'))return{html:'<p><i>Bản xem thử: phần dành cho học viên nằm trên máy chấm.</i></p>'};
   const e=new Error('Bản xem thử chưa giả lập chức năng này');e.status=400;throw e}
 function demoBar(){if(!DEMO||document.querySelector('.demo-bar'))return;const b=document.createElement('div');b.className='demo-bar';b.innerHTML='Bản xem thử · đang dùng <b>tài khoản admin mẫu</b>, dữ liệu là giả <button type="button">Thoát bản xem thử</button>';b.querySelector('button').onclick=()=>{LS.set('gslt_demo',null);LS.set('gslt_tok',null);location.reload()};document.body.prepend(b)}
