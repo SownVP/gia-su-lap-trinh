@@ -1,0 +1,114 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:80px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:375px;height:115px;font-size:40px;font-weight:600;line-height:1.32;color:#F8FAFC}
+.narr{position:absolute;left:60px;right:60px;top:505px;height:175px;display:flex;align-items:center;gap:28px}
+.narr .vwrap{width:185px;height:168px;flex-shrink:0}
+.narr .vwrap svg{display:none!important}.narr .vwrap svg.on{display:block!important}
+.badge{padding:16px 28px;border-radius:22px;background:#0F172A;border:2px solid #1E293B;font:700 36px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#E2E8F0}
+.badge b{color:#FBBF24}
+.cell{position:absolute;width:86px;height:78px;border-radius:16px;background:#1E293B;border:3px solid #334155;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:34px;color:#F8FAFC;box-sizing:border-box}
+.cell.prime{background:#4ADE80;border-color:#BBF7D0;color:#052E16}
+.cell.curp{background:#FBBF24;border-color:#FDE68A;color:#0B1220}
+.cell.cross{background:#0F172A;border-color:#1E293B;color:#475569;text-decoration:line-through}
+.cell.now{background:#F87171;border-color:#FECACA;color:#450A0A}
+.code{position:absolute;left:50px;right:50px;top:1215px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:28px 0;font:30px/1.68 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 34px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Sàng Eratosthenes<small>Sieve of Eratosthenes · O(N log log N)</small></div>
+<div class="cap" id="cap"></div>
+<div class="narr"><div class="vwrap" id="voi"></div><div class="badge" id="badge">Lưới số 1..50 · <b>Đang chuẩn bị</b></div></div>
+<div id="grid"></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const CODE=[
+  "hop_so[0] = hop_so[1] = true;",
+  "for (long long p = 2; p * p <= N; p++)",
+  "    if (!hop_so[p])",
+  "        for (long long m = p * p; m <= N; m += p)",
+  "            hop_so[m] = true;"
+];
+const EV=[
+  {kind:'intro',t0:0,dur:2.5,p:0,line:-1,cap:'Tìm mọi số nguyên tố từ 1 đến 50 bằng Sàng Eratosthenes!'},
+  {kind:'m1',t0:2.5,dur:1.3,p:1,line:0,cap:'Số 1 không phải số nguyên tố → gạch bỏ ô 1.'},
+  {kind:'pick',t0:3.8,dur:1.2,p:2,line:2,cap:'Số nhỏ nhất chưa gạch là p = 2 (nguyên tố!).'},
+  {kind:'sieve',t0:5.0,dur:1.8,p:2,line:4,cap:'Gạch các bội của 2 từ 2² = 4: 4, 6, 8, ..., 50.'},
+  {kind:'pick',t0:6.8,dur:1.1,p:3,line:2,cap:'Tiếp theo chưa gạch là p = 3 (nguyên tố!).'},
+  {kind:'sieve',t0:7.9,dur:1.6,p:3,line:4,cap:'Gạch các bội của 3 từ 3² = 9: 9, 15, 21, ..., 45.'},
+  {kind:'pick',t0:9.5,dur:1.1,p:5,line:2,cap:'Số 4 đã gạch; chọn p = 5 (nguyên tố!).'},
+  {kind:'sieve',t0:10.6,dur:1.4,p:5,line:4,cap:'Gạch các bội của 5 từ 5² = 25: 25, 35.'},
+  {kind:'pick',t0:12.0,dur:1.1,p:7,line:2,cap:'Chọn p = 7 (nguyên tố!).'},
+  {kind:'sieve',t0:13.1,dur:1.3,p:7,line:4,cap:'Gạch bội của 7 từ 7² = 49 (đến 50 chỉ còn 49!).'},
+  {kind:'done',t0:14.4,dur:2.2,p:8,line:1,cap:'p = 8 có 8² = 64 > 50 → dừng! Còn lại 15 số nguyên tố.'},
+  {kind:'outro',t0:16.6,dur:3.2,p:8,line:-1,cap:'Gạch từ p², chỉ xét p ≤ √N → độ phức tạp O(N log log N)!'}
+];
+const TOTAL=19.8;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+document.getElementById('voi').innerHTML=['vui','nghi','mung','roi'].map(e=>VOI(e,null,185).replace('<svg','<svg data-e="'+e+'"')).join('');
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(for|long|if|true)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const grid=document.getElementById('grid');
+for(let n=1;n<=50;n++){
+  const r=Math.floor((n-1)/10), c=(n-1)%10;
+  grid.insertAdjacentHTML('beforeend',`<div class="cell" id="n${n}" style="left:${64+c*96}px;top:${705+r*92}px">${n}</div>`);
+}
+const PRIMES=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+const cl=x=>Math.max(0,Math.min(1,x));
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  const p=cl((t-e.t0)/e.dur);
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  const crossed=new Set(), nowCross=new Set(), confirmed=new Set();
+  if(e.kind!=='intro') crossed.add(1);
+  const donePs=[];
+  if(e.kind==='sieve'){
+    if(e.p>2) donePs.push(2);
+    if(e.p>3) donePs.push(3);
+    if(e.p>5) donePs.push(5);
+    for(const q of donePs){confirmed.add(q); for(let m=q*q;m<=50;m+=q) crossed.add(m);}
+    confirmed.add(e.p);
+    const mults=[]; for(let m=e.p*e.p;m<=50;m+=e.p) if(!crossed.has(m)) mults.push(m);
+    const k=Math.ceil(p*mults.length);
+    for(let i=0;i<k;i++){crossed.add(mults[i]); if(i===k-1) nowCross.add(mults[i]);}
+  }else if(e.kind==='pick'){
+    for(const q of [2,3,5,7]) if(q<e.p){confirmed.add(q); for(let m=q*q;m<=50;m+=q) crossed.add(m);}
+  }else if(e.kind==='done'||e.kind==='outro'){
+    for(const q of [2,3,5,7]) for(let m=q*q;m<=50;m+=q) crossed.add(m);
+    for(const pr of PRIMES) confirmed.add(pr);
+  }
+  for(let n=1;n<=50;n++){
+    const el=document.getElementById('n'+n);
+    let cls='cell';
+    if(nowCross.has(n)) cls='cell now';
+    else if(crossed.has(n)) cls='cell cross';
+    else if((e.kind==='pick'||e.kind==='sieve')&&n===e.p) cls='cell curp';
+    else if(confirmed.has(n)) cls='cell prime';
+    el.className=cls;
+  }
+  let ex='vui', btxt='Lưới số 1..50 · <b>Bắt đầu</b>';
+  if(e.kind==='m1'){ex='roi'; btxt='Gạch bỏ <b>1</b> (không nguyên tố)';}
+  else if(e.kind==='pick'){ex='nghi'; btxt=`Chọn số nguyên tố <b style="color:#FBBF24">p = ${e.p}</b>`;}
+  else if(e.kind==='sieve'){ex='nghi'; btxt=`Gạch bội của <b>${e.p}</b> từ <b>${e.p*e.p}</b>`;}
+  else if(e.kind==='done'||e.kind==='outro'){ex='mung'; btxt='Còn lại <b style="color:#4ADE80">15 số nguyên tố</b> ≤ 50!';}
+  document.getElementById('badge').innerHTML=btxt;
+  document.getElementById('voi').querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===ex));
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

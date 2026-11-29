@@ -1,0 +1,110 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:80px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:125px;font-size:42px;font-weight:600;line-height:1.32;color:#F8FAFC}
+.lbl{position:absolute;left:60px;font-size:32px;font-weight:700;color:#94A3B8}
+.el{position:absolute;top:575px;width:130px;height:118px}
+.el svg{display:none!important}.el svg.on{display:block!important}
+.box{position:absolute;top:810px;width:140px;height:125px;border-radius:22px;background:#1E293B;border:4px solid #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box}
+.box.act{background:#FBBF24;border-color:#FDE68A;color:#0B1220}
+.box.ok{background:#4ADE80;border-color:#BBF7D0;color:#052E16}
+.box.mex{background:#F87171;border-color:#FECACA;color:#450A0A}
+.box .val{font-weight:800;font-size:54px;line-height:1}
+.box .tag{font:600 28px 'DejaVu Sans Mono','JetBrains Mono',monospace;opacity:.8;margin-top:6px}
+.stat{position:absolute;left:60px;right:60px;top:980px;min-height:95px;padding:16px 26px;border-radius:22px;background:#0F172A;border:2px solid #1E293B;display:flex;align-items:center;justify-content:center;gap:36px;font:700 36px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#E2E8F0}
+.stat b{color:#FBBF24}
+.code{position:absolute;left:50px;right:50px;top:1135px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:26px 0;font:30px/1.62 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 32px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Mảng đánh dấu<small>Counting Array · O(n + V)</small></div>
+<div class="cap" id="cap"></div>
+<div class="lbl" style="top:525px">Dãy đầu vào a[0..6]</div>
+<div id="els"></div>
+<div class="lbl" style="top:755px">Mảng đếm cnt[0..5] (chỉ số = giá trị)</div>
+<div id="boxes"></div>
+<div class="stat" id="stat">Khác nhau: <b>?</b> · MEX: <b>?</b></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const A=[3,0,2,3,1,0,5];
+const CODE=[
+  "for (int i = 0; i < n; i++) cnt[a[i]]++;",
+  "int khac_nhau = 0, mex = 0;",
+  "for (int v = 0; v <= V; v++) if (cnt[v]) khac_nhau++;",
+  "while (cnt[mex]) mex++;",
+  "for (int v = 0; v <= V; v++)",
+  "    for (int k = 0; k < cnt[v]; k++) cout << v << ' ';"
+];
+const EV=[
+  {kind:'intro',t0:0,dur:2.5,idx:-1,cnt:[0,0,0,0,0,0],line:-1,cap:'Có 7 Bé VOI mang số 0..5. Dùng chính giá trị làm chỉ số để đếm!'},
+  {kind:'cnt',t0:2.5,dur:1.1,idx:0,cnt:[0,0,0,1,0,0],line:0,cap:'a[0] = 3 → tăng cnt[3] lên 1.'},
+  {kind:'cnt',t0:3.6,dur:1.1,idx:1,cnt:[1,0,0,1,0,0],line:0,cap:'a[1] = 0 → tăng cnt[0] lên 1.'},
+  {kind:'cnt',t0:4.7,dur:1.1,idx:2,cnt:[1,0,1,1,0,0],line:0,cap:'a[2] = 2 → tăng cnt[2] lên 1.'},
+  {kind:'cnt',t0:5.8,dur:1.1,idx:3,cnt:[1,0,1,2,0,0],line:0,cap:'a[3] = 3 → tăng cnt[3] lên 2.'},
+  {kind:'cnt',t0:6.9,dur:1.1,idx:4,cnt:[1,1,1,2,0,0],line:0,cap:'a[4] = 1 → tăng cnt[1] lên 1.'},
+  {kind:'cnt',t0:8.0,dur:1.1,idx:5,cnt:[2,1,1,2,0,0],line:0,cap:'a[5] = 0 → tăng cnt[0] lên 2.'},
+  {kind:'cnt',t0:9.1,dur:1.1,idx:6,cnt:[2,1,1,2,0,1],line:0,cap:'a[6] = 5 → tăng cnt[5] lên 1.'},
+  {kind:'diff',t0:10.2,dur:2.2,idx:-1,cnt:[2,1,1,2,0,1],line:2,cap:'Đếm các ô có cnt[v] > 0: có 5 giá trị khác nhau.'},
+  {kind:'mex',t0:12.4,dur:2.4,idx:-1,cnt:[2,1,1,2,0,1],line:3,cap:'Tìm MEX: ô đầu tiên có cnt[v] = 0 là v = 4 → MEX = 4!'},
+  {kind:'sort',t0:14.8,dur:2.5,idx:-1,cnt:[2,1,1,2,0,1],line:5,cap:'Duyệt v = 0..5, in mỗi v đúng cnt[v] lần → dãy đã sắp xếp!'},
+  {kind:'outro',t0:17.3,dur:3.2,idx:-1,cnt:[2,1,1,2,0,1],line:-1,cap:'Đếm, tìm MEX và sắp xếp đếm phân phối chỉ trong O(n + V)!'}
+];
+const TOTAL=20.5;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(for|int|if|while|cout)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const els=document.getElementById('els'), boxes=document.getElementById('boxes');
+for(let k=0;k<A.length;k++){
+  const svgs=['vui','nghi','mung','roi'].map(e=>VOI(e,A[k],130).replace('<svg','<svg data-e="'+e+'"')).join('');
+  els.insertAdjacentHTML('beforeend',`<div class="el" id="e${k}" style="left:${50+k*142}px">${svgs}</div>`);
+}
+for(let v=0;v<=5;v++){
+  boxes.insertAdjacentHTML('beforeend',`<div class="box" id="b${v}" style="left:${72+v*156}px"><div class="val" id="bv${v}">0</div><div class="tag">cnt[${v}]</div></div>`);
+}
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  for(let k=0;k<A.length;k++){
+    const d=document.getElementById('e'+k);
+    let y=575+Math.sin(t*3+k)*4, op=1, ex='vui';
+    if(e.kind==='intro'){const q=ease(cl((t-k*0.1)/0.9)); y=575-(1-q)*260; op=q;}
+    else if(e.kind==='cnt'){if(k===e.idx){ex='mung'; y=575-20;} else if(k<e.idx) op=0.45;}
+    else if(e.kind==='outro'){ex='mung'; y=575-Math.abs(Math.sin((t-e.t0)*4+k*.4))*18;}
+    d.style.top=y+'px'; d.style.opacity=op;
+    d.querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===ex));
+  }
+  for(let v=0;v<=5;v++){
+    const b=document.getElementById('b'+v);
+    document.getElementById('bv'+v).textContent=e.cnt[v];
+    let cls='box';
+    if(e.kind==='cnt'&&A[e.idx]===v) cls='box act';
+    if(e.kind==='diff'&&e.cnt[v]>0) cls='box ok';
+    if(e.kind==='mex'&&v===4) cls='box mex';
+    if((e.kind==='sort'||e.kind==='outro')&&e.cnt[v]>0) cls='box ok';
+    b.className=cls;
+  }
+  const st=document.getElementById('stat');
+  if(e.kind==='diff') st.innerHTML='Khác nhau: <b style="color:#4ADE80">5</b> · MEX: <b>?</b>';
+  else if(e.kind==='mex') st.innerHTML='Khác nhau: <b style="color:#4ADE80">5</b> · MEX: <b style="color:#F87171">4</b>';
+  else if(e.kind==='sort'||e.kind==='outro') st.innerHTML='Dãy sau đếm: <b style="color:#4ADE80">0 0 1 2 3 3 5</b>';
+  else st.innerHTML='Khác nhau: <b>?</b> · MEX: <b>?</b>';
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

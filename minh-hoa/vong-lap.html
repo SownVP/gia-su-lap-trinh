@@ -1,0 +1,94 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:80px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:125px;font-size:42px;font-weight:600;line-height:1.32;color:#F8FAFC}
+.narr{position:absolute;left:60px;right:60px;top:525px;height:185px;display:flex;align-items:center;gap:28px}
+.narr .vwrap{width:190px;height:173px;flex-shrink:0}
+.narr .vwrap svg{display:none!important}.narr .vwrap svg.on{display:block!important}
+.opbox{flex:1;padding:22px 26px;border-radius:24px;background:#0F172A;border:2px solid #1E293B;font:800 42px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#F8FAFC;text-align:center}
+.digits{position:absolute;left:60px;right:60px;top:745px;display:flex;justify-content:center;gap:28px}
+.dg{width:170px;height:175px;border-radius:26px;background:#1E293B;border:4px solid #334155;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:82px;color:#fff;box-sizing:border-box}
+.dg.pick{background:#FBBF24;border-color:#FDE68A;color:#0B1220}
+.dg.gone{background:#0F172A;border-color:#1E293B;color:#475569;opacity:.28}
+.vars{position:absolute;left:60px;right:60px;top:965px;display:flex;justify-content:center;gap:28px}
+.vars div{min-width:340px;padding:18px 24px;border-radius:22px;background:#0F172A;border:2px solid #1E293B;text-align:center;font:800 42px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.vars div span{color:#4ADE80}
+.code{position:absolute;left:50px;right:50px;top:1120px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:26px 0;font:30px/1.62 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 34px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Tách chữ số<small>Vòng lặp while · O(log₁₀ n)</small></div>
+<div class="cap" id="cap"></div>
+<div class="narr"><div class="vwrap" id="voi"></div><div class="opbox" id="op">n = 4729</div></div>
+<div class="digits" id="digits"></div>
+<div class="vars"><div>n = <span id="vn" style="color:#38BDF8">4729</span></div><div>s = <span id="vs">0</span></div></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const D=['4','7','2','9'];
+const CODE=[
+  "int tong_chu_so(long long n) {",
+  "    int s = 0;",
+  "    while (n > 0) {",
+  "        s += n % 10;   // lấy chữ số cuối",
+  "        n /= 10;       // bỏ chữ số cuối",
+  "    }",
+  "    return s;",
+  "}"
+];
+const EV=[
+  {kind:'intro',t0:0,dur:2.5,n:4729,s:0,len:4,pick:-1,line:-1,op:'n = 4729 → tính tổng chữ số',cap:'Tính tổng các chữ số của n = 4729 bằng phép % 10 và / 10!'},
+  {kind:'init',t0:2.5,dur:1.3,n:4729,s:0,len:4,pick:-1,line:1,op:'s = 0',cap:'Khởi tạo biến tổng s = 0.'},
+  {kind:'mod',t0:3.8,dur:1.5,n:4729,s:9,len:4,pick:3,line:3,op:'4729 % 10 = 9 → s = 9',cap:'Lấy chữ số cuối: 4729 % 10 = 9 → cộng vào s = 9.'},
+  {kind:'div',t0:5.3,dur:1.2,n:472,s:9,len:3,pick:-1,line:4,op:'4729 / 10 = 472',cap:'Bỏ chữ số cuối: n = 4729 / 10 = 472.'},
+  {kind:'mod',t0:6.5,dur:1.5,n:472,s:11,len:3,pick:2,line:3,op:'472 % 10 = 2 → s = 11',cap:'Lấy chữ số cuối: 472 % 10 = 2 → s = 9 + 2 = 11.'},
+  {kind:'div',t0:8.0,dur:1.2,n:47,s:11,len:2,pick:-1,line:4,op:'472 / 10 = 47',cap:'Bỏ chữ số cuối: n = 472 / 10 = 47.'},
+  {kind:'mod',t0:9.2,dur:1.5,n:47,s:18,len:2,pick:1,line:3,op:'47 % 10 = 7 → s = 18',cap:'Lấy chữ số cuối: 47 % 10 = 7 → s = 11 + 7 = 18.'},
+  {kind:'div',t0:10.7,dur:1.2,n:4,s:18,len:1,pick:-1,line:4,op:'47 / 10 = 4',cap:'Bỏ chữ số cuối: n = 47 / 10 = 4.'},
+  {kind:'mod',t0:11.9,dur:1.5,n:4,s:22,len:1,pick:0,line:3,op:'4 % 10 = 4 → s = 22',cap:'Lấy chữ số cuối: 4 % 10 = 4 → s = 18 + 4 = 22.'},
+  {kind:'div',t0:13.4,dur:1.2,n:0,s:22,len:0,pick:-1,line:4,op:'4 / 10 = 0',cap:'Bỏ chữ số cuối: n = 4 / 10 = 0.'},
+  {kind:'done',t0:14.6,dur:1.8,n:0,s:22,len:0,pick:-1,line:6,op:'return s = 22!',cap:'n = 0 → thoát vòng while, trả về s = 22!'},
+  {kind:'outro',t0:16.4,dur:3.2,n:0,s:22,len:0,pick:-1,line:-1,op:'Số 10¹⁸ cũng chỉ lặp 19 lần!',cap:'Số có d chữ số chỉ lặp d lần → O(log₁₀ n)!'}
+];
+const TOTAL=19.6;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+document.getElementById('voi').innerHTML=['vui','nghi','mung','roi'].map(e=>VOI(e,null,190).replace('<svg','<svg data-e="'+e+'"')).join('');
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(int|long|while|return)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const digits=document.getElementById('digits');
+for(let k=0;k<4;k++){
+  digits.insertAdjacentHTML('beforeend',`<div class="dg" id="d${k}">${D[k]}</div>`);
+}
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  document.getElementById('cap').textContent=e.cap;
+  document.getElementById('op').textContent=e.op;
+  document.getElementById('vn').textContent=e.n;
+  document.getElementById('vs').textContent=e.s;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  for(let k=0;k<4;k++){
+    const dg=document.getElementById('d'+k);
+    let cls='dg';
+    if(k>=e.len) cls='dg gone';
+    else if(k===e.pick) cls='dg pick';
+    dg.className=cls;
+  }
+  const ex=(e.kind==='done'||e.kind==='outro')?'mung':(e.kind==='mod'||e.kind==='div'?'nghi':'vui');
+  document.getElementById('voi').querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===ex));
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

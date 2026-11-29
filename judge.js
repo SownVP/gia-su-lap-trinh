@@ -17,7 +17,41 @@ function verdictOf(s){
 function vCount(s){const c={};(s.result?.subtasks||[]).flatMap(x=>x.tests||[]).forEach(t=>{if(t.v!=='SKIP')c[t.v]=(c[t.v]||0)+1});return c}
 function vMaxTime(s){let m=null;(s.result?.subtasks||[]).flatMap(x=>x.tests||[]).forEach(t=>{if(t.time!=null)m=Math.max(m||0,t.time)});return m}
 function vBadge(v){return v?`<span class="jdg-v ${VCLS[v]||''}">${v}</span>`:''}
+/* ---------- Bản xem thử: chỉ chạy khi KHÔNG ở giasulaptrinh.io.vn (vd. khung xem trước của Claude, nơi không gọi được máy chấm).
+   Đăng nhập bằng tài khoản admin mẫu, mọi dữ liệu là giả và chỉ nằm trong trình duyệt. ---------- */
+const PROD=/(^|\.)giasulaptrinh\.io\.vn$/.test(location.hostname);
+let DEMO=!PROD&&LS.get('gslt_demo')==='1',demoAvail=false;
+const DM={subs:[],best:{},nid:100};
+function demoProbs(){const out=[];(window.allSets?window.allSets():[]).forEach(st=>st.p.forEach(p=>{if(!out.some(x=>x.code===p.code))out.push({code:p.code,name:p.n,tl:1,ml:256,max:100})}));return out}
+function demoSeed(){if(DM.seeded)return;DM.seeded=1;const ps=demoProbs();[0,1,4,5,8,12,20].forEach((k,j)=>{if(ps[k])DM.best[ps[k].code]=j%3===2?40:100})}
+function demoSub(code,src){const r=Math.random(),sts=[{id:0,points:0},{id:1,points:40,desc:'n ≤ 1000'},{id:2,points:60,desc:'không có ràng buộc thêm'}];
+  const kind=/sai|wa/i.test(src)?'WA':r<.6?'AC':r<.85?'PC':'TLE';let tot=0;
+  const res=sts.map(x=>{const bad=kind!=='AC'&&x.id===2,v=bad?(kind==='PC'?'WA':kind):'AC';const tests=[1,2,3].map(t=>({t,v:bad&&t>1?v:(kind==='WA'&&x.id>0?'WA':'AC'),time:+(Math.random()*.4).toFixed(2),mem:3.1}));const okk=tests.every(t=>t.v==='AC');const got=okk?x.points:0;tot+=got;return{id:x.id,points:x.points,got,desc:x.desc,tests}});
+  const s={id:++DM.nid,problem:code,created:Date.now()/1000,status:'done',score:tot,max:100,result:{subtasks:res}};DM.subs.unshift(s);DM.best[code]=Math.max(DM.best[code]||0,tot);return s}
+function demoApi(path,body){demoSeed();const P=path.split('?')[0],ps=demoProbs(),by={};ps.forEach(p=>by[p.code]=p);
+  const meObj={id:1,joined:Date.now()/1000-86400*30,username:'admin@giasulaptrinh.io.vn',name:LS.get('gslt_demo_name')||'Admin Trung Tâm',best:{...DM.best},credits:99,batches:[],student:true,enrolled_until:Date.now()/1000+86400*365,course:'Bản xem thử'};
+  const users=[{id:2,name:'Nguyễn Minh Anh',best:Object.fromEntries(ps.slice(0,14).map(p=>[p.code,100]))},{id:3,name:'Lê Hoàng Nam',best:Object.fromEntries(ps.slice(3,9).map((p,i)=>[p.code,i%2?100:60]))},{id:4,name:'Phạm Thu Hà',best:Object.fromEntries(ps.slice(30,34).map(p=>[p.code,100]))},{id:1,name:meObj.name,best:meObj.best,joined:meObj.joined}];
+  let m;
+  if(P==='/api/problems')return{problems:ps};
+  if(P==='/api/me')return meObj;
+  if(P==='/api/logout'){LS.set('gslt_demo',null);LS.set('gslt_tok',null);setTimeout(()=>location.reload(),60);return{ok:true}}
+  if(P==='/api/stats'){const st={};users.forEach(u=>Object.entries(u.best).forEach(([c,b])=>{const x=st[c]=st[c]||{subs:0,ac_subs:0,users:0,solvers:0};x.users++;x.subs+=b>=100?2:3;if(b>=100){x.solvers++;x.ac_subs++}}));return{stats:st}}
+  if(P==='/api/rank')return{users:users.map(u=>({...u,me:u.id===1}))};
+  if((m=P.match(/^\/api\/user\/(\d+)$/))){const u=users.find(x=>x.id===+m[1]);if(!u){const e=new Error('Không có người dùng này');e.status=404;throw e}return{...u,joined:u.joined||Date.now()/1000-86400*60,me:u.id===1}}
+  if(P==='/api/profile'){LS.set('gslt_demo_name',body.name);return{ok:true,name:body.name}}
+  if((m=P.match(/^\/api\/problem\/(.+)$/))){const p=by[m[1]];if(!p){const e=new Error('Không có bài này');e.status=404;throw e}const st=window.setOfCode&&window.setOfCode(p.code),q=st&&st.p.find(x=>x.code===p.code);
+    return{...p,statement:(q&&q.h)||`<p><i>Bản xem thử: đề thật nằm trên máy chấm. Đây là đề mẫu để xem giao diện.</i></p><h4>Đề bài</h4><p>Cho n số nguyên. Hãy in ra tổng của chúng.</p><h4>Dữ liệu vào</h4><p>Dòng 1: n (1 ≤ n ≤ 10⁵). Dòng 2: n số nguyên.</p><h4>Kết quả</h4><p>Một số nguyên là tổng.</p>`,subtasks:[{id:1,points:40,desc:'n ≤ 1000'},{id:2,points:60,desc:'không có ràng buộc thêm'}]}}
+  if(P==='/api/submit')return{id:demoSub(body.problem,body.code||'').id};
+  if((m=P.match(/^\/api\/sub\/(\d+)$/))){const s=DM.subs.find(x=>x.id===+m[1]);return{...s,code:'// code đã nộp (bản xem thử)'}}
+  if(P==='/api/subs'){const pr=new URLSearchParams(path.split('?')[1]||'').get('problem');return{subs:DM.subs.filter(s=>!pr||s.problem===pr)}}
+  if(P==='/api/prices')return{plans:{pack10:{name:'Gói 10 bài',price:30000,credits:10,days:null},week:{name:'Gói tuần',price:59000,credits:30,days:7},month:{name:'Gói tháng',price:199000,credits:120,days:30}},contest_per_problem:5000,contest_min:2,contest_max:15,req_max:10,pay_ready:false};
+  if(P==='/api/requests')return{requests:[]};if(P==='/api/myproblems')return{problems:[]};if(P==='/api/contests')return{own:[],joined:[]};if(P==='/api/orders')return{orders:[]};
+  if(P.startsWith('/api/wiki/'))return{html:'<p><i>Bản xem thử: phần dành cho học viên nằm trên máy chấm.</i></p>'};
+  const e=new Error('Bản xem thử chưa giả lập chức năng này');e.status=400;throw e}
+function demoBar(){if(!DEMO||document.querySelector('.demo-bar'))return;const b=document.createElement('div');b.className='demo-bar';b.innerHTML='Bản xem thử · đang dùng <b>tài khoản admin mẫu</b>, dữ liệu là giả <button type="button">Thoát bản xem thử</button>';b.querySelector('button').onclick=()=>{LS.set('gslt_demo',null);LS.set('gslt_tok',null);location.reload()};document.body.prepend(b)}
+function startDemo(){DEMO=true;setTimeout(demoBar,0);LS.set('gslt_demo','1');tok='demo';LS.set('gslt_tok','demo');me=null;probs={};demoProbs().forEach(p=>probs[p.code]=p);ok=true;enhance()}
 async function api(path,body){
+  if(DEMO)return JSON.parse(JSON.stringify(demoApi(path,body)));
   const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({error:'Máy chấm trả lời không hợp lệ'}));
   if(r.status===401){tok=null;LS.set('gslt_tok',null);me=null}
@@ -65,6 +99,7 @@ function markDone(){
   if(bst&&cur){const b=me&&me.best?me.best[cur.code]:undefined,mx=(probs[cur.code]&&probs[cur.code].max)||100;
     bst.className='ws__best'+(b==null?'':b>=mx?' ok':' bad');bst.textContent=b==null?'Chưa nộp':'Điểm cao nhất '+b+'/'+mx}
   const xu=document.querySelector('.ws [data-xpall]');if(xu)xu.textContent=me?xpTotal():'–';
+  document.dispatchEvent(new CustomEvent('gslt:data',{detail:{me,ok}}));
 }
 document.addEventListener('click',async e=>{if(e.target.matches('[data-out]')){e.preventDefault();try{await api('/api/logout',{})}catch(_){}tok=null;LS.set('gslt_tok',null);me=null;setUser();tab('nop')}});
 async function ensureMe(){if(!tok)return null;if(me)return me;try{me=await api('/api/me')}catch(e){me=null}setUser();return me}
@@ -76,7 +111,7 @@ window.gslt={api,API,H,
     dlg.querySelector('.jdg-tabs').hidden=true;if(!dlg.open)dlg.showModal();
     authForm(async()=>{dlg.close();dlg.querySelector('.jdg-tabs').hidden=false;after&&after(await ensureMe())})},
   logout:async()=>{try{await api('/api/logout',{})}catch(_){}tok=null;LS.set('gslt_tok',null);me=null;setUser()},
-  probs:()=>probs};
+  probs:()=>probs,ready:()=>ok,cur:()=>me,xp:()=>xpTotal(),verdict:verdictOf,vBadge,setName:n=>{if(me)me.name=n;setUser()}};
 dlg.addEventListener('close',()=>{dlg.querySelector('.jdg-tabs').hidden=false});
 window.openJudge=(code)=>{location.hash='#lam/'+code};
 function tab(t){
@@ -102,9 +137,10 @@ function authForm(done){
       try{await onsub(f)}catch(x){err.textContent=x.message;btn.disabled=false;if(x.data?.need_code)codeStep(x.data.email,'verify')}};
     return f};
   const v=(f,id)=>f.querySelector('#'+id).value;
-  function tabs(m){return `<p>Để nộp bài, lưu điểm và đặt tạo đề, bạn cần <b>tài khoản của trung tâm</b> (miễn phí). Tài khoản mới được <b>tặng 2 lượt tạo đề</b>.</p>
-   <div class="jdg-tabs" style="padding:0;margin:8px 0" id="jdg-am"><button data-m="dk" aria-selected="${m==='dk'}" type="button">Tạo tài khoản</button><button data-m="dn" aria-selected="${m==='dn'}" type="button">Đăng nhập</button></div>`}
-  const bindTabs=()=>body.querySelector('#jdg-am').onclick=e=>{const b=e.target.closest('button');if(b)(b.dataset.m==='dn'?login:register)()};
+  function tabs(m){return `<p>Để nộp bài, lưu điểm và đặt tạo đề, bạn cần <b>tài khoản của trung tâm</b> (miễn phí). Tài khoản mới được <b>tặng 2 lượt tạo đề</b>.</p><p class="jdg-note">Đây là tài khoản làm bài trên web, không phải đăng ký khoá học. Muốn học với gia sư, bạn dùng nút <a href="#dang-ky">Đăng ký học</a>.</p>
+   <div class="jdg-tabs" style="padding:0;margin:8px 0" id="jdg-am"><button data-m="dk" aria-selected="${m==='dk'}" type="button">Tạo tài khoản</button><button data-m="dn" aria-selected="${m==='dn'}" type="button">Đăng nhập</button></div>${PROD?'':`<div class="jdg-demo"><b>Bản xem thử</b> (chỉ có ở khung xem trước, không có trên web thật): <button type="button" class="jdg-btn" id="jdg-demo">Đăng nhập tài khoản admin mẫu</button><span>Dữ liệu là giả, nộp bài được chấm ngẫu nhiên để xem giao diện.</span></div>`}`}
+  const bindTabs=()=>{body.querySelector('#jdg-am').onclick=e=>{const b=e.target.closest('button');if(b)(b.dataset.m==='dn'?login:register)()};
+    const d=body.querySelector('#jdg-demo');if(d)d.onclick=()=>{startDemo();finish({token:'demo'})}};
   function register(){
     form(tabs('dk')+`<form class="jdg-f" novalidate>
      <label for="jdg-name">Họ và tên</label><input id="jdg-name" autocomplete="name" maxlength="60">
@@ -293,5 +329,6 @@ async function mountLam(){
 }
 if(app)new MutationObserver(()=>{if(!document.getElementById('lam')&&ws){ws=null;useDialog()}mountLam()}).observe(app,{childList:true});
 mountLam();
-fetch(API+'/api/problems').then(r=>r.json()).then(j=>{(j.problems||[]).forEach(p=>probs[p.code]=p);ok=true;enhance();{const n=Math.floor(Object.keys(probs).length/10)*10;if(n>=10)document.querySelectorAll('[data-stat=probs]').forEach(e=>e.textContent=n+(e.tagName==='DD'?'+':''))}const m=document.getElementById('ws-meta'),pr=cur&&probs[cur.code];if(m&&pr&&!m.querySelector('span:not([data-best])'))m.insertAdjacentHTML('afterbegin',`<span>⏱ ${pr.tl} giây</span><span>💾 ${pr.ml} MB</span><span>🎯 ${pr.max} điểm</span>`)}).catch(()=>{});
+if(DEMO){tok='demo';demoBar();demoProbs().forEach(p=>probs[p.code]=p);ok=true;setTimeout(enhance,0)}else
+fetch(API+'/api/problems').then(r=>r.json()).then(j=>{(j.problems||[]).forEach(p=>probs[p.code]=p);ok=true;enhance();{const n=Math.floor(Object.keys(probs).length/10)*10;if(n>=10)document.querySelectorAll('[data-stat=probs]').forEach(e=>e.textContent=n+(e.tagName==='DD'?'+':''))}const m=document.getElementById('ws-meta'),pr=cur&&probs[cur.code];if(m&&pr&&!m.querySelector('span:not([data-best])'))m.insertAdjacentHTML('afterbegin',`<span>⏱ ${pr.tl} giây</span><span>💾 ${pr.ml} MB</span><span>🎯 ${pr.max} điểm</span>`)}).catch(()=>{demoAvail=!PROD});
 })();

@@ -1,0 +1,71 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 38%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:170px;font-weight:800;font-size:74px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:120px;font-size:42px;font-weight:600;line-height:1.35;color:#F8FAFC}
+.stage{position:absolute;left:60px;top:525px;width:960px;height:440px;background:#0F172A;border:3px solid #334155;border-radius:26px;overflow:hidden}
+.node{position:absolute;width:110px;text-align:center;transform:translate(-50%,-50%)}
+.ibadge{display:inline-block;margin-top:2px;padding:2px 12px;border-radius:12px;background:#1E293B;border:2px solid #475569;font:800 30px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.ibadge.z{background:rgba(74,222,128,.2);border-color:#4ADE80;color:#4ADE80}
+.bars{position:absolute;left:60px;right:60px;top:982px;height:132px;background:#0F172A;border:3px solid #1E293B;border-radius:22px;padding:14px 24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:10px;font:700 30px 'DejaVu Sans Mono','JetBrains Mono',monospace}
+.chip{display:inline-block;margin-right:8px;padding:2px 12px;border-radius:10px;background:#1E293B;border:2px solid #38BDF8;color:#fff}
+.code{position:absolute;left:50px;right:50px;top:1140px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:22px 0;font:30px/1.6 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 30px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:55px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Sắp xếp Topo (Kahn)<small>Topological Sort · O(n + m)</small></div>
+<div class="cap" id="cap"></div>
+<div class="stage"><svg id="esvg" width="960" height="440" style="position:absolute;left:0;top:0"></svg><div id="nodes"></div></div>
+<div class="bars"><div id="qbar"></div><div id="obar"></div></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const EV=[{"kind": "intro", "t0": 0.0, "dur": 2.6, "line": -1, "u": 0, "v": 0, "indeg": {"1": 0, "2": 0, "3": 2, "4": 1, "5": 1, "6": 2}, "q": [], "order": [], "done": [], "cap": "Sắp xếp thứ tự làm 6 việc có ràng buộc trước–sau bằng thuật toán Kahn."}, {"kind": "init", "t0": 2.6, "dur": 1.5, "line": 1, "u": 0, "v": 0, "indeg": {"1": 0, "2": 0, "3": 2, "4": 1, "5": 1, "6": 2}, "q": [1, 2], "order": [], "done": [], "cap": "Đưa mọi đỉnh có bậc vào indeg = 0 (đỉnh 1, 2) vào hàng đợi q."}, {"kind": "pop", "t0": 4.1, "dur": 1.0, "line": 4, "u": 1, "v": 0, "indeg": {"1": 0, "2": 0, "3": 2, "4": 1, "5": 1, "6": 2}, "q": [2], "order": [1], "done": [1], "cap": "Lấy đỉnh 1 (bậc vào 0) ra và ghi vào thứ tự topo."}, {"kind": "dec", "t0": 5.1, "dur": 0.9, "line": 6, "u": 1, "v": 3, "indeg": {"1": 0, "2": 0, "3": 1, "4": 1, "5": 1, "6": 2}, "q": [2], "order": [1], "done": [1], "cap": "Xong 1 → giảm indeg[3] còn 1."}, {"kind": "pop", "t0": 6.0, "dur": 1.0, "line": 4, "u": 2, "v": 0, "indeg": {"1": 0, "2": 0, "3": 1, "4": 1, "5": 1, "6": 2}, "q": [], "order": [1, 2], "done": [1, 2], "cap": "Lấy đỉnh 2 (bậc vào 0) ra và ghi vào thứ tự topo."}, {"kind": "push", "t0": 7.0, "dur": 1.05, "line": 6, "u": 2, "v": 3, "indeg": {"1": 0, "2": 0, "3": 0, "4": 1, "5": 1, "6": 2}, "q": [3], "order": [1, 2], "done": [1, 2], "cap": "Xong 2 → giảm indeg[3] về 0, đẩy 3 vào hàng đợi q!"}, {"kind": "pop", "t0": 8.05, "dur": 1.0, "line": 4, "u": 3, "v": 0, "indeg": {"1": 0, "2": 0, "3": 0, "4": 1, "5": 1, "6": 2}, "q": [], "order": [1, 2, 3], "done": [1, 2, 3], "cap": "Lấy đỉnh 3 (bậc vào 0) ra và ghi vào thứ tự topo."}, {"kind": "push", "t0": 9.05, "dur": 1.05, "line": 6, "u": 3, "v": 4, "indeg": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 1, "6": 2}, "q": [4], "order": [1, 2, 3], "done": [1, 2, 3], "cap": "Xong 3 → giảm indeg[4] về 0, đẩy 4 vào hàng đợi q!"}, {"kind": "push", "t0": 10.1, "dur": 1.05, "line": 6, "u": 3, "v": 5, "indeg": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 2}, "q": [4, 5], "order": [1, 2, 3], "done": [1, 2, 3], "cap": "Xong 3 → giảm indeg[5] về 0, đẩy 5 vào hàng đợi q!"}, {"kind": "pop", "t0": 11.15, "dur": 1.0, "line": 4, "u": 4, "v": 0, "indeg": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 2}, "q": [5], "order": [1, 2, 3, 4], "done": [1, 2, 3, 4], "cap": "Lấy đỉnh 4 (bậc vào 0) ra và ghi vào thứ tự topo."}, {"kind": "dec", "t0": 12.15, "dur": 0.9, "line": 6, "u": 4, "v": 6, "indeg": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 1}, "q": [5], "order": [1, 2, 3, 4], "done": [1, 2, 3, 4], "cap": "Xong 4 → giảm indeg[6] còn 1."}, {"kind": "pop", "t0": 13.05, "dur": 1.0, "line": 4, "u": 5, "v": 0, "indeg": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 1}, "q": [], "order": [1, 2, 3, 4, 5], "done": [1, 2, 3, 4, 5], "cap": "Lấy đỉnh 5 (bậc vào 0) ra và ghi vào thứ tự topo."}, {"kind": "push", "t0": 14.05, "dur": 1.05, "line": 6, "u": 5, "v": 6, "indeg": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0}, "q": [6], "order": [1, 2, 3, 4, 5], "done": [1, 2, 3, 4, 5], "cap": "Xong 5 → giảm indeg[6] về 0, đẩy 6 vào hàng đợi q!"}, {"kind": "pop", "t0": 15.1, "dur": 1.0, "line": 4, "u": 6, "v": 0, "indeg": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0}, "q": [], "order": [1, 2, 3, 4, 5, 6], "done": [1, 2, 3, 4, 5, 6], "cap": "Lấy đỉnh 6 (bậc vào 0) ra và ghi vào thứ tự topo."}, {"kind": "outro", "t0": 16.1, "dur": 3.2, "line": -1, "u": 0, "v": 0, "indeg": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0}, "q": [], "order": [1, 2, 3, 4, 5, 6], "done": [1, 2, 3, 4, 5, 6], "cap": "Đủ 6/6 đỉnh → thứ tự topo hợp lệ: 1 → 2 → 3 → 4 → 5 → 6, O(n + m)!"}], TOTAL=19.3, POS={"1": [130, 120], "2": [130, 320], "3": [390, 220], "4": [630, 120], "5": [630, 320], "6": [850, 220]}, EDGES=[[1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6]], CODE=["for (int u = 1; u <= n; u++)", "  if (indeg[u] == 0) q.push(u);", "while (!q.empty()) {", "  int u = q.front(); q.pop();", "  order.push_back(u);", "  for (int v : g[u])", "    if (--indeg[v] == 0) q.push(v);", "}"];
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\b(for|int|if|while|empty|front|pop|push|push_back)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x; else break;}
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,idx)=>d.classList.toggle('hl',e.line===idx));
+  let sHtml=`<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="26" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#38BDF8"/></marker><marker id="arrA" markerWidth="10" markerHeight="10" refX="26" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#FBBF24"/></marker></defs>`;
+  for(const [u,v] of EDGES){
+    const [x1,y1]=POS[u],[x2,y2]=POS[v];
+    const act=(e.u===u&&e.v===v);
+    const doneU=e.done.includes(u);
+    const col=act?'#FBBF24':(doneU?'#334155':'#38BDF8');
+    const mk=act?'url(#arrA)':'url(#arr)';
+    sHtml+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${act?7:4}" marker-end="${mk}" opacity="${doneU&&!act?.35:1}"/>`;
+  }
+  document.getElementById('esvg').innerHTML=sHtml;
+  let nHtml='';
+  for(let u=1;u<=6;u++){
+    const [x,y]=POS[u];
+    const inv=e.indeg[u];
+    let ex='vui';
+    if(e.done.includes(u)) ex='mung';
+    if(e.u===u&&(e.kind==='pop'||e.kind==='dec')) ex='nghi';
+    if(e.v===u&&e.kind==='push') ex='mung';
+    const cls=(inv===0)?'ibadge z':'ibadge';
+    nHtml+=`<div class="node" style="left:${x}px;top:${y}px">${VOI(ex,u,90)}<div class="${cls}">in=${inv}</div></div>`;
+  }
+  document.getElementById('nodes').innerHTML=nHtml;
+  document.getElementById('qbar').innerHTML='<span style="color:#7DD3FC">q: </span>'+(e.q.length?e.q.map(x=>`<span class="chip">${x}</span>`).join(''):'<span style="color:#64748B">(rỗng)</span>');
+  document.getElementById('obar').innerHTML='<span style="color:#4ADE80">Thứ tự: </span>'+(e.order.length?e.order.join(' → '):'<span style="color:#64748B">(chưa có)</span>');
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL; const _tm=/[?&]t=([\d.]+)/.exec(location.search); renderAt(_tm?parseFloat(_tm[1]):0);
+</script></body></html>

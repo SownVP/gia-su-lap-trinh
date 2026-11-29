@@ -1,0 +1,97 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:80px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:125px;font-size:42px;font-weight:600;line-height:1.32;color:#F8FAFC}
+.maskbar{position:absolute;left:60px;right:60px;top:535px;padding:18px 28px;border-radius:24px;background:#0F172A;border:2px solid #1E293B;display:flex;justify-content:center;gap:36px;font:800 42px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#F8FAFC}
+.maskbar b{color:#FBBF24}
+.el{position:absolute;top:675px;width:210px;height:191px}
+.el svg{display:none!important}.el svg.on{display:block!important}
+.bchip{position:absolute;top:885px;width:180px;padding:10px 0;border-radius:18px;background:#1E293B;border:3px solid #334155;text-align:center;font:800 36px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#94A3B8}
+.bchip.on{background:#4ADE80;border-color:#BBF7D0;color:#052E16}
+.sumbox{position:absolute;left:60px;right:60px;top:990px;padding:18px 28px;border-radius:24px;background:rgba(56,189,248,.12);border:2px solid rgba(56,189,248,.35);text-align:center;font:800 42px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#F8FAFC}
+.sumbox.hit{background:rgba(74,222,128,.18);border-color:#4ADE80;color:#4ADE80}
+.code{position:absolute;left:50px;right:50px;top:1140px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:28px 0;font:30px/1.65 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 34px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Bitmask<small>Duyệt tập con bằng số nhị phân · O(n · 2ⁿ)</small></div>
+<div class="cap" id="cap"></div>
+<div class="maskbar" id="mbar">mask = <b>0</b> (000₂)</div>
+<div id="els"></div>
+<div id="chips"></div>
+<div class="sumbox" id="sumbox">Tập con: {} → sum = 0 (cần S = 7)</div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const A=[2,3,5], S=7;
+const CODE=[
+  "for (int mask = 0; mask < (1 << n); mask++) {",
+  "    long long sum = 0;",
+  "    for (int i = 0; i < n; i++)",
+  "        if (mask & (1 << i)) sum += a[i];",
+  "    if (sum == S) ans++;",
+  "}"
+];
+const EV=[
+  {kind:'intro',t0:0,dur:2.5,m:0,line:-1,cap:'Tìm tập con của [2, 3, 5] có tổng = 7 bằng mặt nạ bit (Bitmask)!'},
+  {kind:'step',t0:2.5,dur:1.5,m:0,line:1,cap:'mask = 0 (000₂): không bit nào bật → tập rỗng {}, sum = 0.'},
+  {kind:'step',t0:4.0,dur:1.5,m:1,line:3,cap:'mask = 1 (001₂): bit 0 bật → chọn {2}, sum = 2.'},
+  {kind:'step',t0:5.5,dur:1.5,m:2,line:3,cap:'mask = 2 (010₂): bit 1 bật → chọn {3}, sum = 3.'},
+  {kind:'step',t0:7.0,dur:1.5,m:3,line:3,cap:'mask = 3 (011₂): bit 0, 1 bật → chọn {2, 3}, sum = 5.'},
+  {kind:'step',t0:8.5,dur:1.5,m:4,line:3,cap:'mask = 4 (100₂): bit 2 bật → chọn {5}, sum = 5.'},
+  {kind:'hit',t0:10.0,dur:2.4,m:5,line:4,cap:'mask = 5 (101₂): bit 0, 2 bật → {2, 5} có sum = 7 == S!'},
+  {kind:'step',t0:12.4,dur:1.5,m:6,line:3,cap:'mask = 6 (110₂): bit 1, 2 bật → {3, 5}, sum = 8.'},
+  {kind:'step',t0:13.9,dur:1.5,m:7,line:3,cap:'mask = 7 (111₂): cả 3 bit bật → {2, 3, 5}, sum = 10.'},
+  {kind:'outro',t0:15.4,dur:3.4,m:5,line:-1,cap:'Mỗi số 0..2ⁿ−1 ứng với đúng 1 tập con — không cần đệ quy!'}
+];
+const TOTAL=18.8;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(for|int|long|if)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const els=document.getElementById('els'), chips=document.getElementById('chips');
+const X=[145,435,725];
+for(let i=0;i<3;i++){
+  const svgs=['vui','nghi','mung','roi'].map(e=>VOI(e,A[i],210).replace('<svg','<svg data-e="'+e+'"')).join('');
+  els.insertAdjacentHTML('beforeend',`<div class="el" id="e${i}" style="left:${X[i]}px">${svgs}</div>`);
+  chips.insertAdjacentHTML('beforeend',`<div class="bchip" id="ch${i}" style="left:${X[i]+15}px">bit ${i}: 0</div>`);
+}
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  const m=e.m;
+  const bin=((m>>2)&1)+''+((m>>1)&1)+''+(m&1);
+  document.getElementById('mbar').innerHTML=`mask = <b>${m}</b> (${bin}₂)`;
+  let picked=[], sum=0;
+  for(let i=0;i<3;i++){
+    const on=((m>>i)&1)===1;
+    if(on){picked.push(A[i]); sum+=A[i];}
+    const d=document.getElementById('e'+i), ch=document.getElementById('ch'+i);
+    let y=675+Math.sin(t*3+i)*4, op=on?1:0.28, ex=on?'vui':'roi';
+    if(e.kind==='intro'){op=1; ex='vui';}
+    else if((e.kind==='hit'||e.kind==='outro')&&on){ex='mung'; y=675-Math.abs(Math.sin((t-e.t0)*4+i*.5))*22;}
+    d.style.top=y+'px'; d.style.opacity=op;
+    d.querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===ex));
+    ch.className='bchip'+(on?' on':'');
+    ch.textContent=`bit ${i}: ${on?1:0}`;
+  }
+  const sb=document.getElementById('sumbox');
+  sb.className='sumbox'+(sum===S?' hit':'');
+  sb.textContent=`Tập con: {${picked.join(', ')}} → sum = ${sum}`+(sum===S?' == 7 (ĐÚNG!)':' (cần S = 7)');
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

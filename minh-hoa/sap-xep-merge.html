@@ -1,0 +1,130 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:80px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:125px;font-size:42px;font-weight:600;line-height:1.32;color:#F8FAFC}
+.lbl{position:absolute;left:60px;font-size:32px;font-weight:700;color:#94A3B8}
+.el{position:absolute;width:150px;height:136px}
+.el svg{display:none!important}.el svg.on{display:block!important}
+.box{position:absolute;top:565px;height:210px;border:4px dashed #38BDF8;border-radius:24px;background:rgba(56,189,248,.06);opacity:0;box-sizing:border-box}
+.box.r{border-color:#FBBF24;background:rgba(251,191,36,.06)}
+.box b{position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:#38BDF8;color:#0B1220;font-size:28px;padding:3px 16px;border-radius:12px;white-space:nowrap}
+.box.r b{background:#FBBF24}
+.slot{position:absolute;top:940px;width:136px;height:120px;border-radius:22px;border:4px dashed #334155;background:#0F172A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:52px;color:#475569;box-sizing:border-box}
+.slot.fill{border-style:solid;border-color:#4ADE80;background:#14532D;color:#DCFCE7}
+.cmp{position:absolute;left:60px;right:60px;top:1100px;height:90px;border-radius:22px;background:rgba(56,189,248,.12);border:2px solid rgba(56,189,248,.35);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:42px;color:#F8FAFC;opacity:0}
+.code{position:absolute;left:50px;right:50px;top:1220px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:22px 0;font:29px/1.52 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 30px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Merge Sort<small>Sắp xếp trộn · O(n log n)</small></div>
+<div class="cap" id="cap"></div>
+<div class="box" id="bl"><b>Nửa trái</b></div>
+<div class="box r" id="br"><b>Nửa phải</b></div>
+<div id="els"></div>
+<div class="lbl" style="top:885px">Mảng tạm khi trộn (tmp)</div>
+<div id="slots"></div>
+<div class="cmp" id="cmp"></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const A=[8,3,6,1,5,2];
+const CODE=[
+  "void merge_sort(int l, int r) {",
+  "    if (l >= r) return;",
+  "    int m = (l + r) / 2;",
+  "    merge_sort(l, m); merge_sort(m + 1, r);",
+  "    int i = l, j = m + 1;",
+  "    while (i <= m || j <= r)",
+  "        tmp.push_back((j>r || (i<=m && a[i]<=a[j]))",
+  "                      ? a[i++] : a[j++]);",
+  "}"
+];
+const EV=[
+  {kind:'intro',t0:0,dur:2.5,arr:[8,3,6,1,5,2],tmp:[],line:-1,cap:'Sắp xếp 6 Bé VOI bằng cách chia đôi rồi trộn lại.'},
+  {kind:'split',t0:2.5,dur:1.8,arr:[8,3,6,1,5,2],tmp:[],l:[0,2],r:[3,5],line:2,cap:'Chia đôi mảng thành nửa trái [8, 3, 6] và nửa phải [1, 5, 2].'},
+  {kind:'sub1',t0:4.3,dur:1.8,arr:[3,6,8,1,5,2],tmp:[3,6,8],l:[0,1],r:[2,2],line:3,cap:'Sắp xếp xong nửa trái: [3, 6, 8].'},
+  {kind:'sub2',t0:6.1,dur:1.8,arr:[3,6,8,1,2,5],tmp:[1,2,5],l:[3,4],r:[5,5],line:3,cap:'Sắp xếp xong nửa phải: [1, 2, 5].'},
+  {kind:'mstep',t0:7.9,dur:1.4,arr:[3,6,8,1,2,5],tmp:[1],hi:0,hj:3,pick:3,line:6,cap:'Trộn: so sánh đầu hai nửa 3 và 1 → chọn 1.'},
+  {kind:'mstep',t0:9.3,dur:1.4,arr:[3,6,8,1,2,5],tmp:[1,2],hi:0,hj:4,pick:4,line:6,cap:'So sánh 3 và 2 → chọn 2.'},
+  {kind:'mstep',t0:10.7,dur:1.4,arr:[3,6,8,1,2,5],tmp:[1,2,3],hi:0,hj:5,pick:0,line:6,cap:'So sánh 3 và 5 → chọn 3.'},
+  {kind:'mstep',t0:12.1,dur:1.4,arr:[3,6,8,1,2,5],tmp:[1,2,3,5],hi:1,hj:5,pick:5,line:6,cap:'So sánh 6 và 5 → chọn 5.'},
+  {kind:'mstep',t0:13.5,dur:1.4,arr:[3,6,8,1,2,5],tmp:[1,2,3,5,6],hi:1,hj:-1,pick:1,line:6,cap:'Nửa phải đã hết → đưa 6 vào tmp.'},
+  {kind:'mstep',t0:14.9,dur:1.4,arr:[3,6,8,1,2,5],tmp:[1,2,3,5,6,8],hi:2,hj:-1,pick:2,line:6,cap:'Đưa nốt 8 vào tmp → xong lượt trộn!'},
+  {kind:'done',t0:16.3,dur:2.0,arr:[1,2,3,5,6,8],tmp:[1,2,3,5,6,8],line:8,cap:'Chép ngược tmp về mảng gốc: [1, 2, 3, 5, 6, 8].'},
+  {kind:'outro',t0:18.3,dur:3.2,arr:[1,2,3,5,6,8],tmp:[1,2,3,5,6,8],line:-1,cap:'Chia log₂n tầng, mỗi tầng trộn O(n) → luôn O(n log n)!'}
+];
+const TOTAL=21.5;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(void|int|if|return|while)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const els=document.getElementById('els'), slots=document.getElementById('slots');
+const W=152, X0=84, CX=k=>X0+k*W+(k>=3?28:0);
+for(let k=0;k<6;k++){
+  slots.insertAdjacentHTML('beforeend',`<div class="slot" id="sl${k}" style="left:${74+k*158}px">?</div>`);
+}
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+// Pre-build 6 VOI elements per value
+const VALS=[1,2,3,5,6,8];
+const voiMap={};
+for(const v of VALS){
+  const d=document.createElement('div'); d.className='el'; d.id='v'+v;
+  d.innerHTML=['vui','nghi','mung','roi'].map(e=>VOI(e,v,150).replace('<svg','<svg data-e="'+e+'"')).join('');
+  els.appendChild(d); voiMap[v]=d;
+}
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  const p=cl((t-e.t0)/e.dur);
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  const bl=document.getElementById('bl'), br=document.getElementById('br'), cmp=document.getElementById('cmp');
+  const showBoxes=(e.kind!=='intro'&&e.kind!=='done'&&e.kind!=='outro');
+  bl.style.opacity=showBoxes?1:0; br.style.opacity=showBoxes?1:0;
+  if(showBoxes){
+    bl.style.left=(X0-12)+'px'; bl.style.width=(3*W+12)+'px';
+    br.style.left=(X0+3*W+16)+'px'; br.style.width=(3*W+12)+'px';
+  }
+  const splitGap=(e.kind==='intro'||e.kind==='done'||e.kind==='outro')?0:28;
+  for(let k=0;k<6;k++){
+    const val=e.arr[k], d=voiMap[val];
+    let x=X0+k*W+(k>=3?splitGap:0);
+    let y=605+Math.sin(t*3+k)*4, ex='vui', op=1;
+    if(e.kind==='intro'){const q=ease(cl((t-k*0.1)/0.9)); y=605-(1-q)*260; op=q;}
+    if(e.kind==='mstep'){
+      if(k===e.hi||k===e.hj) ex='nghi';
+      if(k===e.pick){ex='mung'; y-=22*Math.sin(Math.PI*p);}
+      if(e.tmp.slice(0,-1).includes(val)) op=0.25;
+    }
+    if(e.kind==='done'||e.kind==='outro'){ex='mung'; y=605-Math.abs(Math.sin((t-e.t0)*4+k*.4))*22;}
+    d.style.left=x+'px'; d.style.top=y+'px'; d.style.opacity=op;
+    d.querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===ex));
+  }
+  for(let k=0;k<6;k++){
+    const sl=document.getElementById('sl'+k);
+    if(k<e.tmp.length){sl.textContent=e.tmp[k]; sl.className='slot fill';}
+    else{sl.textContent='?'; sl.className='slot';}
+  }
+  if(e.kind==='mstep'){
+    cmp.style.opacity=1;
+    const a=(e.hi>=0)?e.arr[e.hi]:'—', b=(e.hj>=0)?e.arr[e.hj]:'—', pk=e.arr[e.pick];
+    cmp.innerHTML=`<span>Đầu trái: <b style="color:#38BDF8">${a}</b></span><span style="margin:0 24px">vs</span><span>Đầu phải: <b style="color:#FBBF24">${b}</b></span><span style="margin-left:24px;color:#4ADE80">→ Chọn ${pk}</span>`;
+  }else if(e.kind==='outro'){
+    cmp.style.opacity=1;
+    cmp.innerHTML=`<span style="color:#7DD3FC">Chia đôi log₂n tầng · Trộn O(n) → O(n log n)</span>`;
+  }else cmp.style.opacity=0;
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

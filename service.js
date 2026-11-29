@@ -12,6 +12,7 @@ let prices=null,timer=null;
 /* ---------- CSS riêng ---------- */
 const css=document.createElement('style');css.textContent=`
 .svc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 32px}
+.svc-who{margin:0 0 4px;padding:10px 14px;border-radius:10px;background:var(--bg-alt);font-size:15px}
 .svc-step{padding:20px}.svc-step>b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;margin-bottom:6px}
 .svc-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:12px 0 32px}
 .svc-plan{padding:20px;gap:6px}.svc-plan .pr{font-size:26px;font-weight:800;color:var(--text-strong)}.svc-plan .sub{color:var(--muted);font-size:14px}
@@ -111,6 +112,7 @@ async function mountForm(box){
     box.querySelector('#svc-login').onclick=()=>G.login(()=>render());return}
   let imgs=[];
   box.innerHTML=`<form class="svc-form" id="svc-f" novalidate>
+   <p class="svc-who">Đang đăng nhập: <b>${H(me.name)}</b> (${H(me.username)}) · <button type="button" class="wk-link" id="svc-out2">Đăng xuất / đổi tài khoản</button></p>
    <p style="margin:0">Bạn đang có <b>${me.credits}</b> lượt tạo bài · <a href="#cua-toi">xem chi tiết</a></p>
    <label>Loại yêu cầu</label>
    <div class="svc-kind"><label><input type="radio" name="kind" value="problem" checked><span><b>Tạo bài lẻ</b><br><span class="muted">Trừ 1 lượt mỗi bài, tối đa ${prices.req_max} bài một lần</span></span></label>
@@ -126,6 +128,7 @@ async function mountForm(box){
    <p class="jdg-err" id="svc-err" role="alert"></p>
    <p class="muted">Bài thường có trong mục <a href="#cua-toi">Của tôi</a> trong vòng 24 giờ. Đề và ảnh bạn gửi chỉ dùng để tạo bài cho bạn.</p></form>`;
   const f=box.querySelector('#svc-f'),nI=f.querySelector('#svc-n'),cost=f.querySelector('#svc-cost');
+  box.querySelector('#svc-out2').onclick=async()=>{await G.logout();mountForm(box)};
   const upd=()=>{const k=f.kind.value,n=+nI.value||0;nI.min=k==='contest'?prices.contest_min:1;nI.max=k==='contest'?prices.contest_max:prices.req_max;
     cost.innerHTML=k==='contest'?`Chi phí: <b>${vnd(n*prices.contest_per_problem)}</b> (chuyển khoản khi gửi)`:`Dùng <b>${n}</b> lượt · còn lại ${me.credits-n} lượt`};
   f.addEventListener('input',upd);f.addEventListener('change',upd);upd();

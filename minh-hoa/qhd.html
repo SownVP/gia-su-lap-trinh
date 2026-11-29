@@ -1,0 +1,84 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 38%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:170px;font-weight:800;font-size:74px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:120px;font-size:42px;font-weight:600;line-height:1.35;color:#F8FAFC}
+.stage{position:absolute;left:60px;top:525px;width:960px;height:490px;background:#0F172A;border:3px solid #334155;border-radius:26px;overflow:hidden}
+.step{position:absolute;width:118px;border-radius:14px 14px 0 0;background:#1E293B;border:3px solid #334155;border-bottom:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;box-sizing:border-box}
+.step.done{background:rgba(56,189,248,.16);border-color:#38BDF8}
+.step.src{background:rgba(251,191,36,.18);border-color:#FBBF24}
+.step.cur{background:rgba(74,222,128,.22);border-color:#4ADE80}
+.step .val{font:800 36px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#fff}
+.step .lbl{font:600 30px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#94A3B8;margin-top:4px}
+.fbar{position:absolute;left:60px;right:60px;top:1035px;height:90px;background:#0F172A;border:3px solid #1E293B;border-radius:22px;display:flex;align-items:center;justify-content:center;font:800 36px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#FBBF24}
+.code{position:absolute;left:50px;right:50px;top:1150px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:28px 0;font:32px/1.7 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 36px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:55px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Quy hoạch động<small>Dynamic Programming · O(n)</small></div>
+<div class="cap" id="cap"></div>
+<div class="stage"><svg id="asvg" width="960" height="490" style="position:absolute;left:0;top:0"></svg><div id="stairs"></div><div id="walker" style="position:absolute"></div></div>
+<div class="fbar" id="fbar">dp[i] = dp[i-1] + dp[i-2]</div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const EV=[{"kind": "intro", "t0": 0.0, "dur": 2.6, "line": -1, "i": -1, "dp": [null, null, null, null, null, null, null], "cap": "Bé VOI leo cầu thang 6 bậc: mỗi bước nhảy 1 hoặc 2 bậc. Có bao nhiêu cách?"}, {"kind": "base", "t0": 2.6, "dur": 2.0, "line": 0, "i": 1, "dp": [1, 1, null, null, null, null, null], "cap": "Bài toán cơ sở: có 1 cách ở bậc 0 (đứng yên) và 1 cách lên bậc 1."}, {"kind": "look", "t0": 4.6, "dur": 1.1, "line": 1, "i": 2, "dp": [1, 1, null, null, null, null, null], "cap": "Xét bậc 2: có thể bước tới từ bậc 1 hoặc nhảy 2 từ bậc 0."}, {"kind": "calc", "t0": 5.7, "dur": 1.4, "line": 2, "i": 2, "dp": [1, 1, 2, null, null, null, null], "cap": "dp[2] = dp[1] + dp[0] = 1 + 1 = 2 cách."}, {"kind": "look", "t0": 7.1, "dur": 1.1, "line": 1, "i": 3, "dp": [1, 1, 2, null, null, null, null], "cap": "Xét bậc 3: có thể bước tới từ bậc 2 hoặc nhảy 2 từ bậc 1."}, {"kind": "calc", "t0": 8.2, "dur": 1.4, "line": 2, "i": 3, "dp": [1, 1, 2, 3, null, null, null], "cap": "dp[3] = dp[2] + dp[1] = 2 + 1 = 3 cách."}, {"kind": "look", "t0": 9.6, "dur": 1.1, "line": 1, "i": 4, "dp": [1, 1, 2, 3, null, null, null], "cap": "Xét bậc 4: có thể bước tới từ bậc 3 hoặc nhảy 2 từ bậc 2."}, {"kind": "calc", "t0": 10.7, "dur": 1.4, "line": 2, "i": 4, "dp": [1, 1, 2, 3, 5, null, null], "cap": "dp[4] = dp[3] + dp[2] = 3 + 2 = 5 cách."}, {"kind": "look", "t0": 12.1, "dur": 1.1, "line": 1, "i": 5, "dp": [1, 1, 2, 3, 5, null, null], "cap": "Xét bậc 5: có thể bước tới từ bậc 4 hoặc nhảy 2 từ bậc 3."}, {"kind": "calc", "t0": 13.2, "dur": 1.4, "line": 2, "i": 5, "dp": [1, 1, 2, 3, 5, 8, null], "cap": "dp[5] = dp[4] + dp[3] = 5 + 3 = 8 cách."}, {"kind": "look", "t0": 14.6, "dur": 1.1, "line": 1, "i": 6, "dp": [1, 1, 2, 3, 5, 8, null], "cap": "Xét bậc 6: có thể bước tới từ bậc 5 hoặc nhảy 2 từ bậc 4."}, {"kind": "calc", "t0": 15.7, "dur": 1.4, "line": 2, "i": 6, "dp": [1, 1, 2, 3, 5, 8, 13], "cap": "dp[6] = dp[5] + dp[4] = 8 + 5 = 13 cách."}, {"kind": "outro", "t0": 17.1, "dur": 3.2, "line": 4, "i": 6, "dp": [1, 1, 2, 3, 5, 8, 13], "cap": "Kết quả dp[6] = 13 cách! Không tính trùng bài toán con → chỉ O(n)!"}], TOTAL=20.3, CODE=["dp[0] = 1; dp[1] = 1;", "for (int i = 2; i <= n; i++) {", "    dp[i] = dp[i - 1] + dp[i - 2];", "}", "cout << dp[n] << '\\n';"];
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\b(for|int|cout)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x; else break;}
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,idx)=>d.classList.toggle('hl',e.line===idx));
+  let stHtml='';
+  const sx=k=>34+k*130, sh=k=>112+k*33;
+  for(let k=0;k<=6;k++){
+    const x=sx(k), h=sh(k), top=490-h;
+    let cls='step';
+    if(e.dp[k]!==null) cls+=' done';
+    if((e.kind==='look'||e.kind==='calc')&&(k===e.i-1||k===e.i-2)) cls='step src';
+    if(e.i===k&&e.kind!=='base') cls='step cur';
+    if(e.kind==='outro'&&k===6) cls='step cur';
+    const v=e.dp[k]===null?'?':e.dp[k];
+    stHtml+=`<div class="${cls}" style="left:${x}px;top:${top}px;height:${h}px"><div class="val">${v}</div><div class="lbl">b${k}</div></div>`;
+  }
+  document.getElementById('stairs').innerHTML=stHtml;
+  const wk=e.i>=0?e.i:0;
+  const wx=sx(wk)+4, wy=490-sh(wk)-104;
+  let wex='vui';
+  if(e.kind==='look') wex='nghi';
+  if(e.kind==='calc'||e.kind==='outro'||e.kind==='base') wex='mung';
+  document.getElementById('walker').style.left=wx+'px';
+  document.getElementById('walker').style.top=wy+'px';
+  document.getElementById('walker').innerHTML=VOI(wex,e.dp[wk],110);
+  let aHtml=`<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#FBBF24"/></marker></defs>`;
+  if((e.kind==='look'||e.kind==='calc')&&e.i>=2){
+    for(const p of [e.i-1, e.i-2]){
+      const x1=sx(p)+59, y1=490-sh(p)-10, x2=sx(e.i)+59, y2=490-sh(e.i)-10;
+      const cy=Math.min(y1,y2)-70;
+      aHtml+=`<path d="M ${x1} ${y1} Q ${(x1+x2)/2} ${cy} ${x2} ${y2}" fill="none" stroke="#FBBF24" stroke-width="5" marker-end="url(#arr)"/>`;
+    }
+    document.getElementById('fbar').textContent=`dp[${e.i}] = dp[${e.i-1}] (${e.dp[e.i-1]}) + dp[${e.i-2}] (${e.dp[e.i-2]}) = ${e.dp[e.i]===null?'?':e.dp[e.i]}`;
+  }else if(e.kind==='outro'){
+    document.getElementById('fbar').textContent='dp[6] = 13 cách · Mỗi bậc tính đúng 1 lần!';
+  }else{
+    document.getElementById('fbar').textContent='dp[i] = dp[i-1] + dp[i-2]';
+  }
+  document.getElementById('asvg').innerHTML=aHtml;
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL; const _tm=/[?&]t=([\d.]+)/.exec(location.search); renderAt(_tm?parseFloat(_tm[1]):0);
+</script></body></html>

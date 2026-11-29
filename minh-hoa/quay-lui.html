@@ -1,0 +1,109 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:80px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:125px;font-size:42px;font-weight:600;line-height:1.32;color:#F8FAFC}
+#tree{position:absolute;left:0;top:515px;width:1080px;height:560px}
+.walker{position:absolute;width:120px;height:109px;pointer-events:none}
+.walker svg{display:none!important}.walker svg.on{display:block!important}
+.stat{position:absolute;left:60px;right:60px;top:1095px;padding:14px 26px;border-radius:22px;background:#0F172A;border:2px solid #1E293B;text-align:center;font:700 36px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#E2E8F0}
+.stat b{color:#4ADE80}
+.code{position:absolute;left:50px;right:50px;top:1200px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:26px 0;font:31px/1.62 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 34px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Quay lui<small>Backtracking · Sinh dãy nhị phân n = 3</small></div>
+<div class="cap" id="cap"></div>
+<svg id="tree" viewBox="0 0 1080 560"></svg>
+<div class="walker" id="voi"></div>
+<div class="stat" id="stat">Đang thử: <b>—</b> · Đã in: <b>0/8</b></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const CODE=[
+  "void sinh(int i) {",
+  "    if (i == n) { in_kq(); return; }",
+  "    for (int b = 0; b <= 1; b++) {",
+  "        x[i] = b;",
+  "        sinh(i + 1);",
+  "    }",
+  "}"
+];
+const NODES={
+  '':   {x:540,y:48,lbl:'∅'},
+  '0':  {x:300,y:175,lbl:'0'},  '1':  {x:780,y:175,lbl:'1'},
+  '00': {x:180,y:310,lbl:'00'}, '01': {x:420,y:310,lbl:'01'},
+  '10': {x:660,y:310,lbl:'10'}, '11': {x:900,y:310,lbl:'11'},
+  '000':{x:115,y:455,lbl:'000'},'001':{x:235,y:455,lbl:'001'},
+  '010':{x:365,y:455,lbl:'010'},'011':{x:485,y:455,lbl:'011'},
+  '100':{x:595,y:455,lbl:'100'},'101':{x:715,y:455,lbl:'101'},
+  '110':{x:845,y:455,lbl:'110'},'111':{x:965,y:455,lbl:'111'}
+};
+const EV=[
+  {kind:'intro',t0:0,dur:2.5,at:'',done:[],line:-1,cap:'Sinh mọi dãy nhị phân độ dài n = 3 bằng cây quay lui!'},
+  {kind:'go',t0:2.5,dur:1.3,at:'0',done:[],line:3,cap:'Tại i = 0, thử chọn x[0] = 0 rồi đi xuống.'},
+  {kind:'go',t0:3.8,dur:1.3,at:'00',done:[],line:4,cap:'Tại i = 1, chọn x[1] = 0 → nhánh "00".'},
+  {kind:'leaf',t0:5.1,dur:1.4,at:'000',done:['000'],line:1,cap:'i = 3 == n → in nghiệm đầu tiên: 000!'},
+  {kind:'back',t0:6.5,dur:1.4,at:'001',done:['000','001'],line:1,cap:'Quay lui về "00", thử nhánh 1 → in: 001!'},
+  {kind:'back',t0:7.9,dur:1.4,at:'01',done:['000','001'],line:3,cap:'Quay lui về "0", chuyển sang chọn x[1] = 1.'},
+  {kind:'leaf',t0:9.3,dur:1.4,at:'010',done:['000','001','010'],line:1,cap:'Thử tiếp 0 → in 010!'},
+  {kind:'leaf',t0:10.7,dur:1.4,at:'011',done:['000','001','010','011'],line:1,cap:'Quay lui thử 1 → in 011! Xong toàn bộ nửa cây "0".'},
+  {kind:'go',t0:12.1,dur:1.4,at:'1',done:['000','001','010','011'],line:3,cap:'Quay lui về gốc, chọn x[0] = 1 để sang nửa cây bên phải.'},
+  {kind:'leaf',t0:13.5,dur:1.4,at:'100',done:['000','001','010','011','100','101'],line:1,cap:'Nhánh "10": sinh ra 100 và 101.'},
+  {kind:'leaf',t0:14.9,dur:1.5,at:'111',done:['000','001','010','011','100','101','110','111'],line:1,cap:'Nhánh "11": sinh nốt 110 và 111 → đủ 2³ = 8 dãy!'},
+  {kind:'outro',t0:16.4,dur:3.2,at:'',done:['000','001','010','011','100','101','110','111'],line:-1,cap:'Thử từng nhánh, gặp đáy thì in rồi quay lui thử nhánh khác → O(2ⁿ)!'}
+];
+const TOTAL=19.6;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+document.getElementById('voi').innerHTML=['vui','nghi','mung','roi'].map(e=>VOI(e,null,120).replace('<svg','<svg data-e="'+e+'"')).join('');
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(void|int|if|return|for)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const tree=document.getElementById('tree');
+let svgHtml='';
+for(const k of Object.keys(NODES)){
+  if(!k) continue;
+  const p=NODES[k.slice(0,-1)], c=NODES[k];
+  svgHtml+=`<line id="ln_${k}" x1="${p.x}" y1="${p.y}" x2="${c.x}" y2="${c.y}" stroke="#334155" stroke-width="5"/>`;
+}
+for(const [k,v] of Object.entries(NODES)){
+  const r=k.length===3?44:38;
+  svgHtml+=`<g id="nd_${k}"><circle cx="${v.x}" cy="${v.y}" r="${r}" fill="#1E293B" stroke="#475569" stroke-width="4"/><text x="${v.x}" y="${v.y+10}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="${k.length===3?30:32}" fill="#E2E8F0">${v.lbl}</text></g>`;
+}
+tree.innerHTML=svgHtml;
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  for(const k of Object.keys(NODES)){
+    const g=document.getElementById('nd_'+k);
+    const c=g.querySelector('circle'), tx=g.querySelector('text');
+    const isAt=(k===e.at), isDone=e.done.includes(k), onPath=e.at.startsWith(k);
+    c.setAttribute('fill', isAt?'#FBBF24':(isDone?'#4ADE80':(onPath?'#0EA5E9':'#1E293B')));
+    c.setAttribute('stroke', isAt?'#FDE68A':(isDone?'#BBF7D0':(onPath?'#7DD3FC':'#475569')));
+    tx.setAttribute('fill', (isAt||isDone||onPath)?'#0B1220':'#E2E8F0');
+    if(k){
+      const ln=document.getElementById('ln_'+k);
+      ln.setAttribute('stroke', (onPath||isDone)?'#38BDF8':'#334155');
+    }
+  }
+  const nd=NODES[e.at], voi=document.getElementById('voi');
+  voi.style.left=(nd.x-60)+'px'; voi.style.top=(515+nd.y-108)+'px';
+  const ex=(e.kind==='leaf'||e.kind==='outro')?'mung':(e.kind==='back'?'nghi':'vui');
+  voi.querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===ex));
+  document.getElementById('stat').innerHTML=`Đang ở: <b style="color:#FBBF24">${e.at||'gốc ∅'}</b> · Đã in: <b>${e.done.length}/8</b>`;
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

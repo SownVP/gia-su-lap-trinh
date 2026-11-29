@@ -1,0 +1,79 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 38%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:170px;font-weight:800;font-size:74px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:120px;font-size:42px;font-weight:600;line-height:1.35;color:#F8FAFC}
+.stage{position:absolute;left:60px;top:525px;width:960px;height:440px;background:#0F172A;border:3px solid #334155;border-radius:26px;overflow:hidden}
+.node{position:absolute;width:104px;text-align:center;transform:translate(-50%,-50%)}
+.stat{position:absolute;left:60px;right:60px;top:982px;height:142px;background:#0F172A;border:3px solid #1E293B;border-radius:22px;padding:14px 24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:10px;font:700 30px 'DejaVu Sans Mono','JetBrains Mono',monospace}
+.echip{display:inline-block;margin:2px 8px 2px 0;padding:3px 10px;border-radius:10px;background:#1E293B;border:2px solid #334155;color:#94A3B8}
+.echip.acc{background:rgba(74,222,128,.2);border-color:#4ADE80;color:#4ADE80}
+.echip.rej{background:rgba(248,113,113,.2);border-color:#F87171;color:#FCA5A5;text-decoration:line-through}
+.echip.cur{background:rgba(251,191,36,.22);border-color:#FBBF24;color:#FDE68A}
+.code{position:absolute;left:50px;right:50px;top:1148px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:24px 0;font:30px/1.62 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 30px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:55px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Cây khung nhỏ nhất<small>Thuật toán Kruskal · O(m log m)</small></div>
+<div class="cap" id="cap"></div>
+<div class="stage"><svg id="esvg" width="960" height="440" style="position:absolute;left:0;top:0"></svg><div id="nodes"></div></div>
+<div class="stat"><div id="summary"></div><div id="elist"></div></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const EV=[{"kind": "intro", "t0": 0.0, "dur": 2.6, "line": -1, "cur": null, "acc": [], "rej": [], "tong": 0, "cap": "Tìm Cây khung nhỏ nhất (MST) nối 5 đỉnh bằng thuật toán Kruskal."}, {"kind": "sort", "t0": 2.6, "dur": 1.8, "line": 0, "cur": null, "acc": [], "rej": [], "tong": 0, "cap": "Bước 1: Sắp xếp mọi cạnh theo trọng số tăng dần: 1, 2, 3, 4, 5, 6."}, {"kind": "chk", "t0": 4.4, "dur": 1.0, "line": 2, "cur": 0, "acc": [], "rej": [], "tong": 0, "cap": "Xét cạnh (1, 2) trọng số 1: kiểm tra cùng nhóm DSU chưa?"}, {"kind": "take", "t0": 5.4, "dur": 1.35, "line": 3, "cur": 0, "acc": [0], "rej": [], "tong": 1, "cap": "Khác nhóm → chọn cạnh (1, 2, w=1)! Tổng = 1."}, {"kind": "chk", "t0": 6.75, "dur": 1.0, "line": 2, "cur": 1, "acc": [0], "rej": [], "tong": 1, "cap": "Xét cạnh (3, 4) trọng số 2: kiểm tra cùng nhóm DSU chưa?"}, {"kind": "take", "t0": 7.75, "dur": 1.35, "line": 3, "cur": 1, "acc": [0, 1], "rej": [], "tong": 3, "cap": "Khác nhóm → chọn cạnh (3, 4, w=2)! Tổng = 3."}, {"kind": "chk", "t0": 9.1, "dur": 1.0, "line": 2, "cur": 2, "acc": [0, 1], "rej": [], "tong": 3, "cap": "Xét cạnh (2, 3) trọng số 3: kiểm tra cùng nhóm DSU chưa?"}, {"kind": "take", "t0": 10.1, "dur": 1.35, "line": 3, "cur": 2, "acc": [0, 1, 2], "rej": [], "tong": 6, "cap": "Khác nhóm → chọn cạnh (2, 3, w=3)! Tổng = 6."}, {"kind": "chk", "t0": 11.45, "dur": 1.0, "line": 2, "cur": 3, "acc": [0, 1, 2], "rej": [], "tong": 6, "cap": "Xét cạnh (1, 3) trọng số 4: kiểm tra cùng nhóm DSU chưa?"}, {"kind": "skip", "t0": 12.45, "dur": 1.5, "line": 2, "cur": 3, "acc": [0, 1, 2], "rej": [3], "tong": 6, "cap": "Cùng nhóm (1 và 3 đã nối) → BỎ cạnh 4 vì tạo chu trình!"}, {"kind": "chk", "t0": 13.95, "dur": 1.0, "line": 2, "cur": 4, "acc": [0, 1, 2], "rej": [3], "tong": 6, "cap": "Xét cạnh (4, 5) trọng số 5: kiểm tra cùng nhóm DSU chưa?"}, {"kind": "take", "t0": 14.95, "dur": 1.35, "line": 3, "cur": 4, "acc": [0, 1, 2, 4], "rej": [3], "tong": 11, "cap": "Khác nhóm → chọn cạnh (4, 5, w=5)! Tổng = 11."}, {"kind": "stop", "t0": 16.3, "dur": 1.2, "line": 4, "cur": 4, "acc": [0, 1, 2, 4], "rej": [3], "tong": 11, "cap": "Đã đủ n − 1 = 4 cạnh → dừng sớm!"}, {"kind": "outro", "t0": 17.5, "dur": 3.2, "line": -1, "cur": null, "acc": [0, 1, 2, 4], "rej": [3], "tong": 11, "cap": "Xong! Cây khung nhỏ nhất có tổng trọng số = 11, độ phức tạp O(m log m)."}], TOTAL=20.7, POS={"1": [160, 125], "2": [460, 85], "3": [300, 345], "4": [650, 345], "5": [800, 130]}, EDGES=[[1, 2, 1], [3, 4, 2], [2, 3, 3], [1, 3, 4], [4, 5, 5], [2, 5, 6]], CODE=["sort(edges.begin(), edges.end()); // theo w t\u0103ng", "for (auto [w, u, v] : edges) {", "  if (dsu.unite(u, v)) {", "    tong += w;", "    if (++dem == n - 1) break;", "  }", "}"];
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(sort|for|auto|if|break)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x; else break;}
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,idx)=>d.classList.toggle('hl',e.line===idx));
+  let sHtml='';
+  EDGES.forEach(([u,v,w],idx)=>{
+    const [x1,y1]=POS[u],[x2,y2]=POS[v];
+    const isAcc=e.acc.includes(idx), isRej=e.rej.includes(idx), isCur=e.cur===idx;
+    const col=isAcc?'#4ADE80':(isRej&&isCur?'#F87171':(isCur?'#FBBF24':'#334155'));
+    const dash=(isRej&&isCur)?'stroke-dasharray="12 10"':'';
+    const sw=isAcc||isCur?7:4;
+    const mx=(x1+x2)/2, my=(y1+y2)/2;
+    sHtml+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${sw}" ${dash}/>`;
+    sHtml+=`<circle cx="${mx}" cy="${my}" r="20" fill="#0F172A" stroke="${col}" stroke-width="2"/><text x="${mx}" y="${my+10}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="28" fill="${isAcc||isCur?'#fff':'#94A3B8'}">${w}</text>`;
+  });
+  document.getElementById('esvg').innerHTML=sHtml;
+  let nHtml='';
+  for(let u=1;u<=5;u++){
+    const [x,y]=POS[u];
+    let ex='vui';
+    if(e.cur!==null&&(EDGES[e.cur][0]===u||EDGES[e.cur][1]===u)){
+      ex=e.kind==='skip'?'roi':(e.kind==='take'?'mung':'nghi');
+    }
+    if(e.kind==='outro') ex='mung';
+    nHtml+=`<div class="node" style="left:${x}px;top:${y}px">${VOI(ex,u,96)}</div>`;
+  }
+  document.getElementById('nodes').innerHTML=nHtml;
+  document.getElementById('summary').innerHTML=`<span>Đã chọn: <b style="color:#4ADE80">${e.acc.length}/4</b> cạnh</span> &nbsp;·&nbsp; <span>Tổng MST = <b style="color:#FBBF24">${e.tong}</b></span>`;
+  document.getElementById('elist').innerHTML=EDGES.map(([u,v,w],idx)=>{
+    let c='echip';
+    if(e.acc.includes(idx)) c+=' acc';
+    else if(e.rej.includes(idx)) c+=' rej';
+    else if(e.cur===idx) c+=' cur';
+    return `<span class="${c}">(${u},${v}):${w}</span>`;
+  }).join('');
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL; const _tm=/[?&]t=([\d.]+)/.exec(location.search); renderAt(_tm?parseFloat(_tm[1]):0);
+</script></body></html>

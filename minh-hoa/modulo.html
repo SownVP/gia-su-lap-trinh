@@ -1,0 +1,102 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:80px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:125px;font-size:42px;font-weight:600;line-height:1.32;color:#F8FAFC}
+.narr{position:absolute;left:60px;right:60px;top:525px;height:185px;display:flex;align-items:center;gap:28px}
+.narr .vwrap{width:190px;height:173px;flex-shrink:0}
+.narr .vwrap svg{display:none!important}.narr .vwrap svg.on{display:block!important}
+.eq{flex:1;padding:20px 26px;border-radius:24px;background:#0F172A;border:2px solid #1E293B;font:800 42px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#F8FAFC;text-align:center}
+.bits{position:absolute;left:60px;right:60px;top:745px;display:flex;justify-content:center;gap:26px}
+.bit{width:205px;height:175px;border-radius:24px;background:#1E293B;border:4px solid #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box}
+.bit.act{background:#FBBF24;border-color:#FDE68A;color:#0B1220}
+.bit.ok{background:#4ADE80;border-color:#BBF7D0;color:#052E16}
+.bit.skip{background:#0F172A;border-color:#1E293B;opacity:.45}
+.bit .bval{font-weight:800;font-size:58px;line-height:1}
+.bit .bpw{font:700 30px 'DejaVu Sans Mono','JetBrains Mono',monospace;margin-top:10px;opacity:.85}
+.vars{position:absolute;left:60px;right:60px;top:960px;display:flex;justify-content:center;gap:22px}
+.vars div{min-width:265px;padding:18px 20px;border-radius:22px;background:#0F172A;border:2px solid #1E293B;text-align:center;font:700 36px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.vars div span{color:#FBBF24}
+.code{position:absolute;left:50px;right:50px;top:1105px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:22px 0;font:29px/1.55 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 32px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Luỹ thừa nhanh<small>Binary Exponentiation · O(log b)</small></div>
+<div class="cap" id="cap"></div>
+<div class="narr"><div class="vwrap" id="voi"></div><div class="eq" id="eq">3¹³ mod 100 = ?</div></div>
+<div class="bits" id="bits"></div>
+<div class="vars"><div>res = <span id="vres">1</span></div><div>a = <span id="va" style="color:#38BDF8">3</span></div><div>b = <span id="vb" style="color:#4ADE80">13</span></div></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const CODE=[
+  "long long pow_mod(long long a, long long b, long long mod) {",
+  "    long long res = 1; a %= mod;",
+  "    while (b > 0) {",
+  "        if (b & 1) res = res * a % mod;",
+  "        a = a * a % mod;",
+  "        b >>= 1;",
+  "    }",
+  "    return res;",
+  "}"
+];
+const EV=[
+  {kind:'intro',t0:0,dur:2.5,bit:-1,res:1,a:3,b:13,line:-1,eq:'3¹³ mod 100 = ?',cap:'Tính 3¹³ mod 100 mà không cần nhân 13 lần: tách số mũ theo bit!'},
+  {kind:'init',t0:2.5,dur:1.8,bit:-1,res:1,a:3,b:13,line:1,eq:'13 = 1101₂ = 8 + 4 + 1',cap:'Số 13 viết nhị phân là 1101₂. Khởi tạo res = 1, a = 3, b = 13.'},
+  {kind:'mul',t0:4.3,dur:1.8,bit:3,res:3,a:3,b:13,line:3,eq:'res = 1 × 3 ≡ 3',cap:'Bit cuối của 13 là 1 → nhân res với a: res = 1 × 3 = 3.'},
+  {kind:'sq',t0:6.1,dur:1.4,bit:3,res:3,a:9,b:6,line:4,eq:'a = 3² = 9, b = 6 (110₂)',cap:'Bình phương a = 3² = 9 và dịch phải b: 13 → 6.'},
+  {kind:'skip',t0:7.5,dur:1.6,bit:2,res:3,a:9,b:6,line:3,eq:'Bit cuối của 6 là 0 → bỏ qua',cap:'Bit cuối của 6 là 0 → KHÔNG nhân vào res.'},
+  {kind:'sq',t0:9.1,dur:1.4,bit:2,res:3,a:81,b:3,line:4,eq:'a = 9² = 81, b = 3 (11₂)',cap:'Bình phương a = 9² = 81 và dịch phải b: 6 → 3.'},
+  {kind:'mul',t0:10.5,dur:1.8,bit:1,res:43,a:81,b:3,line:3,eq:'res = 3 × 81 % 100 = 43',cap:'Bit cuối của 3 là 1 → nhân res = 3 × 81 mod 100 = 43.'},
+  {kind:'sq',t0:12.3,dur:1.4,bit:1,res:43,a:61,b:1,line:4,eq:'a = 81² % 100 = 61, b = 1',cap:'Bình phương a = 81² mod 100 = 61, dịch phải b: 3 → 1.'},
+  {kind:'mul',t0:13.7,dur:1.8,bit:0,res:23,a:61,b:1,line:3,eq:'res = 43 × 61 % 100 = 23',cap:'Bit cuối của 1 là 1 → res = 43 × 61 mod 100 = 23!'},
+  {kind:'done',t0:15.5,dur:1.8,bit:-1,res:23,a:21,b:0,line:7,eq:'3¹³ mod 100 = 23!',cap:'b = 0 → dừng vòng lặp, trả về res = 23.'},
+  {kind:'outro',t0:17.3,dur:3.2,bit:-1,res:23,a:21,b:0,line:-1,cap:'Chỉ cần 4 bước thay vì 13! Với b = 10¹⁸ cũng chỉ ~60 bước → O(log b)!'}
+];
+const TOTAL=20.5;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+document.getElementById('voi').innerHTML=['vui','nghi','mung','roi'].map(e=>VOI(e,null,190).replace('<svg','<svg data-e="'+e+'"')).join('');
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(long|while|if|return)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const BITS=[{b:1,p:'3⁸'},{b:1,p:'3⁴'},{b:0,p:'3²'},{b:1,p:'3¹'}];
+const bcont=document.getElementById('bits');
+for(let k=0;k<4;k++){
+  bcont.insertAdjacentHTML('beforeend',`<div class="bit" id="bt${k}"><div class="bval">${BITS[k].b}</div><div class="bpw">${BITS[k].p}</div></div>`);
+}
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  document.getElementById('cap').textContent=e.cap;
+  document.getElementById('eq').textContent=e.eq;
+  document.getElementById('vres').textContent=e.res;
+  document.getElementById('va').textContent=e.a;
+  document.getElementById('vb').textContent=e.b;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  for(let k=0;k<4;k++){
+    const bt=document.getElementById('bt'+k);
+    let cls='bit';
+    if(k===e.bit) cls='bit act';
+    else if(k>e.bit && e.bit>=0) cls=BITS[k].b?'bit ok':'bit skip';
+    else if(e.kind==='done'||e.kind==='outro') cls=BITS[k].b?'bit ok':'bit skip';
+    bt.className=cls;
+  }
+  let ex='vui';
+  if(e.kind==='init'||e.kind==='sq') ex='nghi';
+  else if(e.kind==='skip') ex='roi';
+  else if(e.kind==='mul'||e.kind==='done'||e.kind==='outro') ex='mung';
+  document.getElementById('voi').querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===ex));
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

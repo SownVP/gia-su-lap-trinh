@@ -221,8 +221,9 @@ form.reg [aria-invalid=true]{border-color:#DC2626!important;background:#FEF2F2}
   <a class="nav__logo" href="#trang-chu"><img src="img/logo.jpg" alt="" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
   <button class="nav__toggle" id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Mở menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="nav__menu" id="menu">
-    <a href="#khoa-hoc">Khoá học</a><a href="#wiki">Wiki</a><a href="#de-thi">Contest</a><a href="#test">Test trình độ</a><a href="#giang-vien">Giảng viên</a>
-    <a class="btn btn--primary btn--sm" href="#dang-ky">Đăng ký</a>
+    <a href="#khoa-hoc">Khoá học</a><div class="nav__grp"><button type="button" class="nav__gbtn" aria-expanded="false" aria-controls="nav-hoc">Học tập<span class="nav__car" aria-hidden="true">▾</span></button><div class="nav__sub" id="nav-hoc"><a href="#wiki"><b>Wiki</b><small>Bài giảng theo chủ đề, có hoạt ảnh</small></a><a href="#bai-tap"><b>Bài tập</b><small>Kho bài chấm tự động, lọc theo độ khó</small></a><a href="#de-thi"><b>Contest</b><small>Đề thi chính thức và đề luyện tập</small></a><a href="#xep-hang"><b>Bảng xếp hạng</b><small>Điểm tích luỹ của mọi người</small></a></div></div><a href="#test">Test trình độ</a><a href="#giang-vien">Giảng viên</a>
+    <a class="nav__acc" id="nav-acc" href="#ho-so" data-acc>Đăng nhập</a>
+    <a class="btn btn--primary btn--sm" href="#dang-ky" title="Đăng ký học với gia sư">Đăng ký học</a>
   </div>
 </div></nav>
 
@@ -360,6 +361,7 @@ const KT=[{id:'co-ban',code:'test-co-ban',t:'Contest Cơ bản',tag:'Mức 1 · 
 function ktSet(k){return{id:'kt-'+k.id,title:'Test trình độ: '+k.t,href:'#kt-'+k.id,crumb:[['#test','Test trình độ']],cf:k.cf,time:'60 phút',note:'Thể thức IOI như kì thi HSG: 3 bài, mỗi bài 100 điểm chia theo subtask. Cách xếp lớp: '+k.x+'.',p:k.p.map((n,j)=>({l:LET[j],n,code:k.code+'-'+LET[j].toLowerCase()}))}}
 function exSet(e){return{id:'dt-'+e.id,title:e.title,href:'#dt-'+e.id,crumb:[['#de-thi','Contest'],['#de-thi/chinh-thuc','Đề thi chính thức']],cf:e.cf||'',time:e.time,p:e.p.map(p=>({l:p.l,n:p.n,code:e.id+'-'+p.l.toLowerCase(),h:p.h}))}}
 function wkSet(w){const ps=PROBS[w.id]||[];return{id:'luyen-'+w.id,title:w.t,href:'#luyen-'+w.id,crumb:[['#de-thi','Contest'],['#de-thi/luyen-tap','Đề luyện tập']],wiki:'#w-'+w.id,cf:CONTESTS[w.id]||'',time:'',p:ps.map((p,j)=>({l:LET[j],n:p.n,st:p.st,code:w.id+'-'+LET[j].toLowerCase()}))}}
+window.allSets=()=>[...WIKI.filter(w=>(PROBS[w.id]||[]).length).map(w=>Object.assign(wkSet(w),{kind:'cd',topic:w.t,cap:w.cap})),...EXAMS.map(e=>Object.assign(exSet(e),{kind:e.kind,topic:e.title})),...KT.map(k=>Object.assign(ktSet(k),{kind:'test',topic:'Test '+k.t.replace('Contest ','')}))];
 window.setOfCode=code=>{const k=KT.find(x=>code.startsWith(x.code+'-')&&code.length===x.code.length+2);if(k)return ktSet(k);const e=EXAMS.find(x=>code.startsWith(x.id+'-')&&code.length===x.id.length+2);if(e)return exSet(e);const w=WIKI.find(x=>code.startsWith(x.id+'-')&&code.length===x.id.length+2);return w?wkSet(w):null};
 const PW={1:10,2:20,3:40,4:80};
 window.pmeta=code=>{const ex=(window.PMETA||{})[code]||{};const st0=window.setOfCode(code);let st=ex.st,tags=ex.tags,hint=ex.hint;
@@ -394,6 +396,9 @@ ${(w.pro||[]).length?`<section class="wk-pro" id="hv" data-wk="${w.id}" data-cou
 <nav class="wnav" aria-label="Bài khác">${pv?`<a class="btn btn--ghost btn--sm" href="#w-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}${nx?`<a class="btn btn--ghost btn--sm" href="#w-${nx.id}">${esc(nx.t)} →</a>`:`<a class="btn btn--primary btn--sm" href="#test">Làm test trình độ</a>`}</nav>
 </div></section>`}
 const V={
+'bai-tap':()=>`<section class="page"><div class="container"><div id="bt" data-view="bai"><p class="muted">Đang tải danh sách bài…</p></div></div></section>`,
+'ho-so':()=>`<section class="page"><div class="container"><div id="bt" data-view="profile"><p class="muted">Đang mở trang cá nhân…</p></div></div></section>`,
+'xep-hang':()=>`<section class="page"><div class="container"><div id="bt" data-view="rank"><p class="muted">Đang tải bảng xếp hạng…</p></div></div></section>`,
 'trang-chu':()=>`<section class="page"><div class="container">
   <div class="hero"><div class="hero__text"><span class="pill">Lớp học lập trình thi đấu C++</span><h1>Làm chủ thuật toán - Chinh phục kì thi</h1><p class="lead">Xây dựng nền tảng lập trình vững chắc, bứt phá điểm số trên trường và sẵn sàng cho các kì thi Học sinh giỏi, thi chuyên Tin các cấp. Giảng viên đạt giải Quốc gia trực tiếp dạy.</p><p class="hero__proof"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="#FBBF24" stroke="#D97706" stroke-width="2"/><path d="M8 2l4 6 4-6" fill="none" stroke="#EF4444" stroke-width="3"/></svg><span>Gia sư đạt <b>Giải Nhì</b>, <b>Giải Ba</b> HSG Quốc gia môn Tin, <b>HCV</b> Trại hè Hùng Vương cùng nhiều giải cao ở các kì thi chính thức khác</span></p><div class="btn-row"><a class="btn btn--primary" href="#khoa-hoc">Xem các khoá học</a><a class="btn btn--ghost" href="#test">Làm test trình độ miễn phí</a></div></div>
   <img src="img/hero.svg" alt="Góc học lập trình với máy tính báo bài đúng"></div>
@@ -487,11 +492,10 @@ function alignTo(id){const t=++alignTok;const go=()=>{if(t!==alignTok)return;con
 function route(){
   const r0=(location.hash||'#trang-chu').slice(1);
   const [r,sub]=r0.split('/');
-  if(r0==='bai-tap'){location.replace('#wiki');return}
   const c=courseOf(r),wk=wikiOf(r),ex=examOf(r),lw=r.startsWith('luyen-')?wikiOf('w-'+r.slice(6)):null,kt=r.startsWith('kt-')?KT.find(k=>'kt-'+k.id===r):null,lam=r==='lam'&&sub?sub:null;
   const home=r==='khoa-hoc';
-  app.innerHTML=lam?lamView(lam):kt?contestView(ktSet(kt)):lw?contestView(wkSet(lw)):ex?examView(ex):wk?wikiView(wk):c?courseView(c):home?V['trang-chu']():(V[r]||V['trang-chu'])();
-  const navKey=kt||(lam&&lam.startsWith('test-'))?'test':ex||lw||lam?'de-thi':wk?'wiki':c||home?'khoa-hoc':(V[r]?r:'trang-chu');
+  app.innerHTML=lam?lamView(lam):kt?contestView(ktSet(kt)):lw?contestView(wkSet(lw)):ex?examView(ex):wk?wikiView(wk):c?courseView(c):home?V['trang-chu']():(V[r]||(/^u-\d+$/.test(r)?V['ho-so']:V['trang-chu']))();
+  const navKey=r==='xep-hang'?'bai-tap':kt||(lam&&lam.startsWith('test-'))?'test':ex||lw||lam?'de-thi':wk?'wiki':c||home?'khoa-hoc':(V[r]?r:'trang-chu');
   document.querySelectorAll('.nav__menu a:not(.btn)').forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.title=(lam?'Làm bài – ':kt?ktSet(kt).title+' – ':lw?lw.t+' – Contest – ':ex?ex.title+' – Contest – ':wk?wk.t+' – Wiki – ':c?c.title+' – ':'')+'GIA SƯ LẬP TRÌNH';
   if(home)alignTo('sec-khoa-hoc');else if(sub&&document.getElementById('s-'+sub))alignTo('s-'+sub);else{alignTok++;window.scrollTo({top:0,behavior:'instant'})}
@@ -626,8 +630,8 @@ form.addEventListener('submit',e=>{e.preventDefault();ask(inp.value);inp.value='
 window.__botAnswer=answer;window.openBot=()=>toggle(true);
 })();
 </script>
-<link rel="stylesheet" href="judge.css">
+<link rel="stylesheet" href="judge.css"><link rel="stylesheet" href="baitap.css">
 <script src="judge.js"></script>
-<script src="service.js"></script><script src="voi.js"></script>
+<script src="service.js"></script><script src="baitap.js"></script><script src="voi.js"></script>
 </body>
 </html>

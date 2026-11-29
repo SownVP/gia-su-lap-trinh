@@ -1,0 +1,152 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:80px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:125px;font-size:42px;font-weight:600;line-height:1.32;color:#F8FAFC}
+.walker{position:absolute;top:525px;width:210px;height:191px}
+.walker svg{display:none!important}.walker svg.on{display:block!important}
+.lbl{position:absolute;left:60px;font-size:32px;font-weight:700;color:#94A3B8}
+.cell{position:absolute;width:126px;height:112px;border-radius:20px;background:#1E293B;border:4px solid #334155;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:52px;color:#fff;box-sizing:border-box}
+.cell.act{background:#FBBF24;border-color:#FDE68A;color:#0B1220}
+.cell.seg{background:#0EA5E9;border-color:#7DD3FC;color:#0B1220}
+.cell.plus{background:#4ADE80;border-color:#BBF7D0;color:#052E16}
+.cell.minus{background:#F87171;border-color:#FECACA;color:#450A0A}
+.idx{position:absolute;width:126px;text-align:center;font:600 30px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#94A3B8}
+.formula{position:absolute;left:60px;right:60px;top:1145px;height:115px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:46px;background:rgba(56,189,248,.12);border:2px solid rgba(56,189,248,.35);opacity:0}
+.code{position:absolute;left:50px;right:50px;top:1310px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:28px 0;font:32px/1.65 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 36px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Tổng tiền tố<small>Prefix Sum · O(n + q)</small></div>
+<div class="cap" id="cap"></div>
+<div class="lbl" style="top:735px">Mảng gốc a[1..6]</div>
+<div id="arow"></div>
+<div class="lbl" style="top:935px">Mảng cộng dồn S[0..6]</div>
+<div id="srow"></div>
+<div class="walker" id="voi"></div>
+<div class="formula" id="fml"></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const A=[3,5,2,7,4,6], S=[0,3,8,10,17,21,27];
+const CODE=[
+  "vector<long long> S(n + 1, 0);",
+  "for (int i = 1; i <= n; i++)",
+  "    S[i] = S[i - 1] + a[i];",
+  "// Tổng đoạn [l, r]:",
+  "long long ans = S[r] - S[l - 1];"
+];
+const EV=[
+  {kind:'intro',t0:0,dur:2.5,line:-1,i:-1,cap:'Có 6 ô số. Làm sao tính nhanh tổng mọi đoạn [l, r] trong O(1)?'},
+  {kind:'init',t0:2.5,dur:1.2,line:0,i:0,cap:'Khởi tạo mảng cộng dồn S[0] = 0.'},
+  {kind:'build',t0:3.7,dur:1.3,line:2,i:1,cap:'S[1] = S[0] + a[1] = 0 + 3 = 3.'},
+  {kind:'build',t0:5.0,dur:1.3,line:2,i:2,cap:'S[2] = S[1] + a[2] = 3 + 5 = 8.'},
+  {kind:'build',t0:6.3,dur:1.3,line:2,i:3,cap:'S[3] = S[2] + a[3] = 8 + 2 = 10.'},
+  {kind:'build',t0:7.6,dur:1.3,line:2,i:4,cap:'S[4] = S[3] + a[4] = 10 + 7 = 17.'},
+  {kind:'build',t0:8.9,dur:1.3,line:2,i:5,cap:'S[5] = S[4] + a[5] = 17 + 4 = 21.'},
+  {kind:'build',t0:10.2,dur:1.3,line:2,i:6,cap:'S[6] = S[5] + a[6] = 21 + 6 = 27.'},
+  {kind:'q_ask',t0:11.5,dur:1.8,line:3,i:4,cap:'Truy vấn: tính tổng đoạn [3, 5] gồm a[3] + a[4] + a[5].'},
+  {kind:'q_s5',t0:13.3,dur:1.6,line:4,i:5,cap:'Lấy S[5] = 21 (tổng từ ô 1 đến ô 5).'},
+  {kind:'q_s2',t0:14.9,dur:1.6,line:4,i:2,cap:'Trừ đi phần dư bên trái S[2] = 8 (tổng từ ô 1 đến ô 2).'},
+  {kind:'q_ans',t0:16.5,dur:2.0,line:4,i:4,cap:'Kết quả: S[5] - S[2] = 21 - 8 = 13 (đúng bằng 2 + 7 + 4)!'},
+  {kind:'outro',t0:18.5,dur:3.2,line:-1,i:4,cap:'Xây S một lần O(n), mọi truy vấn chỉ 1 phép trừ O(1)!'}
+];
+const TOTAL=21.7;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+document.getElementById('voi').innerHTML=['vui','nghi','mung','roi'].map(e=>VOI(e,null,210).replace('<svg','<svg data-e="'+e+'"')).join('');
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(vector|long|int|for)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const W=138, X0=56, CX=k=>X0+k*W;
+const arow=document.getElementById('arow'), srow=document.getElementById('srow');
+for(let k=1;k<=6;k++){
+  arow.insertAdjacentHTML('beforeend',`<div class="cell" id="a${k}" style="left:${CX(k)}px;top:780px">${A[k-1]}</div><div class="idx" style="left:${CX(k)}px;top:896px">a[${k}]</div>`);
+}
+for(let k=0;k<=6;k++){
+  srow.insertAdjacentHTML('beforeend',`<div class="cell" id="s${k}" style="left:${CX(k)}px;top:980px">?</div><div class="idx" style="left:${CX(k)}px;top:1096px">S[${k}]</div>`);
+}
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  const p=cl((t-e.t0)/e.dur);
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  // builtCount
+  let built=-1;
+  if(e.kind==='init')built=0;
+  else if(e.kind==='build')built=p>0.35?e.i:e.i-1;
+  else if(e.kind!=='intro')built=6;
+  for(let k=1;k<=6;k++){
+    const ac=document.getElementById('a'+k);
+    let cls='cell';
+    if(e.kind==='build'&&k===e.i)cls='cell act';
+    if((e.kind==='q_ask'||e.kind==='q_ans'||e.kind==='outro')&&k>=3&&k<=5)cls='cell seg';
+    if(e.kind==='q_s5'&&k<=5)cls='cell plus';
+    if(e.kind==='q_s2'&&k<=2)cls='cell minus';
+    ac.className=cls;
+  }
+  for(let k=0;k<=6;k++){
+    const sc=document.getElementById('s'+k);
+    sc.textContent=k<=built?S[k]:'?';
+    sc.style.opacity=k<=built?1:0.35;
+    let cls='cell';
+    if(e.kind==='init'&&k===0)cls='cell act';
+    if(e.kind==='build'&&k===e.i)cls='cell plus';
+    if(e.kind==='build'&&k===e.i-1)cls='cell act';
+    if((e.kind==='q_s5'||e.kind==='q_ans')&&k===5)cls='cell plus';
+    if((e.kind==='q_s2'||e.kind==='q_ans')&&k===2)cls='cell minus';
+    sc.className=cls;
+  }
+  // VOI position & expr
+  const voi=document.getElementById('voi');
+  let vx=CX(3)+63-105, vy=525+Math.sin(t*3)*4, ex='vui';
+  if(e.kind==='intro'){vx=CX(3)-42-(1-ease(cl(t/1.5)))*700}
+  else if(e.kind==='init'){vx=CX(0)+63-105;ex='nghi'}
+  else if(e.kind==='build'){
+    const from=CX(e.i-1)+63-105, to=CX(e.i)+63-105;
+    vx=from+(to-from)*ease(cl(p*1.6));
+    ex=p>0.5?'mung':'nghi';
+  }else if(e.kind==='q_ask'){vx=CX(4)+63-105;ex='nghi'}
+  else if(e.kind==='q_s5'){vx=CX(5)+63-105;ex='vui'}
+  else if(e.kind==='q_s2'){vx=CX(2)+63-105;ex='roi'}
+  else {vx=CX(4)+63-105;ex='mung';vy=525-Math.abs(Math.sin(t*4))*24}
+  voi.style.left=vx+'px'; voi.style.top=vy+'px';
+  voi.querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===ex));
+  // Formula bar
+  const fml=document.getElementById('fml');
+  if(e.kind==='build'){
+    fml.style.opacity=1;
+    fml.innerHTML=`<span>S[${e.i}] =</span><span style="color:#FBBF24">${S[e.i-1]}</span><span>+</span><span style="color:#38BDF8">${A[e.i-1]}</span><span>=</span><span style="color:#4ADE80">${S[e.i]}</span>`;
+  }else if(e.kind==='q_ask'){
+    fml.style.opacity=1;
+    fml.innerHTML=`<span>Đoạn [3, 5]: a[3] + a[4] + a[5] = ?</span>`;
+  }else if(e.kind==='q_s5'){
+    fml.style.opacity=1;
+    fml.innerHTML=`<span style="color:#4ADE80">S[5] = 21</span>`;
+  }else if(e.kind==='q_s2'){
+    fml.style.opacity=1;
+    fml.innerHTML=`<span style="color:#4ADE80">S[5] = 21</span><span>−</span><span style="color:#F87171">S[2] = 8</span>`;
+  }else if(e.kind==='q_ans'){
+    fml.style.opacity=1;
+    fml.innerHTML=`<span>S[5] − S[2] =</span><span style="color:#4ADE80">21</span><span>−</span><span style="color:#F87171">8</span><span>=</span><span style="color:#FBBF24">13</span>`;
+  }else if(e.kind==='outro'){
+    fml.style.opacity=1;
+    fml.innerHTML=`<span style="color:#7DD3FC">Xây O(n) · Mỗi truy vấn O(1)</span>`;
+  }else{
+    fml.style.opacity=0;
+  }
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

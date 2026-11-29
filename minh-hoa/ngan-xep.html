@@ -1,0 +1,93 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 38%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:170px;font-weight:800;font-size:76px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:120px;font-size:42px;font-weight:600;line-height:1.35;color:#F8FAFC}
+.row{position:absolute;left:60px;right:60px;top:545px;height:255px}
+.el{position:absolute;width:150px;text-align:center}
+.el .voi-box{width:150px;height:136px;margin:0 auto}
+.el .idx{font:700 30px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#94A3B8;margin-top:4px}
+.el .ans{display:inline-block;margin-top:6px;padding:4px 16px;border-radius:12px;background:#1E293B;border:2px solid #334155;font:700 30px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#64748B}
+.el .ans.ok{background:rgba(74,222,128,.18);border-color:#4ADE80;color:#4ADE80}
+.el .ans.cur{background:rgba(251,191,36,.2);border-color:#FBBF24;color:#FBBF24}
+.st-box{position:absolute;left:60px;top:835px;width:540px;height:415px;background:#0F172A;border:3px solid #334155;border-radius:26px;padding:18px 24px;box-sizing:border-box}
+.st-ttl{font-size:32px;font-weight:800;color:#7DD3FC;margin-bottom:12px}
+.st-items{position:relative;height:325px;display:flex;flex-direction:column-reverse;gap:10px;justify-content:flex-start}
+.st-item{height:68px;border-radius:16px;background:#1E293B;border:3px solid #38BDF8;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:700 32px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#fff}
+.st-item.pop{background:rgba(248,113,113,.2);border-color:#F87171;color:#FCA5A5}
+.st-item.new{background:rgba(74,222,128,.2);border-color:#4ADE80;color:#BBF7D0}
+.st-empty{font-size:32px;color:#64748B;text-align:center;margin-top:110px}
+.info-box{position:absolute;right:60px;top:835px;width:390px;height:415px;background:#0F172A;border:3px solid #1E293B;border-radius:26px;padding:20px 24px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.info-txt{width:100%;font:700 32px/1.45 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1;text-align:left}
+.info-txt b{color:#FBBF24}
+.code{position:absolute;left:50px;right:50px;top:1290px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:24px 0;font:30px/1.6 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 34px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:55px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Ngăn xếp đơn điệu<small>Monotone Stack · O(n)</small></div>
+<div class="cap" id="cap"></div>
+<div class="row" id="row"></div>
+<div class="st-box"><div class="st-ttl">Ngăn xếp st (chỉ số : giá trị)</div><div class="st-items" id="st"></div></div>
+<div class="info-box"><div id="mascot"></div><div class="info-txt" id="info"></div></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const EV=[{"kind": "intro", "t0": 0.0, "dur": 2.6, "line": -1, "i": -1, "st": [], "ans": [null, null, null, null, null, null], "cap": "Tìm phần tử lớn hơn gần nhất bên trái bằng Ngăn xếp đơn điệu."}, {"kind": "pick", "t0": 2.6, "dur": 0.9, "line": 1, "i": 0, "st": [], "ans": [null, null, null, null, null, null], "cap": "Xét i = 1 (voi 4): so sánh với đỉnh ngăn xếp."}, {"kind": "ans", "t0": 3.5, "dur": 0.95, "line": 4, "i": 0, "st": [], "ans": [0, null, null, null, null, null], "cap": "Ngăn xếp rỗng: không có số lớn hơn bên trái, ans[1] = 0."}, {"kind": "push", "t0": 4.45, "dur": 0.85, "line": 5, "i": 0, "st": [0], "ans": [0, null, null, null, null, null], "cap": "Đẩy i = 1 (voi 4) vào đỉnh ngăn xếp."}, {"kind": "pick", "t0": 5.3, "dur": 0.9, "line": 1, "i": 1, "st": [0], "ans": [0, null, null, null, null, null], "cap": "Xét i = 2 (voi 2): so sánh với đỉnh ngăn xếp."}, {"kind": "ans", "t0": 6.2, "dur": 0.95, "line": 4, "i": 1, "st": [0], "ans": [0, 1, null, null, null, null], "cap": "Đỉnh còn lại là 1 (voi 4): ans[2] = 1."}, {"kind": "push", "t0": 7.15, "dur": 0.85, "line": 5, "i": 1, "st": [0, 1], "ans": [0, 1, null, null, null, null], "cap": "Đẩy i = 2 (voi 2) vào đỉnh ngăn xếp."}, {"kind": "pick", "t0": 8.0, "dur": 0.9, "line": 1, "i": 2, "st": [0, 1], "ans": [0, 1, null, null, null, null], "cap": "Xét i = 3 (voi 5): so sánh với đỉnh ngăn xếp."}, {"kind": "pop", "t0": 8.9, "dur": 0.95, "line": 3, "i": 2, "pop_idx": 1, "st": [0, 1], "ans": [0, 1, null, null, null, null], "cap": "a[2] = 2 ≤ 5: loại voi 2 khỏi ngăn xếp."}, {"kind": "pop", "t0": 9.85, "dur": 0.95, "line": 3, "i": 2, "pop_idx": 0, "st": [0], "ans": [0, 1, null, null, null, null], "cap": "a[1] = 4 ≤ 5: loại voi 4 khỏi ngăn xếp."}, {"kind": "ans", "t0": 10.8, "dur": 0.95, "line": 4, "i": 2, "st": [], "ans": [0, 1, 0, null, null, null], "cap": "Ngăn xếp rỗng: không có số lớn hơn bên trái, ans[3] = 0."}, {"kind": "push", "t0": 11.75, "dur": 0.85, "line": 5, "i": 2, "st": [2], "ans": [0, 1, 0, null, null, null], "cap": "Đẩy i = 3 (voi 5) vào đỉnh ngăn xếp."}, {"kind": "pick", "t0": 12.6, "dur": 0.9, "line": 1, "i": 3, "st": [2], "ans": [0, 1, 0, null, null, null], "cap": "Xét i = 4 (voi 1): so sánh với đỉnh ngăn xếp."}, {"kind": "ans", "t0": 13.5, "dur": 0.95, "line": 4, "i": 3, "st": [2], "ans": [0, 1, 0, 3, null, null], "cap": "Đỉnh còn lại là 3 (voi 5): ans[4] = 3."}, {"kind": "push", "t0": 14.45, "dur": 0.85, "line": 5, "i": 3, "st": [2, 3], "ans": [0, 1, 0, 3, null, null], "cap": "Đẩy i = 4 (voi 1) vào đỉnh ngăn xếp."}, {"kind": "pick", "t0": 15.3, "dur": 0.9, "line": 1, "i": 4, "st": [2, 3], "ans": [0, 1, 0, 3, null, null], "cap": "Xét i = 5 (voi 6): so sánh với đỉnh ngăn xếp."}, {"kind": "pop", "t0": 16.2, "dur": 0.95, "line": 3, "i": 4, "pop_idx": 3, "st": [2, 3], "ans": [0, 1, 0, 3, null, null], "cap": "a[4] = 1 ≤ 6: loại voi 1 khỏi ngăn xếp."}, {"kind": "pop", "t0": 17.15, "dur": 0.95, "line": 3, "i": 4, "pop_idx": 2, "st": [2], "ans": [0, 1, 0, 3, null, null], "cap": "a[3] = 5 ≤ 6: loại voi 5 khỏi ngăn xếp."}, {"kind": "ans", "t0": 18.1, "dur": 0.95, "line": 4, "i": 4, "st": [], "ans": [0, 1, 0, 3, 0, null], "cap": "Ngăn xếp rỗng: không có số lớn hơn bên trái, ans[5] = 0."}, {"kind": "push", "t0": 19.05, "dur": 0.85, "line": 5, "i": 4, "st": [4], "ans": [0, 1, 0, 3, 0, null], "cap": "Đẩy i = 5 (voi 6) vào đỉnh ngăn xếp."}, {"kind": "pick", "t0": 19.9, "dur": 0.9, "line": 1, "i": 5, "st": [4], "ans": [0, 1, 0, 3, 0, null], "cap": "Xét i = 6 (voi 3): so sánh với đỉnh ngăn xếp."}, {"kind": "ans", "t0": 20.8, "dur": 0.95, "line": 4, "i": 5, "st": [4], "ans": [0, 1, 0, 3, 0, 5], "cap": "Đỉnh còn lại là 5 (voi 6): ans[6] = 5."}, {"kind": "push", "t0": 21.75, "dur": 0.85, "line": 5, "i": 5, "st": [4, 5], "ans": [0, 1, 0, 3, 0, 5], "cap": "Đẩy i = 6 (voi 3) vào đỉnh ngăn xếp."}, {"kind": "outro", "t0": 22.6, "dur": 3.2, "line": -1, "i": -1, "st": [4, 5], "ans": [0, 1, 0, 3, 0, 5], "cap": "Mỗi phần tử vào và ra ngăn xếp tối đa 1 lần → tổng thời gian O(n)!"}], TOTAL=25.8, A=[4, 2, 5, 1, 6, 3], CODE=["vector<int> st;", "for (int i = 1; i <= n; i++) {", "    while (!st.empty() && a[st.back()] <= a[i])", "        st.pop_back();", "    ans[i] = st.empty() ? 0 : st.back();", "    st.push_back(i);", "}"];
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\b(vector|int|for|while|empty|back|pop_back|push_back)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+const cl=x=>Math.max(0,Math.min(1,x));
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x; else break;}
+  const p=cl((t-e.t0)/e.dur);
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,idx)=>d.classList.toggle('hl',e.line===idx));
+  const row=document.getElementById('row');
+  let rHtml='';
+  for(let k=0;k<A.length;k++){
+    const x=k*162;
+    let ex='vui', dy=Math.sin(t*3+k)*3;
+    if(e.i===k){ex=(e.kind==='ans'||e.kind==='push')?'mung':'nghi'; dy=-12;}
+    if(e.kind==='pop'&&e.pop_idx===k){ex='roi';}
+    if(e.kind==='outro'){ex='mung'; dy=-Math.abs(Math.sin(t*4+k*.7))*14;}
+    const aVal=e.ans[k];
+    const cls=aVal===null?'ans':(e.i===k&&e.kind==='ans'?'ans cur':'ans ok');
+    rHtml+=`<div class="el" style="left:${x}px;top:${dy}px"><div class="voi-box">${VOI(ex,A[k],145)}</div><div class="idx">i=${k+1}</div><div class="${cls}">ans=${aVal===null?'?':aVal}</div></div>`;
+  }
+  row.innerHTML=rHtml;
+  const stEl=document.getElementById('st');
+  if(!e.st.length){
+    stEl.innerHTML='<div class="st-empty">(ngăn xếp rỗng)</div>';
+  }else{
+    stEl.innerHTML=e.st.map((idx,pos)=>{
+      let c='st-item';
+      if(e.kind==='pop'&&idx===e.pop_idx) c+=' pop';
+      if(e.kind==='push'&&pos===e.st.length-1) c+=' new';
+      const tag=pos===e.st.length-1?' ← đỉnh':'';
+      return `<div class="${c}"><span>i = ${idx+1}</span><span>a[${idx+1}] = ${A[idx]}${tag}</span></div>`;
+    }).join('');
+  }
+  let mex='vui';
+  if(e.kind==='pick'||e.kind==='pop') mex='nghi';
+  if(e.kind==='ans'||e.kind==='push'||e.kind==='outro') mex='mung';
+  document.getElementById('mascot').innerHTML=VOI(mex,null,190);
+  const curI=e.i>=0?`i = <b>${e.i+1}</b> (a[i]=<b>${A[e.i]}</b>)`:'Hoàn tất';
+  const topS=e.st.length?`st.back() = <b>${e.st[e.st.length-1]+1}</b>`:'st rỗng';
+  document.getElementById('info').innerHTML=`<div>${curI}</div><div>${topS}</div><div>Đã xét: <b>${e.ans.filter(x=>x!==null).length}/${A.length}</b></div>`;
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL; const _tm=/[?&]t=([\d.]+)/.exec(location.search); renderAt(_tm?parseFloat(_tm[1]):0);
+</script></body></html>

@@ -1,0 +1,76 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 38%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:170px;font-weight:800;font-size:74px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:120px;font-size:42px;font-weight:600;line-height:1.35;color:#F8FAFC}
+.stage{position:absolute;left:60px;top:525px;width:960px;height:470px;background:#0F172A;border:3px solid #334155;border-radius:26px;overflow:hidden}
+.node{position:absolute;width:120px;text-align:center;transform:translate(-50%,-50%)}
+.dbadge{display:inline-block;margin-top:2px;padding:2px 14px;border-radius:12px;background:#1E293B;border:2px solid #475569;font:800 30px 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.dbadge.fix{background:rgba(74,222,128,.2);border-color:#4ADE80;color:#4ADE80}
+.dbadge.upd{background:rgba(251,191,36,.22);border-color:#FBBF24;color:#FDE68A}
+.pq-bar{position:absolute;left:60px;right:60px;top:1015px;height:82px;background:#0F172A;border:3px solid #1E293B;border-radius:20px;display:flex;align-items:center;gap:14px;padding:0 24px;font:700 30px 'DejaVu Sans Mono','JetBrains Mono',monospace;box-sizing:border-box}
+.pq-chip{padding:6px 14px;border-radius:12px;background:#1E293B;border:2px solid #38BDF8;color:#fff}
+.code{position:absolute;left:50px;right:50px;top:1120px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:20px 0;font:30px/1.55 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 30px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:55px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Thuật toán Dijkstra<small>Shortest Path · O((n+m) log n)</small></div>
+<div class="cap" id="cap"></div>
+<div class="stage"><svg id="esvg" width="960" height="470" style="position:absolute;left:0;top:0"></svg><div id="nodes"></div></div>
+<div class="pq-bar"><span style="color:#7DD3FC">pq:</span><span id="pq"></span></div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const EV=[{"kind": "intro", "t0": 0.0, "dur": 2.6, "d": {"1": 999, "2": 999, "3": 999, "4": 999, "5": 999, "6": 999}, "par": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0}, "fixed": [], "pq": [], "line": -1, "u": 0, "v": 0, "skip": false, "cap": "Tìm đường ngắn nhất từ đỉnh 1 tới đỉnh 6 bằng thuật toán Dijkstra."}, {"kind": "init", "t0": 2.6, "dur": 1.3, "d": {"1": 0, "2": 999, "3": 999, "4": 999, "5": 999, "6": 999}, "par": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0}, "fixed": [], "pq": [[0, 1]], "line": 0, "u": 1, "v": 0, "skip": false, "cap": "Đặt d[1] = 0, các đỉnh khác = ∞. Đẩy (0, 1) vào min-heap pq."}, {"kind": "pop", "t0": 3.9, "dur": 0.95, "d": {"1": 0, "2": 999, "3": 999, "4": 999, "5": 999, "6": 999}, "par": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0}, "fixed": [1], "pq": [], "line": 2, "u": 1, "v": 0, "skip": false, "cap": "Chốt đỉnh 1 với khoảng cách ngắn nhất d[1] = 0."}, {"kind": "relax", "t0": 4.85, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 999, "4": 999, "5": 999, "6": 999}, "par": {"1": 0, "2": 1, "3": 0, "4": 0, "5": 0, "6": 0}, "fixed": [1], "pq": [[2, 2]], "line": 6, "u": 1, "v": 2, "skip": false, "cap": "Qua cạnh (1→2, w=2): d[2] giảm ∞ → 2."}, {"kind": "relax", "t0": 6.0, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 5, "4": 999, "5": 999, "6": 999}, "par": {"1": 0, "2": 1, "3": 1, "4": 0, "5": 0, "6": 0}, "fixed": [1], "pq": [[2, 2], [5, 3]], "line": 6, "u": 1, "v": 3, "skip": false, "cap": "Qua cạnh (1→3, w=5): d[3] giảm ∞ → 5."}, {"kind": "pop", "t0": 7.15, "dur": 0.95, "d": {"1": 0, "2": 2, "3": 5, "4": 999, "5": 999, "6": 999}, "par": {"1": 0, "2": 1, "3": 1, "4": 0, "5": 0, "6": 0}, "fixed": [1, 2], "pq": [[5, 3]], "line": 2, "u": 2, "v": 0, "skip": false, "cap": "Chốt đỉnh 2 với khoảng cách ngắn nhất d[2] = 2."}, {"kind": "relax", "t0": 8.1, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 3, "4": 999, "5": 999, "6": 999}, "par": {"1": 0, "2": 1, "3": 2, "4": 0, "5": 0, "6": 0}, "fixed": [1, 2], "pq": [[3, 3], [5, 3]], "line": 6, "u": 2, "v": 3, "skip": false, "cap": "Qua cạnh (2→3, w=1): d[3] giảm 5 → 3."}, {"kind": "relax", "t0": 9.25, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 3, "4": 9, "5": 999, "6": 999}, "par": {"1": 0, "2": 1, "3": 2, "4": 2, "5": 0, "6": 0}, "fixed": [1, 2], "pq": [[3, 3], [5, 3], [9, 4]], "line": 6, "u": 2, "v": 4, "skip": false, "cap": "Qua cạnh (2→4, w=7): d[4] giảm ∞ → 9."}, {"kind": "pop", "t0": 10.4, "dur": 0.95, "d": {"1": 0, "2": 2, "3": 3, "4": 9, "5": 999, "6": 999}, "par": {"1": 0, "2": 1, "3": 2, "4": 2, "5": 0, "6": 0}, "fixed": [1, 2, 3], "pq": [[5, 3], [9, 4]], "line": 2, "u": 3, "v": 0, "skip": false, "cap": "Chốt đỉnh 3 với khoảng cách ngắn nhất d[3] = 3."}, {"kind": "relax", "t0": 11.35, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 999, "6": 999}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 0, "6": 0}, "fixed": [1, 2, 3], "pq": [[5, 3], [5, 4], [9, 4]], "line": 6, "u": 3, "v": 4, "skip": false, "cap": "Qua cạnh (3→4, w=2): d[4] giảm 9 → 5."}, {"kind": "relax", "t0": 12.5, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 9, "6": 999}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 3, "6": 0}, "fixed": [1, 2, 3], "pq": [[5, 3], [5, 4], [9, 4], [9, 5]], "line": 6, "u": 3, "v": 5, "skip": false, "cap": "Qua cạnh (3→5, w=6): d[5] giảm ∞ → 9."}, {"kind": "skip", "t0": 13.65, "dur": 1.1, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 9, "6": 999}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 3, "6": 0}, "fixed": [1, 2, 3], "pq": [[5, 4], [9, 4], [9, 5]], "line": 3, "u": 3, "v": 0, "skip": true, "cap": "Lấy (5, 3): khác d[3] = 3 (cặp cũ) → bỏ qua!"}, {"kind": "pop", "t0": 14.75, "dur": 0.95, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 9, "6": 999}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 3, "6": 0}, "fixed": [1, 2, 3, 4], "pq": [[9, 4], [9, 5]], "line": 2, "u": 4, "v": 0, "skip": false, "cap": "Chốt đỉnh 4 với khoảng cách ngắn nhất d[4] = 5."}, {"kind": "relax", "t0": 15.7, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 6, "6": 999}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 0}, "fixed": [1, 2, 3, 4], "pq": [[6, 5], [9, 4], [9, 5]], "line": 6, "u": 4, "v": 5, "skip": false, "cap": "Qua cạnh (4→5, w=1): d[5] giảm 9 → 6."}, {"kind": "relax", "t0": 16.85, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 6, "6": 9}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 4}, "fixed": [1, 2, 3, 4], "pq": [[6, 5], [9, 4], [9, 5], [9, 6]], "line": 6, "u": 4, "v": 6, "skip": false, "cap": "Qua cạnh (4→6, w=4): d[6] giảm ∞ → 9."}, {"kind": "pop", "t0": 18.0, "dur": 0.95, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 6, "6": 9}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 4}, "fixed": [1, 2, 3, 4, 5], "pq": [[9, 4], [9, 5], [9, 6]], "line": 2, "u": 5, "v": 0, "skip": false, "cap": "Chốt đỉnh 5 với khoảng cách ngắn nhất d[5] = 6."}, {"kind": "relax", "t0": 18.95, "dur": 1.15, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 6, "6": 8}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5}, "fixed": [1, 2, 3, 4, 5], "pq": [[8, 6], [9, 4], [9, 5], [9, 6]], "line": 6, "u": 5, "v": 6, "skip": false, "cap": "Qua cạnh (5→6, w=2): d[6] giảm 9 → 8."}, {"kind": "pop", "t0": 20.1, "dur": 0.95, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 6, "6": 8}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5}, "fixed": [1, 2, 3, 4, 5, 6], "pq": [[9, 4], [9, 5], [9, 6]], "line": 2, "u": 6, "v": 0, "skip": false, "cap": "Chốt đỉnh 6 với khoảng cách ngắn nhất d[6] = 8."}, {"kind": "outro", "t0": 21.05, "dur": 3.2, "d": {"1": 0, "2": 2, "3": 3, "4": 5, "5": 6, "6": 8}, "par": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5}, "fixed": [1, 2, 3, 4, 5, 6], "pq": [[9, 4], [9, 5], [9, 6]], "line": -1, "u": 6, "v": 0, "skip": false, "path": [1, 2, 3, 4, 5, 6], "cap": "Xong! Đường ngắn nhất 1 → 6 là 1 → 2 → 3 → 4 → 5 → 6 (tổng = 8), O((n+m) log n)."}], TOTAL=24.25, POS={"1": [110, 225], "2": [330, 85], "3": [330, 365], "4": [610, 85], "5": [610, 365], "6": [835, 225]}, EDGES=[[1, 2, 2], [1, 3, 5], [2, 3, 1], [2, 4, 7], [3, 4, 2], [3, 5, 6], [4, 5, 1], [4, 6, 4], [5, 6, 2]], CODE=["d[1] = 0; pq.push({0, 1});", "while (!pq.empty()) {", "  auto [du, u] = pq.top(); pq.pop();", "  if (du != d[u]) continue; // b\u1ecf c\u1eb7p c\u0169", "  for (auto [v, w] : g[u])", "    if (d[u] + w < d[v]) {", "      d[v] = d[u] + w; par[v] = u;", "      pq.push({d[v], v});", "    }", "}"];
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(while|auto|if|continue|for|empty|top|pop|push)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x; else break;}
+  document.getElementById('cap').textContent=e.cap;
+  document.querySelectorAll('.code div').forEach((d,idx)=>d.classList.toggle('hl',e.line===idx));
+  const pathSet=new Set();
+  if(e.path) for(let i=0;i+1<e.path.length;i++){pathSet.add(e.path[i]+'-'+e.path[i+1]);pathSet.add(e.path[i+1]+'-'+e.path[i]);}
+  let sHtml='';
+  for(const [u,v,w] of EDGES){
+    const [x1,y1]=POS[u],[x2,y2]=POS[v];
+    const active=(e.u===u&&e.v===v)||(e.u===v&&e.v===u);
+    const inPath=pathSet.has(u+'-'+v);
+    const col=inPath?'#4ADE80':(active?'#FBBF24':'#334155');
+    const sw=inPath||active?7:4;
+    const mx=(x1+x2)/2, my=(y1+y2)/2;
+    sHtml+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${sw}"/>`;
+    sHtml+=`<circle cx="${mx}" cy="${my}" r="20" fill="#0F172A" stroke="${col}" stroke-width="2"/><text x="${mx}" y="${my+10}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="28" fill="${inPath||active?'#fff':'#94A3B8'}">${w}</text>`;
+  }
+  document.getElementById('esvg').innerHTML=sHtml;
+  let nHtml='';
+  for(let u=1;u<=6;u++){
+    const [x,y]=POS[u];
+    const dv=e.d[u]>=999?'∞':e.d[u];
+    let ex='vui', cls='dbadge';
+    if(e.fixed.includes(u)){cls+=' fix'; ex='mung';}
+    if(e.u===u&&e.skip) ex='roi';
+    else if(e.u===u&&e.kind==='pop') ex='nghi';
+    if(e.v===u&&e.kind==='relax'){cls='dbadge upd'; ex='nghi';}
+    if(e.path&&e.path.includes(u)) ex='mung';
+    nHtml+=`<div class="node" style="left:${x}px;top:${y}px">${VOI(ex,u,96)}<div class="${cls}">d=${dv}</div></div>`;
+  }
+  document.getElementById('nodes').innerHTML=nHtml;
+  document.getElementById('pq').innerHTML=e.pq.length?e.pq.map(p=>`<span class="pq-chip">(${p[0]},${p[1]})</span>`).join(''):'<span style="color:#64748B">(rỗng)</span>';
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL; const _tm=/[?&]t=([\d.]+)/.exec(location.search); renderAt(_tm?parseFloat(_tm[1]):0);
+</script></body></html>
