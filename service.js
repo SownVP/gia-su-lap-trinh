@@ -204,7 +204,7 @@ async function fillMy(){
   const me=await G.me();if(!me)return;
   let ct;try{ct=await api('/api/contests')}catch(e){return}
   const card=(c,own)=>`<a class="card course dtc" href="#ct-${c.id}"><div class="course__body"><span class="tag">${own?'Contest của bạn':'Được mời'}</span><h3 style="font-size:18px">${H(c.title)}</h3><div class="course__meta"><span>${c.problems.length} bài${own?` · mã ${H(c.join_code)}`:` · ${H(c.owner)}`}</span><span class="course__go">Vào contest →</span></div></div></a>`;
-  const all=[...ct.own.map(c=>card(c,true)),...ct.joined.map(c=>card(c,false))];
+  const all=[...(ct.own||[]).map(c=>card(c,true)),...(ct.joined||[]).map(c=>card(c,false))];
   el.innerHTML=(all.length?`<div class="grid g3">${all.join('')}</div>`:'<p class="muted">Bạn chưa có contest nào.</p>')+`<div class="btn-row" style="margin-top:16px"><a class="btn btn--primary btn--sm" href="#tao-bai/gui">Đặt tạo contest</a><a class="btn btn--ghost btn--sm" href="#cua-toi">Kho bài và yêu cầu của tôi</a></div>`;
 }
 
