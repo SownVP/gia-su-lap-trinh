@@ -83,6 +83,9 @@ function shrink(file){return new Promise((ok,bad)=>{const img=new Image();const 
 function planCards(){
   if(!prices)return '<p class="muted">Đang tải bảng giá…</p>';
   const P=prices.plans;
+  const promise=`<div class="svc-promise"><b>Cam kết chất lượng.</b> Mỗi bài được kiểm tra chéo trước khi giao: so với lời giải vét cạn trên hàng trăm test và một người soạn khác tự giải lại. Nếu bạn vẫn thấy test hoặc đáp án sai, bấm <b>Báo lỗi bài</b> trong <a href="#cua-toi">Của tôi</a>: bài được sửa trong 24 giờ, <b>hoàn lượt và tặng thêm 1 lượt</b>.</div>`;
+  const freeCt=`<div class="card svc-plan svc-free"><span class="svc-badge" style="background:#DCFCE7;color:#166534;align-self:flex-start">Miễn phí</span><h3>Contest từ kho có sẵn</h3><div class="pr">0đ</div><div class="sub">Chọn ${prices.contest_min}–${prices.contest_max} bài trong kho ${Object.keys(G.probs()).length||140}+ bài của trung tâm, có ngay link mời và bảng xếp hạng cho lớp.</div><a class="btn btn--primary btn--sm" href="#bai-tap/chon">Chọn bài</a></div>`;
+  if(!prices.sales_open)return `<div class="svc-plans"><div class="card svc-plan hot"><span class="svc-badge" style="background:#FEF3C7;color:#92400E;align-self:flex-start">Đang thử nghiệm</span><h3>Tạo bài theo yêu cầu</h3><div class="pr">2 lượt miễn phí</div><div class="sub">Mỗi tài khoản được tặng 2 lượt, mỗi lượt tạo 1 bài. Tính năng đang chạy thử nên chưa bán thêm lượt; khi mở bán trung tâm sẽ thông báo trên trang này.</div><a class="btn btn--primary btn--sm" href="#tao-bai/gui">Gửi yêu cầu</a></div>${freeCt}</div>${promise}`;
   const card=(k,hot)=>{const p=P[k];return `<div class="card svc-plan${hot?' hot':''}">${hot?'<span class="svc-badge" style="background:#DBEAFE;color:#1D4ED8;align-self:flex-start">Tiết kiệm nhất</span>':''}<h3>${H(p.name)}</h3><div class="pr">${vnd(p.price)}${p.list_price>p.price?` <s class="svc-old">${vnd(p.list_price)}</s>`:''}</div><div class="sub">${p.credits} bài${p.days?` · dùng trong ${p.days} ngày`:' · không hết hạn'}<br>≈ ${vnd(Math.round(p.price/p.credits))}/bài</div><button class="btn btn--primary btn--sm" type="button" data-buy="${k}">Mua gói</button></div>`};
   const ks=Object.keys(P),hk=ks.length>1?ks[ks.length-1]:'';
   return `<div class="svc-plans">${ks.map(k=>card(k,k===hk)).join('')}
@@ -95,12 +98,12 @@ function viewService(){
   return `<section class="page"><div class="container"><div class="page-head"><span class="kicker">Dịch vụ cho giáo viên và học sinh</span><h1>Tạo bài tập lập trình tự động</h1>
   <p>Gửi mô tả hoặc ảnh chụp đề, gia sư dựng thành bài có <b>đề tiếng Việt, subtask, bộ test và chấm tự động</b>, đưa vào kho bài riêng của bạn. Cần cho cả lớp? Đặt luôn một <b>contest</b> có link mời và bảng xếp hạng.</p></div>
   <div class="svc-steps">
-   <div class="card svc-step"><b>1</b><h3>Tạo tài khoản, mua lượt</h3><p>Tài khoản mới được <b>tặng 2 lượt</b>. Mỗi bài dùng 1 lượt; cần thêm thì quét QR chuyển khoản, lượt được cộng tự động.</p></div>
+   <div class="card svc-step"><b>1</b><h3>Tạo tài khoản</h3><p>Tài khoản mới được <b>tặng 2 lượt miễn phí</b>, mỗi bài dùng 1 lượt. Tính năng đang <b>thử nghiệm</b> nên chưa bán thêm lượt.</p></div>
    <div class="card svc-step"><b>2</b><h3>Gửi yêu cầu</h3><p>Dán đề, mô tả ý tưởng hoặc gửi ảnh đề. Ghi rõ muốn tạo bài nào, giới hạn và subtask nếu có.</p></div>
    <div class="card svc-step"><b>3</b><h3>Nhận bài</h3><p>Bài xuất hiện trong mục <a href="#cua-toi">Của tôi</a>. Nộp code là chấm ngay. Bài không làm được sẽ được hoàn lượt.</p></div>
   </div>
-  <h2 class="svc-h2">Bảng giá</h2><div id="svc-plans">${planCards()}</div>
-  ${prices&&!prices.pay_ready?'<p class="muted">Thanh toán tự động đang được mở. Trong lúc chờ, nhắn Zalo 0889 083 645 để mua lượt.</p>':''}
+  <h2 class="svc-h2">${prices&&!prices.sales_open?'Lượt tạo bài':'Bảng giá'}</h2><div id="svc-plans">${planCards()}</div>
+  ${prices&&prices.sales_open&&!prices.pay_ready?'<p class="muted">Thanh toán tự động đang được mở. Trong lúc chờ, nhắn Zalo 0889 083 645 để mua lượt.</p>':''}
   <h2 class="svc-h2" id="gui">Gửi yêu cầu tạo bài</h2>
   <div class="card" id="svc-formbox"></div>
   </div></section>`;
@@ -122,7 +125,7 @@ async function mountForm(box){
    <p style="margin:0">Bạn đang có <b>${me.credits}</b> lượt tạo bài · <a href="#cua-toi">xem chi tiết</a></p>
    <label>Loại yêu cầu</label>
    <div class="svc-kind"><label><input type="radio" name="kind" value="problem" checked><span><b>Tạo bài lẻ</b><br><span class="muted">Trừ 1 lượt mỗi bài, tối đa ${prices.req_max} bài một lần</span></span></label>
-   <label><input type="radio" name="kind" value="contest"><span><b>Tạo contest</b><br><span class="muted">${vnd(prices.contest_per_problem)}/bài, thanh toán khi gửi</span></span></label></div>
+   ${prices.sales_open?'':'<!--'}<label><input type="radio" name="kind" value="contest"><span><b>Tạo contest</b><br><span class="muted">${vnd(prices.contest_per_problem)}/bài, thanh toán khi gửi</span></span></label>${prices.sales_open?'':'-->'}</div>
    <label for="svc-title">Tên yêu cầu</label><input type="text" id="svc-title" maxlength="120" placeholder="Ví dụ: 3 bài mảng cộng dồn cho lớp 8">
    <label for="svc-n">Số bài cần tạo</label><input type="number" id="svc-n" min="1" max="${prices.contest_max}" value="1" style="max-width:140px">
    <label for="svc-body">Mô tả đề</label>
@@ -146,7 +149,7 @@ async function mountForm(box){
     try{const r=await api('/api/request',{kind:f.kind.value,title:f.querySelector('#svc-title').value,body:f.querySelector('#svc-body').value,n:+nI.value,images:imgs});
       if(r.order)showPay(r.order,'Tạo contest '+nI.value+' bài');
       else{f.innerHTML=`<p style="font-size:18px">✅ Đã gửi yêu cầu #${r.id}. Bạn theo dõi tiến độ ở mục <a href="#cua-toi">Của tôi</a>.</p>`}
-    }catch(x){err.innerHTML=H(x.message)+(x.data?.need_credits?' <a href="#tao-bai" onclick="document.getElementById(\'svc-plans\').scrollIntoView();return false">Mua thêm lượt</a>':'');btn.disabled=false}};
+    }catch(x){err.innerHTML=H(x.message)+(x.data?.need_credits?(prices&&prices.sales_open?' <a href="#tao-bai" onclick="document.getElementById(\'svc-plans\').scrollIntoView();return false">Mua thêm lượt</a>':' Giai đoạn thử nghiệm chỉ có 2 lượt miễn phí mỗi tài khoản.'):'');btn.disabled=false}};
 }
 
 /* ---------- trang Của tôi ---------- */
@@ -161,7 +164,7 @@ async function mountMine(){
   const share=c=>`${location.origin}${location.pathname}#ct-${c.id}/${c.join_code}`;
   box.innerHTML=`<div class="svc-bal"><div><div class="muted">Xin chào ${H(me.name)} · ${H(me.username)}</div><div class="n">${me.credits} lượt tạo bài</div>
     ${(me.batches||[]).filter(b=>b.expires).map(b=>`<div class="muted">${b.remain} lượt hết hạn ${fmtDate(b.expires)}</div>`).join('')}</div>
-    <div class="btn-row"><a class="btn btn--primary btn--sm" href="#tao-bai/gui">Gửi yêu cầu</a><a class="btn btn--ghost btn--sm" href="#tao-bai">Mua lượt</a><button class="btn btn--ghost btn--sm" type="button" id="svc-out">Đăng xuất</button></div></div>
+    <div class="btn-row"><a class="btn btn--primary btn--sm" href="#tao-bai/gui">Gửi yêu cầu</a>${prices&&prices.sales_open?'<a class="btn btn--ghost btn--sm" href="#tao-bai">Mua lượt</a>':''}<button class="btn btn--ghost btn--sm" type="button" id="svc-out">Đăng xuất</button></div></div>
   <h2 class="svc-h2">Yêu cầu tạo bài</h2><div class="svc-list">${rq.requests.length?rq.requests.map(r=>{const s=ST[r.status]||[r.status,'#334155'];
     return `<div class="card svc-item"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>#${r.id} · ${H(r.title)}</b><span class="svc-badge" style="color:${s[1]}">${s[0]}</span></div>
     <div class="muted">${r.kind==='contest'?'Contest · '+r.n+' bài':r.kind==='report'?'Báo lỗi bài':'Bài lẻ · '+r.n+' bài'} · gửi ${fmtDate(r.created)}</div>${r.note?`<div>${H(r.note)}</div>`:''}${r.result?.contest?`<div><a href="#ct-${r.result.contest}">Mở contest →</a></div>`:''}
@@ -205,7 +208,7 @@ async function mountContest(id,code){
   box.querySelector('.plist').onclick=e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();openJudge(a.dataset.open,a.dataset.name,true)}};
   const board=async()=>{if(!document.body.contains(box))return;
     try{const b=await api('/api/contest/'+id+'/board');const el=box.querySelector('#svc-board');
-      el.innerHTML=b.rows.length?`<div style="overflow-x:auto"><table class="svc-tbl"><thead><tr><th>#</th><th>Học sinh</th>${b.problems.map((_,i)=>`<th class="c">${L[i]}</th>`).join('')}<th class="c">Tổng</th></tr></thead><tbody>${b.rows.map((r,k)=>`<tr><td>${k+1}</td><td>${H(r.name)}</td>${b.problems.map(p=>{const s=r.scores[p];return `<td class="c ${s.score===100?'svc-full':''}">${s.tries?s.score:'·'}</td>`}).join('')}<td class="c"><b>${r.total}</b></td></tr>`).join('')}</tbody></table></div><p class="muted">Tự cập nhật mỗi 30 giây. Điểm tính bài nộp tốt nhất sau khi tham gia.</p>`:'<p class="muted">Chưa có ai tham gia.</p>';
+      el.innerHTML=b.rows.length?`<div style="overflow-x:auto"><table class="svc-tbl"><thead><tr><th>#</th><th>Học sinh</th>${b.problems.map((_,i)=>`<th class="c">${L[i]}</th>`).join('')}<th class="c">Tổng</th></tr></thead><tbody>${b.rows.map((r,k)=>`<tr><td>${k+1}</td><td>${r.id?`<a href="#u-${r.id}">${H(r.name)}</a>`:H(r.name)}</td>${b.problems.map(p=>{const s=r.scores[p];return `<td class="c ${s.score===100?'svc-full':''}">${s.tries?s.score:'·'}</td>`}).join('')}<td class="c"><b>${r.total}</b></td></tr>`).join('')}</tbody></table></div><p class="muted">Tự cập nhật mỗi 30 giây. Điểm tính bài nộp tốt nhất sau khi tham gia.</p>`:'<p class="muted">Chưa có ai tham gia.</p>';
     }catch(e){}
     setTimeout(board,30000)};
   board();

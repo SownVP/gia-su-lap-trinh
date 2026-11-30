@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy hoạch động cơ bản – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Quy hoạch động cơ bản: Chia bài lớn thành bài con, nhớ kết quả để không tính lại: dãy con tăng, cái túi, đường đi trên lưới. Bài giảng C++ kèm ví...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/qhd/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Quy hoạch động cơ bản – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Quy hoạch động cơ bản: Chia bài lớn thành bài con, nhớ kết quả để không tính lại: dãy con tăng, cái túi, đường đi trên lưới. Bài giảng C++ kèm ví...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/qhd/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quy hoạch động cơ bản – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Quy hoạch động cơ bản: Chia bài lớn thành bài con, nhớ kết quả để không tính lại: dãy con tăng, cái túi, đường đi trên lưới. Bài giảng C++ kèm ví...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Quy hoạch động cơ bản", "item": "https://giasulaptrinh.io.vn/wiki/qhd/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-qhd">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Quy hoạch động cơ bản</div>
+    <h1 class="s-h1">Quy hoạch động cơ bản</h1>
+    <p class="s-lead">Chia bài lớn thành bài con, nhớ kết quả để không tính lại: dãy con tăng, cái túi, đường đi trên lưới</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-qhd">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Ý tưởng</h2><p><b>Quy hoạch động</b> (QHĐ) giải một bài toán bằng cách giải các <b>bài con nhỏ hơn</b>, lưu kết quả vào bảng, rồi ghép lại. Dùng được khi:</p><ol><li>Lời giải bài lớn xây từ lời giải các bài con (<b>cấu trúc con tối ưu</b>).</li><li>Cùng một bài con được dùng lại nhiều lần (<b>bài con gối nhau</b>), nên lưu lại thì đỡ tính lại.</li></ol><p>Ví dụ Fibonacci: đệ quy thường gọi f(n−2) hàng tỷ lần với n = 50, nhưng chỉ có 50 giá trị khác nhau. Lưu lại thì O(n).</p></section><section class="s-sec"><h2>Bốn bước làm một bài QHĐ</h2><ol><li><b>Định nghĩa trạng thái:</b> <code>dp[i]</code> nghĩa là gì, phát biểu thành một câu đầy đủ.</li><li><b>Công thức truy hồi:</b> tính <code>dp[i]</code> từ các trạng thái nhỏ hơn.</li><li><b>Cơ sở:</b> giá trị của trạng thái nhỏ nhất.</li><li><b>Đáp án:</b> nằm ở ô nào (<code>dp[n]</code>, hay max của mọi <code>dp[i]</code>).</li></ol><p>Bước 1 quan trọng nhất. Định nghĩa đúng thì công thức thường tự hiện ra.</p></section><section class="s-sec"><h2>Ví dụ 1: leo cầu thang</h2><p>Leo n bậc, mỗi bước leo 1 hoặc 2 bậc. Có bao nhiêu cách?</p><ul><li><code>dp[i]</code> = số cách leo tới bậc i.</li><li>Bước cuối cùng tới bậc i là từ bậc i − 1 hoặc i − 2: <code>dp[i] = dp[i-1] + dp[i-2]</code>.</li><li>Cơ sở: <code>dp[0] = 1</code> (đứng yên là một cách), <code>dp[1] = 1</code>.</li></ul></section><section class="s-sec"><h2>Ví dụ 2: đường đi trên lưới</h2><p>Bảng m × n có tiền ở mỗi ô, đi từ góc trên trái tới góc dưới phải, chỉ sang phải hoặc xuống. Nhặt được nhiều tiền nhất là bao nhiêu?</p><ul><li><code>dp[i][j]</code> = tiền nhiều nhất khi đi tới ô (i, j).</li><li>Tới (i, j) từ ô trên hoặc ô trái: <code>dp[i][j] = a[i][j] + max(dp[i-1][j], dp[i][j-1])</code>.</li></ul></section><section class="s-sec"><h2>Ví dụ 3: dãy con tăng dài nhất (LIS)</h2><p>Dãy con (không cần liên tiếp) tăng dần dài nhất.</p><ul><li><code>dp[i]</code> = độ dài dãy con tăng dài nhất <b>kết thúc tại</b> a<sub>i</sub>.</li><li><code>dp[i] = 1 + max(dp[j])</code> với mọi j &lt; i mà a<sub>j</sub> &lt; a<sub>i</sub> (nếu không có j nào thì <code>dp[i] = 1</code>).</li><li>Đáp án là max mọi <code>dp[i]</code>. Độ phức tạp O(n²).</li></ul></section><section class="s-sec"><h2>Ví dụ 4: cái túi (knapsack 0/1)</h2><p>n đồ vật, vật i nặng w<sub>i</sub>, giá trị v<sub>i</sub>. Túi chứa tối đa W. Chọn vật để tổng giá trị lớn nhất.</p><ul><li><code>dp[j]</code> = giá trị lớn nhất với tổng khối lượng ≤ j, xét các vật đã duyệt.</li><li>Với mỗi vật, duyệt j <b>giảm dần</b> từ W về w<sub>i</sub>: <code>dp[j] = max(dp[j], dp[j - w_i] + v_i)</code>. Duyệt giảm để mỗi vật chỉ được dùng một lần.</li></ul><p>Code mẫu bên dưới giải bài cái túi và bài LIS.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

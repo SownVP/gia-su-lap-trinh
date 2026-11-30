@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mảng 1 chiều – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Mảng 1 chiều: Lưu n số cùng lúc: khai báo, duyệt, tìm max, đảo ngược, dồn phần tử. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/mang/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Mảng 1 chiều – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Mảng 1 chiều: Lưu n số cùng lúc: khai báo, duyệt, tìm max, đảo ngược, dồn phần tử. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/mang/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mảng 1 chiều – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Mảng 1 chiều: Lưu n số cùng lúc: khai báo, duyệt, tìm max, đảo ngược, dồn phần tử. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Mảng 1 chiều", "item": "https://giasulaptrinh.io.vn/wiki/mang/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-mang">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Mảng 1 chiều</div>
+    <h1 class="s-h1">Mảng 1 chiều</h1>
+    <p class="s-lead">Lưu n số cùng lúc: khai báo, duyệt, tìm max, đảo ngược, dồn phần tử</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-mang">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Mảng là gì?</h2><p><b>Mảng</b> là dãy ô nhớ liền nhau cùng kiểu, truy cập bằng chỉ số. <code>a[0]</code> là phần tử đầu, <code>a[n-1]</code> là phần tử cuối nếu đánh số từ 0.</p><p>Hai cách khai báo hay dùng:</p><pre class="code"><code>const int MAXN = 100005;
+int a[MAXN];                 // mảng tĩnh, khai báo ngoài main, tự khởi tạo bằng 0
+
+void doc(int n) {
+    vector&lt;int&gt; b(n);        // vector: kích thước tuỳ n, cũng khởi tạo bằng 0
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; b[i];
+}</code></pre><div class="wk-tip"><p><b>Đánh số từ 0 hay từ 1?</b> Đề thường viết a<sub>1</sub>, a<sub>2</sub>, …, a<sub>n</sub>. Đánh số từ 1 (khai báo dư 1 ô) giúp chép công thức từ đề sang code ít nhầm hơn, nhất là với tổng tiền tố. Chọn một kiểu và dùng nhất quán.</p></div></section><section class="s-sec"><h2>Các thao tác cơ bản</h2><div class="dt-tbl"><table><thead><tr><th>Việc</th><th>Cách làm</th><th>Độ phức tạp</th></tr></thead><tbody><tr><td>Truy cập a<sub>i</sub></td><td><code>a[i]</code></td><td>O(1)</td></tr><tr><td>Tìm max/min</td><td>Duyệt một lượt</td><td>O(n)</td></tr><tr><td>Tìm phần tử x</td><td>Duyệt một lượt (mảng chưa sắp xếp)</td><td>O(n)</td></tr><tr><td>Đảo ngược</td><td>Đổi chỗ a<sub>i</sub> với a<sub>n+1−i</sub> cho nửa đầu</td><td>O(n)</td></tr><tr><td>Chèn/xoá ở giữa</td><td>Dồn các phần tử phía sau</td><td>O(n)</td></tr></tbody></table></div></section><section class="s-sec"><h2>Tìm max và vị trí</h2><p>Khởi tạo max bằng <b>phần tử đầu tiên</b>, không phải bằng 0 (vì mảng có thể toàn số âm). Muốn vị trí đầu tiên đạt max thì so sánh <code>&gt;</code>; vị trí cuối cùng thì so sánh <code>&gt;=</code>.</p></section><section class="s-sec"><h2>Xoá các phần tử thoả điều kiện trong O(n)</h2><p>Cách chậm: gặp phần tử cần xoá thì dồn cả đoạn sau lên, O(n²). Cách nhanh: dùng biến <code>k</code> đếm số phần tử giữ lại, phần tử nào giữ thì chép vào <code>a[k++]</code>. Code mẫu bên dưới xoá các số âm rồi in dãy đã đảo ngược.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

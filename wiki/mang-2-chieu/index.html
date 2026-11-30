@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mảng 2 chiều – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Mảng 2 chiều: Bảng m × n: duyệt hàng, cột, đường chéo, ô kề và tổng hình chữ nhật. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/mang-2-chieu/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Mảng 2 chiều – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Mảng 2 chiều: Bảng m × n: duyệt hàng, cột, đường chéo, ô kề và tổng hình chữ nhật. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/mang-2-chieu/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mảng 2 chiều – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Mảng 2 chiều: Bảng m × n: duyệt hàng, cột, đường chéo, ô kề và tổng hình chữ nhật. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Mảng 2 chiều", "item": "https://giasulaptrinh.io.vn/wiki/mang-2-chieu/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-mang-2-chieu">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Mảng 2 chiều</div>
+    <h1 class="s-h1">Mảng 2 chiều</h1>
+    <p class="s-lead">Bảng m × n: duyệt hàng, cột, đường chéo, ô kề và tổng hình chữ nhật</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-mang-2-chieu">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Mảng 2 chiều là gì?</h2><p>Mảng 2 chiều là một <b>bảng</b> gồm m hàng, n cột. Ô ở hàng i, cột j viết là <code>a[i][j]</code>. Dùng cho bản đồ, bàn cờ, ma trận, ảnh.</p><pre class="code"><code>const int MAXM = 1005;
+int a[MAXM][MAXM];                        // khai báo ngoài main
+
+void doc_bang(int m, int n) {
+    for (int i = 1; i &lt;= m; i++)
+        for (int j = 1; j &lt;= n; j++) cin &gt;&gt; a[i][j];
+}</code></pre><p>Có thể dùng <code>vector&lt;vector&lt;int&gt;&gt; b(m, vector&lt;int&gt;(n));</code> khi kích thước thay đổi theo test.</p></section><section class="s-sec"><h2>Các cách duyệt hay gặp</h2><div class="dt-tbl"><table><thead><tr><th>Việc</th><th>Cách làm</th></tr></thead><tbody><tr><td>Tổng hàng i</td><td>Cố định i, j chạy 1..n</td></tr><tr><td>Tổng cột j</td><td>Cố định j, i chạy 1..m</td></tr><tr><td>Đường chéo chính (bảng vuông)</td><td>Các ô có i = j</td></tr><tr><td>Đường chéo phụ</td><td>Các ô có i + j = n + 1</td></tr><tr><td>Mọi ô trên cùng một đường chéo song song chính</td><td>Cùng giá trị i − j</td></tr><tr><td>Chuyển vị</td><td><code>b[j][i] = a[i][j]</code></td></tr><tr><td>Xoay 90° theo chiều kim đồng hồ</td><td><code>b[j][m + 1 - i] = a[i][j]</code></td></tr></tbody></table></div></section><section class="s-sec"><h2>Đi tới các ô kề</h2><p>Dùng hai mảng hướng thay vì viết 4 câu if:</p><pre class="code"><code>const int dx[4] = {-1, 1, 0, 0};
+const int dy[4] = {0, 0, -1, 1};   // lên, xuống, trái, phải</code></pre><p>Với mỗi hướng d, ô kề là (i + dx[d], j + dy[d]). Phải kiểm tra <b>ô kề còn nằm trong bảng</b> trước khi truy cập. Mẹo: đánh số từ 1 và để viền hàng 0, hàng m+1 làm "tường", bớt được kiểm tra.</p></section><section class="s-sec"><h2>Ví dụ: đếm ô &quot;đỉnh núi&quot;</h2><p>Ô (i, j) là đỉnh núi nếu nó lớn hơn hẳn mọi ô kề cạnh. Code mẫu dưới duyệt mọi ô, với mỗi ô thử 4 hướng.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

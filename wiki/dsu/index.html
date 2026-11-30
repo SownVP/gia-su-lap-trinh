@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disjoint Set Union (DSU) – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Disjoint Set Union (DSU): Gộp nhóm và hỏi hai phần tử có cùng nhóm không, gần như O(1) mỗi thao tác. Bài giảng C++ kèm ví dụ và bài luyện tập chấm...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/dsu/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Disjoint Set Union (DSU) – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Disjoint Set Union (DSU): Gộp nhóm và hỏi hai phần tử có cùng nhóm không, gần như O(1) mỗi thao tác. Bài giảng C++ kèm ví dụ và bài luyện tập chấm...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/dsu/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Disjoint Set Union (DSU) – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Disjoint Set Union (DSU): Gộp nhóm và hỏi hai phần tử có cùng nhóm không, gần như O(1) mỗi thao tác. Bài giảng C++ kèm ví dụ và bài luyện tập chấm...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Disjoint Set Union (DSU)", "item": "https://giasulaptrinh.io.vn/wiki/dsu/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-dsu">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Disjoint Set Union (DSU)</div>
+    <h1 class="s-h1">Disjoint Set Union (DSU)</h1>
+    <p class="s-lead">Gộp nhóm và hỏi hai phần tử có cùng nhóm không, gần như O(1) mỗi thao tác</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-dsu">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Bài toán</h2><p>Có n phần tử, ban đầu mỗi phần tử một nhóm riêng. Hai loại thao tác xen kẽ nhau:</p><ul><li><b>Gộp</b> nhóm chứa u với nhóm chứa v.</li><li><b>Hỏi</b> u và v có cùng nhóm không.</li></ul><p>Ví dụ: n thành phố, lần lượt xây đường nối hai thành phố; hỏi hai thành phố đã đi tới nhau được chưa. Chạy lại BFS sau mỗi lần xây là O(n·m), quá chậm.</p></section><section class="s-sec"><h2>Ý tưởng: mỗi nhóm là một cây</h2><p>Mỗi phần tử trỏ tới một <b>cha</b> trong nhóm; phần tử trỏ tới chính nó là <b>gốc</b>, đại diện cho cả nhóm.</p><ul><li><code>find(u)</code>: đi theo cha tới gốc.</li><li>Hai phần tử cùng nhóm khi và chỉ khi cùng gốc.</li><li><code>unite(u, v)</code>: tìm hai gốc, cho gốc này làm cha gốc kia.</li></ul></section><section class="s-sec"><h2>Hai tối ưu bắt buộc</h2><ol><li><b>Nén đường đi:</b> sau khi <code>find(u)</code> tìm được gốc, cho mọi đỉnh trên đường đi trỏ <b>thẳng</b> vào gốc. Lần sau tìm chỉ một bước.</li><li><b>Gộp theo kích thước:</b> luôn gắn cây <b>nhỏ hơn</b> vào cây lớn hơn, giữ cây thấp.</li></ol><p>Có cả hai tối ưu, mỗi thao tác chạy gần như O(1) (chính xác là O(α(n)), với α tăng cực chậm, không quá 4 với mọi n thực tế).</p></section><section class="s-sec"><h2>Đếm thêm thông tin của nhóm</h2><p>Lưu thêm ở <b>gốc</b>: kích thước nhóm, tổng, min, max của nhóm. Khi gộp, cộng/so sánh thông tin của hai gốc. Số nhóm hiện tại: bắt đầu bằng n, giảm 1 mỗi lần gộp thành công.</p></section><section class="s-sec"><h2>Ví dụ</h2><p>Code mẫu xử lý q thao tác: <code>1 u v</code> gộp, <code>2 u v</code> hỏi cùng nhóm; sau mỗi thao tác gộp in số nhóm và kích thước nhóm lớn nhất.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

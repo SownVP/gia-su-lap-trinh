@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ điển hàm C++ thi HSG | Gia Sư Lập Trình</title>
+<meta name="description" content="Tra cứu nhanh 76 hàm và cấu trúc dữ liệu STL C++ hay dùng trong thi HSG Tin học, kèm cú pháp, ví dụ và lỗi hay gặp. Học lập trình C++ và thuật...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/tu-dien/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Từ điển hàm C++ thi HSG | Gia Sư Lập Trình">
+<meta property="og:description" content="Tra cứu nhanh 76 hàm và cấu trúc dữ liệu STL C++ hay dùng trong thi HSG Tin học, kèm cú pháp, ví dụ và lỗi hay gặp. Học lập trình C++ và thuật...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/tu-dien/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Từ điển hàm C++ thi HSG | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Tra cứu nhanh 76 hàm và cấu trúc dữ liệu STL C++ hay dùng trong thi HSG Tin học, kèm cú pháp, ví dụ và lỗi hay gặp. Học lập trình C++ và thuật...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#tu-dien">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / Từ điển hàm C++</div>
+    <h1 class="s-h1">Từ điển hàm C++</h1>
+    <p class="s-lead">76 hàm và cấu trúc dữ liệu C++ thường gặp trong đề thi HSG, kèm ví dụ chạy thử.</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#tu-dien">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <div class="s-grid"><article class="s-card"><span class="s-tag">Nhập xuất</span><h2><code>cin / cout</code></h2><p>Đọc dữ liệu từ bàn phím (input) và in kết quả ra màn hình. Cách nhập xuất cơ bản nhất của C++.</p></article><article class="s-card"><span class="s-tag">Nhập xuất</span><h2><code>ios::sync_with_stdio(false)</code></h2><p>Tăng tốc cin/cout lên gần bằng scanf/printf. Viết ở đầu hàm main của mọi bài có dữ liệu lớn.</p></article><article class="s-card"><span class="s-tag">Nhập xuất</span><h2><code>scanf / printf</code></h2><p>Nhập xuất kiểu C, rất nhanh. Phải ghi đúng định dạng: %d cho int, %lld cho long long, %s cho xâu, %lf cho double khi nhập.</p></article><article class="s-card"><span class="s-tag">Nhập xuất</span><h2><code>getline</code></h2><p>Đọc cả một dòng (kể cả dấu cách) vào xâu s.</p></article><article class="s-card"><span class="s-tag">Nhập xuất</span><h2><code>fixed + setprecision</code></h2><p>In số thực với đúng k chữ số sau dấu phẩy.</p></article><article class="s-card"><span class="s-tag">Nhập xuất</span><h2><code>freopen</code></h2><p>Chuyển nhập/xuất sang đọc ghi file. Nhiều kì thi HSG yêu cầu đọc file .INP và ghi file .OUT.</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>max / min</code></h2><p>Lấy số lớn nhất/nhỏ nhất. Dùng danh sách {…} để so nhiều số một lúc.</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>abs / llabs</code></h2><p>Giá trị tuyệt đối. Với long long dùng llabs hoặc abs của &lt;cmath&gt;.</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>swap</code></h2><p>Đổi giá trị hai biến (hoặc hai vector, hai xâu) cho nhau.</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>__gcd / gcd / lcm</code></h2><p>Ước chung lớn nhất và bội chung nhỏ nhất (C++17). Trình biên dịch cũ dùng __gcd(a, b).</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>sqrt / sqrtl</code></h2><p>Căn bậc hai (số thực). Với số nguyên lớn nên sửa lại kết quả cho chắc chắn.</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>pow</code></h2><p>Luỹ thừa số thực. Không dùng cho số nguyên lớn hoặc khi cần chia lấy dư: tự viết luỹ thừa nhanh.</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>log2 / __lg</code></h2><p>Logarit cơ số 2 làm tròn xuống của số nguyên (vị trí bit cao nhất). Dùng trong sparse table, nâng nhị phân.</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>ceil / floor</code></h2><p>Làm tròn lên/xuống số thực. Với số nguyên nên dùng (a + b - 1) / b để chia làm tròn lên.</p></article><article class="s-card"><span class="s-tag">Toán</span><h2><code>INT_MAX / LLONG_MAX</code></h2><p>Giá trị lớn nhất của int (≈2,1·10^9) và long long (≈9,2·10^18). Dùng làm giá trị khởi tạo vô cùng.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>sort</code></h2><p>Sắp xếp tăng dần. Thêm greater&lt;&gt;() để giảm dần, hoặc truyền hàm so sánh riêng.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>lower_bound</code></h2><p>Trên mảng đã sắp xếp: trả về vị trí đầu tiên có giá trị ≥ x.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>upper_bound</code></h2><p>Trên mảng đã sắp xếp: vị trí đầu tiên có giá trị &gt; x. Số phần tử ≤ x chính là chỉ số này.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>binary_search</code></h2><p>Kiểm tra x có trong mảng đã sắp xếp hay không (trả về true/false).</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>reverse</code></h2><p>Đảo ngược thứ tự mảng hoặc xâu.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>unique + erase</code></h2><p>Xoá các phần tử trùng nhau đứng cạnh nhau. Sắp xếp trước rồi unique để giữ lại các giá trị khác nhau (nén số).</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>max_element / min_element</code></h2><p>Trả về vị trí phần tử lớn nhất/nhỏ nhất. Thêm * để lấy giá trị.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>accumulate</code></h2><p>Tính tổng các phần tử. Giá trị khởi đầu quyết định kiểu: viết 0LL để tổng là long long.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>count</code></h2><p>Đếm số phần tử bằng x.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>fill / memset</code></h2><p>Gán cùng một giá trị cho cả mảng. memset chỉ dùng an toàn với 0 và -1.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>iota</code></h2><p>Gán 0, 1, 2, … vào mảng. Hay dùng khởi tạo cha của DSU hoặc mảng chỉ số để sắp xếp.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>next_permutation</code></h2><p>Biến mảng thành hoán vị kế tiếp theo thứ tự từ điển; trả về false khi đã là hoán vị cuối. Dùng để duyệt mọi hoán vị.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>partial_sum</code></h2><p>Tính mảng cộng dồn (tổng tiền tố) trong một dòng.</p></article><article class="s-card"><span class="s-tag">Thuật toán</span><h2><code>nth_element</code></h2><p>Đưa phần tử đứng thứ k (nếu sắp xếp) về đúng vị trí k mà không cần sắp xếp cả mảng.</p></article><article class="s-card"><span class="s-tag">Xâu</span><h2><code>string</code></h2><p>Kiểu xâu của C++: nối bằng +, so sánh bằng ==, &lt;, lấy độ dài bằng size().</p></article></div>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

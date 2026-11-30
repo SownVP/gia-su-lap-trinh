@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đệ quy và quay lui – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Đệ quy và quay lui: Đệ quy, sinh mọi cấu hình (dãy nhị phân, tập con, hoán vị) và cắt nhánh để thử hết mà vẫn kịp giờ. Bài giảng C++ kèm ví dụ và...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/quay-lui/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đệ quy và quay lui – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Đệ quy và quay lui: Đệ quy, sinh mọi cấu hình (dãy nhị phân, tập con, hoán vị) và cắt nhánh để thử hết mà vẫn kịp giờ. Bài giảng C++ kèm ví dụ và...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/quay-lui/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Đệ quy và quay lui – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Đệ quy và quay lui: Đệ quy, sinh mọi cấu hình (dãy nhị phân, tập con, hoán vị) và cắt nhánh để thử hết mà vẫn kịp giờ. Bài giảng C++ kèm ví dụ và...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Đệ quy và quay lui", "item": "https://giasulaptrinh.io.vn/wiki/quay-lui/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-quay-lui">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Đệ quy và quay lui</div>
+    <h1 class="s-h1">Đệ quy và quay lui</h1>
+    <p class="s-lead">Đệ quy, sinh mọi cấu hình (dãy nhị phân, tập con, hoán vị) và cắt nhánh để thử hết mà vẫn kịp giờ</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-quay-lui">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Đệ quy</h2><p>Hàm <b>đệ quy</b> là hàm gọi chính nó với đầu vào nhỏ hơn, và có <b>điều kiện dừng</b> cho đầu vào nhỏ nhất. Ví dụ n! = n·(n−1)!, dừng ở 0! = 1.</p></section><section class="s-sec"><h2>Quay lui là gì?</h2><p>Nhiều bài yêu cầu thử <b>mọi cấu hình</b>: mọi xâu nhị phân độ dài n, mọi tập con, mọi hoán vị, mọi cách xếp hậu. Quay lui xây cấu hình <b>từng phần tử một</b>:</p><ol><li>Ở vị trí thứ i, thử lần lượt mọi giá trị có thể.</li><li>Với mỗi giá trị, ghi nhận rồi gọi đệ quy sang vị trí i + 1.</li><li>Quay về thì <b>huỷ ghi nhận</b> (trả lại trạng thái cũ) để thử giá trị tiếp theo.</li><li>Đủ n vị trí thì xử lý cấu hình (in, đếm, cập nhật đáp án).</li></ol></section><section class="s-sec"><h2>Số cấu hình và giới hạn n</h2><div class="dt-tbl"><table><thead><tr><th>Cấu hình</th><th>Số lượng</th><th>n tối đa trong 1 giây</th></tr></thead><tbody><tr><td>Xâu nhị phân / tập con</td><td>2<sup>n</sup></td><td>khoảng 20–25</td></tr><tr><td>Hoán vị</td><td>n!</td><td>khoảng 10–11</td></tr><tr><td>Chọn k trong n</td><td>C(n, k)</td><td>tuỳ k</td></tr><tr><td>Xâu độ dài n trên k chữ cái</td><td>k<sup>n</sup></td><td>k<sup>n</sup> ≤ khoảng 10<sup>7</sup></td></tr></tbody></table></div><p>Đây là lý do subtask "n ≤ 20" hầu như luôn là gợi ý quay lui.</p></section><section class="s-sec"><h2>Sinh hoán vị có sẵn</h2><p><code>next_permutation</code> biến dãy thành hoán vị kế tiếp theo thứ tự từ điển. Sắp xếp tăng dần trước rồi lặp <code>do { ... } while (next_permutation(...))</code> sẽ đi qua mọi hoán vị, kể cả khi có phần tử trùng (không lặp lại hoán vị giống nhau).</p></section><section class="s-sec"><h2>Ví dụ: tổng tập con</h2><p>Có n ≤ 20 đồng xu, đồng i giá a<sub>i</sub>. Có bao nhiêu cách chọn một số đồng xu có tổng đúng bằng S? Quay lui: ở đồng xu thứ i, hoặc chọn, hoặc không chọn. Thêm <b>cắt nhánh</b>: nếu tổng hiện tại đã vượt S (giá trị dương) thì dừng nhánh đó ngay.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

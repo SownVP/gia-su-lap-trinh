@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vòng lặp – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Vòng lặp: for, while và các mẫu vòng lặp kinh điển: tổng, đếm, chữ số, ước, số nguyên tố. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/vong-lap/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Vòng lặp – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Vòng lặp: for, while và các mẫu vòng lặp kinh điển: tổng, đếm, chữ số, ước, số nguyên tố. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/vong-lap/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vòng lặp – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Vòng lặp: for, while và các mẫu vòng lặp kinh điển: tổng, đếm, chữ số, ước, số nguyên tố. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Vòng lặp", "item": "https://giasulaptrinh.io.vn/wiki/vong-lap/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-vong-lap">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Vòng lặp</div>
+    <h1 class="s-h1">Vòng lặp</h1>
+    <p class="s-lead">for, while và các mẫu vòng lặp kinh điển: tổng, đếm, chữ số, ước, số nguyên tố</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-vong-lap">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Vòng lặp for</h2><p>Dùng khi biết trước số lần lặp:</p><pre class="code"><code>long long tong_1_den_n(int n) {
+    long long s = 0;
+    for (int i = 1; i &lt;= n; i++) s += i;   // i chạy 1, 2, ..., n
+    return s;
+}</code></pre><p>Ba phần trong ngoặc: <b>khởi tạo</b> (<code>int i = 1</code>), <b>điều kiện tiếp tục</b> (<code>i &lt;= n</code>), <b>bước nhảy</b> (<code>i++</code>). Bước nhảy có thể là <code>i += 2</code> (số lẻ), <code>i--</code> (đếm ngược), <code>i *= 2</code> (luỹ thừa của 2).</p></section><section class="s-sec"><h2>Vòng lặp while</h2><p>Dùng khi <b>không biết trước</b> số lần lặp, chỉ biết điều kiện dừng. Mẫu kinh điển: tách chữ số.</p><pre class="code"><code>int tong_chu_so(long long n) {
+    int s = 0;
+    while (n &gt; 0) {
+        s += n % 10;   // chữ số cuối
+        n /= 10;       // bỏ chữ số cuối
+    }
+    return s;
+}</code></pre></section><section class="s-sec"><h2>break và continue</h2><ul><li><code>break</code>: thoát ngay khỏi vòng lặp. Dùng khi đã tìm thấy kết quả.</li><li><code>continue</code>: bỏ qua phần còn lại của lần lặp này, sang lần tiếp theo.</li></ul></section><section class="s-sec"><h2>5 mẫu vòng lặp phải thuộc</h2><div class="dt-tbl"><table><thead><tr><th>Mẫu</th><th>Ý tưởng</th></tr></thead><tbody><tr><td>Tính tổng / tích</td><td>Biến tích luỹ khởi tạo 0 (tổng) hoặc 1 (tích)</td></tr><tr><td>Đếm</td><td>Biến đếm tăng 1 khi thoả điều kiện</td></tr><tr><td>Tìm max/min</td><td>Khởi tạo bằng phần tử đầu, gặp lớn hơn thì cập nhật</td></tr><tr><td>Tách chữ số</td><td><code>n % 10</code> lấy chữ số cuối, <code>n /= 10</code> bỏ chữ số cuối</td></tr><tr><td>Duyệt ước</td><td>Chỉ cần i từ 1 tới √n, mỗi i chia hết cho ra hai ước i và n/i</td></tr></tbody></table></div></section><section class="s-sec"><h2>Kiểm tra số nguyên tố trong O(√n)</h2><p>Nếu n có ước d với 1 &lt; d &lt; n thì n có một ước ≤ √n (vì nếu d &gt; √n thì n/d &lt; √n). Vậy chỉ cần thử i từ 2 tới √n. Viết <code>i * i &lt;= n</code> thay vì <code>i &lt;= sqrt(n)</code> để tránh sai số số thực. Với n = 10<sup>12</sup>, chỉ cần 10<sup>6</sup> lần thử.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cây khung nhỏ nhất (Kruskal) – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Cây khung nhỏ nhất (Kruskal): Nối mọi thành phố với tổng chi phí nhỏ nhất: Kruskal với DSU, Prim với hàng đợi ưu tiên. Bài giảng C++ kèm ví dụ và...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/mst/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Cây khung nhỏ nhất (Kruskal) – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Cây khung nhỏ nhất (Kruskal): Nối mọi thành phố với tổng chi phí nhỏ nhất: Kruskal với DSU, Prim với hàng đợi ưu tiên. Bài giảng C++ kèm ví dụ và...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/mst/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cây khung nhỏ nhất (Kruskal) – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Cây khung nhỏ nhất (Kruskal): Nối mọi thành phố với tổng chi phí nhỏ nhất: Kruskal với DSU, Prim với hàng đợi ưu tiên. Bài giảng C++ kèm ví dụ và...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Cây khung nhỏ nhất (Kruskal)", "item": "https://giasulaptrinh.io.vn/wiki/mst/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-mst">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Cây khung nhỏ nhất (Kruskal)</div>
+    <h1 class="s-h1">Cây khung nhỏ nhất (Kruskal)</h1>
+    <p class="s-lead">Nối mọi thành phố với tổng chi phí nhỏ nhất: Kruskal với DSU, Prim với hàng đợi ưu tiên</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-mst">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Bài toán</h2><p>n thành phố, m con đường có thể xây, đường (u, v) tốn chi phí w. Chọn một số con đường để <b>mọi thành phố đi tới nhau được</b> với <b>tổng chi phí nhỏ nhất</b>.</p><p>Tập đường được chọn tối ưu không bao giờ có chu trình (có chu trình thì bỏ cạnh đắt nhất của chu trình vẫn liên thông mà rẻ hơn). Nên nó là một <b>cây</b> gồm đúng n − 1 cạnh, gọi là <b>cây khung nhỏ nhất</b> (minimum spanning tree, MST).</p></section><section class="s-sec"><h2>Thuật toán Kruskal</h2><ol><li>Sắp xếp các cạnh theo chi phí <b>tăng dần</b>.</li><li>Duyệt lần lượt từng cạnh (u, v): nếu u, v <b>chưa cùng nhóm</b> thì chọn cạnh này và gộp hai nhóm; nếu đã cùng nhóm thì bỏ qua (chọn sẽ tạo chu trình).</li><li>Dừng khi đã chọn n − 1 cạnh.</li></ol><p>Kiểm tra "cùng nhóm" và "gộp" chính là <a href="#w-dsu">DSU</a>. Độ phức tạp O(m log m), chủ yếu do sắp xếp.</p></section><section class="s-sec"><h2>Vì sao tham lam đúng?</h2><p><b>Tính chất lát cắt:</b> chia các đỉnh thành hai phần bất kì, cạnh rẻ nhất nối hai phần luôn nằm trong một cây khung nhỏ nhất nào đó. Khi Kruskal xét cạnh (u, v) nối hai nhóm khác nhau, nó là cạnh rẻ nhất nối nhóm của u với phần còn lại (mọi cạnh rẻ hơn đã được xét), nên chọn nó là an toàn.</p></section><section class="s-sec"><h2>Thuật toán Prim</h2><p>Bắt đầu từ một đỉnh, mỗi bước thêm <b>cạnh rẻ nhất nối cây hiện tại với một đỉnh ngoài cây</b>. Dùng <code>priority_queue</code>, O(m log n). Giống Dijkstra, chỉ khác giá trị đưa vào hàng đợi là chi phí cạnh chứ không phải tổng đường đi.</p><div class="dt-tbl"><table><thead><tr><th></th><th>Kruskal</th><th>Prim</th></tr></thead><tbody><tr><td>Cần</td><td>Danh sách cạnh + DSU</td><td>Danh sách kề + heap</td></tr><tr><td>Hợp với</td><td>Đồ thị thưa, đề cho sẵn danh sách cạnh</td><td>Đồ thị dày (ma trận, bản O(n²) không cần heap)</td></tr></tbody></table></div></section><section class="s-sec"><h2>Khi đồ thị không liên thông</h2><p>Nếu sau khi duyệt hết cạnh mà số cạnh chọn &lt; n − 1, không thể nối mọi thành phố: in "IMPOSSIBLE" (hoặc theo yêu cầu đề).</p></section><section class="s-sec"><h2>Ví dụ</h2><p>Code mẫu Kruskal: in tổng chi phí cây khung nhỏ nhất, hoặc IMPOSSIBLE.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

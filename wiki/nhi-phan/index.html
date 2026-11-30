@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tìm kiếm nhị phân – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Tìm kiếm nhị phân: lower_bound, upper_bound và chặt nhị phân đáp án: từ O(n) xuống O(log n). Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/nhi-phan/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tìm kiếm nhị phân – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Tìm kiếm nhị phân: lower_bound, upper_bound và chặt nhị phân đáp án: từ O(n) xuống O(log n). Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/nhi-phan/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tìm kiếm nhị phân – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Tìm kiếm nhị phân: lower_bound, upper_bound và chặt nhị phân đáp án: từ O(n) xuống O(log n). Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự động.">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Tìm kiếm nhị phân", "item": "https://giasulaptrinh.io.vn/wiki/nhi-phan/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-nhi-phan">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Tìm kiếm nhị phân</div>
+    <h1 class="s-h1">Tìm kiếm nhị phân</h1>
+    <p class="s-lead">lower_bound, upper_bound và chặt nhị phân đáp án: từ O(n) xuống O(log n)</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-nhi-phan">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Ý tưởng</h2><p>Trên dãy <b>đã sắp xếp</b>, so x với phần tử ở giữa: x nhỏ hơn thì bỏ nửa phải, lớn hơn thì bỏ nửa trái. Mỗi bước loại một nửa, nên dãy 10<sup>6</sup> phần tử chỉ cần khoảng 20 bước. Độ phức tạp <b>O(log n)</b>.</p></section><section class="s-sec"><h2>Dùng hàm có sẵn</h2><div class="dt-tbl"><table><thead><tr><th>Hàm</th><th>Trả về</th></tr></thead><tbody><tr><td><code>lower_bound(a.begin(), a.end(), x)</code></td><td>Vị trí đầu tiên có giá trị <b>≥ x</b></td></tr><tr><td><code>upper_bound(a.begin(), a.end(), x)</code></td><td>Vị trí đầu tiên có giá trị <b>&gt; x</b></td></tr><tr><td><code>binary_search(a.begin(), a.end(), x)</code></td><td>x có trong dãy không</td></tr></tbody></table></div><p>Trừ cho <code>a.begin()</code> để ra chỉ số. Các câu hỏi hay gặp:</p><ul><li>Số phần tử &lt; x: <code>lower_bound(...) - a.begin()</code>.</li><li>Số phần tử ≤ x: <code>upper_bound(...) - a.begin()</code>.</li><li>Số phần tử bằng x: <code>upper_bound − lower_bound</code>.</li><li>Số phần tử trong [L, R]: <code>upper_bound(R) − lower_bound(L)</code>.</li></ul></section><section class="s-sec"><h2>Tự viết tìm kiếm nhị phân</h2><p>Khung an toàn nhất: tìm vị trí <b>đầu tiên</b> mà điều kiện đúng, với điều kiện có dạng sai, sai, …, sai, đúng, đúng, … đúng.</p><pre class="code"><code>int dau_tien_lon_hon_bang(const vector&lt;int&gt;&amp; a, int x) {
+    int lo = 0, hi = a.size();          // đáp án nằm trong [lo, hi]; hi = n nghĩa là "không có"
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] &gt;= x) hi = mid;      // mid có thể là đáp án, giữ lại
+        else lo = mid + 1;              // mid chắc chắn không phải, bỏ
+    }
+    return lo;
+}</code></pre></section><section class="s-sec"><h2>Chặt nhị phân đáp án</h2><p>Rất nhiều bài hỏi "giá trị nhỏ nhất (lớn nhất) để làm được việc X". Nếu có hàm <code>ok(x)</code> kiểm tra "với x có làm được không", và <b>làm được với x thì cũng làm được với mọi giá trị lớn hơn</b>, thì <code>ok</code> có dạng sai…sai, đúng…đúng. Tìm x nhỏ nhất làm được bằng nhị phân, chỉ cần gọi <code>ok</code> khoảng 60 lần.</p><p>Ví dụ: n máy, máy i làm một sản phẩm mất t<sub>i</sub> giây. Cần ít nhất bao nhiêu giây để làm xong K sản phẩm? Trong T giây, máy i làm được T / t<sub>i</sub> sản phẩm. <code>ok(T)</code> = tổng các T / t<sub>i</sub> ≥ K. T càng lớn càng dễ đạt, nên chặt nhị phân T.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị tài khoản – Gia Sư Lập Trình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F8FC;--surface:#fff;--border:#E2E8F0;--border-strong:#CBD5E1;--text:#334155;--strong:#0F172A;--muted:#56657A;--accent:#0369A1;--btn:#38BDF8;--ok:#047857;--okbg:#ECFDF5;--warn:#9a3412;--warnbg:#FFF7ED;--bad:#B91C1C;--badbg:#FEF2F2;--r:14px;--font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.top h1{font-size:16px;margin:0;color:var(--strong)}.top .sp{flex:1}.top a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 24px 60px}
+.btn{border:1px solid var(--border-strong);background:#fff;color:var(--strong);border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:38px}
+.btn:hover{border-color:var(--accent)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.row:focus-visible{outline:3px solid #7DD3FC;outline-offset:1px}
+.btn--p{background:var(--btn);border-color:var(--btn);color:#0B1120}.btn--d{color:var(--bad);border-color:#FECACA}.btn--sm{padding:4px 10px;min-height:32px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.login{max-width:420px;margin:12vh auto}.login h2{margin:0 0 6px;color:var(--strong)}.login p{color:var(--muted);margin:0 0 16px}
+label.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-weight:500;color:var(--strong)}
+input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{border:1px solid var(--border-strong);border-radius:10px;padding:8px 12px;background:#fff;color:var(--strong);min-height:38px;width:100%}
+.err{color:var(--bad);min-height:20px;margin:6px 0 0}.okmsg{color:var(--ok)}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:12px 16px}.stat b{display:block;font-size:22px;color:var(--strong)}.stat span{color:var(--muted);font-size:13px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1;min-width:200px}.tools select{width:auto}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl th{background:#F8FAFC;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.tbl th button{all:unset;cursor:pointer}.tbl th button:focus-visible{outline:2px solid #7DD3FC}
+.tbl tbody tr.row{cursor:pointer}.tbl tbody tr.row:hover{background:#F0F9FF}.tbl tbody tr.sel{background:#E0F2FE}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.who b{color:var(--strong);display:block}.who span{color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 8px;margin:1px 2px 1px 0;white-space:nowrap}
+.p-ok{color:var(--ok);background:var(--okbg)}.p-warn{color:var(--warn);background:var(--warnbg)}.p-bad{color:var(--bad);background:var(--badbg)}.p-mu{color:var(--muted);background:#F1F5F9}
+.empty{padding:32px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--border-strong);border-radius:var(--r)}
+.empty b{display:block;color:var(--strong);margin-bottom:4px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.lay.open{grid-template-columns:minmax(0,1fr) 400px}
+.panel{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto}
+.panel h3{margin:0;color:var(--strong);font-size:17px}.panel .sub{color:var(--muted);margin:2px 0 12px;word-break:break-all}
+.sec{border-top:1px solid var(--border);padding-top:12px;margin-top:12px}.sec h4{margin:0 0 8px;font-size:13px;color:var(--strong)}
+.inl{display:flex;gap:8px;align-items:flex-end}.inl>*{margin:0}.inl label.f{flex:1;margin:0}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:13px}.kv dt{color:var(--muted)}.kv dd{margin:0;color:var(--strong)}
+.mini{width:100%;font-size:12px;border-collapse:collapse}.mini td{padding:4px 6px;border-bottom:1px solid var(--border)}
+.x{float:right}
+.demo{background:#FEF9C3;color:#713F12;padding:8px 24px;font-size:13px;text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--strong);color:#fff;padding:10px 16px;border-radius:10px;font-weight:500;z-index:20}
+@media(max-width:900px){.lay.open{grid-template-columns:1fr}.panel{position:fixed;inset:0;max-height:none;align-self:stretch;border-radius:0;z-index:10}.stats{grid-template-columns:repeat(2,1fr)}.hide-m{display:none}.wrap{padding:16px}}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>Bản xem thử: dữ liệu là giả, không gửi gì lên máy chấm. Trên web thật (giasulaptrinh.io.vn/quan-tri.html) trang dùng dữ liệu thật.</div>
+<header class="top"><h1>Quản trị tài khoản</h1><span class="sp"></span><a href="./">← Về trang chủ</a><button class="btn btn--sm" id="out" hidden type="button">Khoá trang</button></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+const API='https://judge.giasulaptrinh.io.vn';
+const PROD=/(^|\.)giasulaptrinh\.io\.vn$/.test(location.hostname);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=t=>t?new Date(t*1000).toLocaleDateString('vi-VN'):'—';
+const dtt=t=>t?new Date(t*1000).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'—';
+const vnd=n=>(+n||0).toLocaleString('vi-VN')+'đ';
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const CLASSES=['S-T5'];   // mã lớp để gắn khi bật học viên; thêm mã khi mở lớp mới
+const KIND={pack5:'Gói 5 lượt',pack20:'Gói 20 lượt',pack10:'Gói 10 lượt',week:'Gói tuần',month:'Gói tháng',contest:'Contest'};
+let KEY=sessionStorage.getItem('gslt_admin')||localStorage.getItem('gslt_admin')||'';
+let USERS=[],ORDERS=[],CUR=null,TAB='users',Q={s:'',f:'all',sort:'created',dir:-1};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)};
+
+/* ---------- bản xem thử (chỉ khi không chạy trên tên miền thật) ---------- */
+const DEMO=!PROD;
+const now=Date.now()/1000,D=86400;
+const DB={users:[
+ {id:1,username:'minhtrang@gmail.com',name:'Minh Trang',created:now-40*D,enrolled_until:now+80*D,course:'S-T5',verified:1,locked:0,note:'Lớp S-T5',last_submit:now-D,n:64,nfull:31,credits:3},
+ {id:2,username:'tankhuong@gmail.com',name:'Tấn Khương',created:now-38*D,enrolled_until:now+82*D,course:'S-T5',verified:1,locked:0,note:'',last_submit:now-3*D,n:41,nfull:18,credits:0},
+ {id:3,username:'hocsinh.a@gmail.com',name:'Nguyễn Văn A',created:now-6*D,enrolled_until:0,course:null,verified:1,locked:0,note:'',last_submit:now-2*D,n:9,nfull:4,credits:5},
+ {id:4,username:'spam123@mail.com',name:'zzz',created:now-2*D,enrolled_until:0,course:null,verified:1,locked:1,note:'Gửi yêu cầu rác',last_submit:0,n:0,nfull:0,credits:0},
+ {id:5,username:'chuaxacnhan@gmail.com',name:'Bảo Ngọc',created:now-0.3*D,enrolled_until:0,course:null,verified:0,locked:0,note:'',last_submit:0,n:0,nfull:0,credits:0}],
+ orders:[{id:3,kind:'pack5',qty:5,amount:29000,status:'pending',code:'GSLT000003',created:now-3600,username:'hocsinh.a@gmail.com',paid_at:null},{id:2,kind:'pack20',qty:20,amount:99000,status:'paid',code:'GSLT000002',created:now-5*D,username:'minhtrang@gmail.com',paid_at:now-5*D},{id:1,kind:'pack5',qty:5,amount:29000,status:'paid',code:'GSLT000001',created:now-9*D,username:'hocsinh.a@gmail.com',paid_at:now-9*D}]};
+async function demoApi(m,p,b){await new Promise(r=>setTimeout(r,120));
+ const u=b&&DB.users.find(x=>x.id===+b.id);
+ if(p==='/api/admin/users')return{users:DB.users.map(x=>({...x}))};
+ if(p==='/api/admin/orders')return{orders:DB.orders};
+ if(p.startsWith('/api/admin/user?')){const x=DB.users.find(y=>y.id===+p.split('=')[1]);return{...x,sessions:x.locked?0:1,batches:x.credits?[{amount:5,remain:x.credits,expires:null,source:'Gia sư tặng',created:now-D}]:[],orders:DB.orders.filter(o=>o.username===x.username),subs:x.n?[{id:900+x.id,problem:'tien-to-b',created:now-D,status:'done',score:100,max:100},{id:800+x.id,problem:'hai-con-tro-c',created:now-2*D,status:'done',score:40,max:100}]:[],requests:[]}}
+ if(p==='/api/admin/user_update'){for(const k of['name','note'])if(k in b)u[k]=b[k];if('locked'in b)u.locked=b.locked?1:0;if('verified'in b)u.verified=b.verified?1:0;return{ok:true}}
+ if(p==='/api/admin/enroll'){u.enrolled_until=b.days<=0?0:Math.max(now,u.enrolled_until)+b.days*D;if(b.course)u.course=b.course;return{ok:true}}
+ if(p==='/api/admin/add_credits'){if(u.credits+b.n<0)throw new Error('Không đủ lượt để trừ');u.credits+=b.n;return{ok:true}}
+ if(p==='/api/admin/reset_password')return{ok:true};
+ if(p==='/api/admin/mark_paid'){const o=DB.orders.find(o=>o.id===+b.id);o.status='paid';o.paid_at=Date.now()/1000;return{ok:true}}
+ throw new Error('Không có API này')}
+
+async function api(m,p,b){
+ if(DEMO)return demoApi(m,p,b);
+ const r=await fetch(API+p,{method:m,headers:{'Content-Type':'application/json','X-Admin-Key':KEY},body:b?JSON.stringify({...b,key:KEY}):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===403){logout();throw new Error('Khoá quản trị không đúng hoặc đã đổi. Nhập lại khoá.')}
+ if(!r.ok)throw new Error(j.error||('Lỗi máy chấm ('+r.status+')'));return j}
+
+function logout(){KEY='';sessionStorage.removeItem('gslt_admin');localStorage.removeItem('gslt_admin');$('#out').hidden=true;loginView()}
+$('#out').onclick=logout;
+
+function loginView(msg){$('#app').innerHTML=`<form class="card login" id="lg"><h2>Đăng nhập quản trị</h2><p>Nhập khoá quản trị của máy chấm (khoá <code>GSLT_ADMIN_KEY</code> trong cấu hình máy chủ).</p>
+<label class="f">Khoá quản trị<input type="password" name="k" autocomplete="current-password" required></label>
+<label style="display:flex;gap:8px;align-items:center;margin-bottom:14px"><input type="checkbox" name="r"> Ghi nhớ trên máy này</label>
+<button class="btn btn--p" type="submit">Mở trang quản trị</button><p class="err" role="alert">${esc(msg||'')}</p></form>`;
+ $('#lg').onsubmit=async e=>{e.preventDefault();const f=e.target;KEY=f.k.value.trim();if(!KEY&&!DEMO){f.querySelector('.err').textContent='Nhập khoá quản trị.';return}
+  try{await load();(f.r.checked?localStorage:sessionStorage).setItem('gslt_admin',KEY);$('#out').hidden=false;main()}catch(err){f.querySelector('.err').textContent=err.message}};
+ $('#lg [name=k]').focus()}
+
+async function load(){const [u,o]=await Promise.all([api('GET','/api/admin/users'),api('GET','/api/admin/orders')]);USERS=u.users;ORDERS=o.orders}
+const isStu=u=>(u.enrolled_until||0)>Date.now()/1000;
+function pills(u){const a=[];if(u.locked)a.push('<span class="pill p-bad">Đang khoá</span>');if(!u.verified)a.push('<span class="pill p-warn">Chưa xác nhận email</span>');
+ if(isStu(u))a.push(`<span class="pill p-ok">Học viên${u.course?' '+esc(u.course):''}</span>`);if(!a.length)a.push('<span class="pill p-mu">Tài khoản thường</span>');return a.join('')}
+
+function main(){
+ const pend=ORDERS.filter(o=>o.status==='pending').length;
+ $('#app').innerHTML=`<div class="stats">
+ <div class="stat"><b>${USERS.length}</b><span>Tài khoản</span></div>
+ <div class="stat"><b>${USERS.filter(isStu).length}</b><span>Học viên đang học</span></div>
+ <div class="stat"><b>${USERS.filter(u=>u.locked).length}</b><span>Đang khoá</span></div>
+ <div class="stat"><b>${pend}</b><span>Đơn chờ thanh toán</span></div></div>
+ <div class="tabs" role="tablist"><button role="tab" type="button" data-t="users" aria-selected="${TAB==='users'}">Tài khoản</button><button role="tab" type="button" data-t="orders" aria-selected="${TAB==='orders'}">Đơn hàng${pend?` (${pend})`:''}</button></div>
+ <div id="tabc"></div>`;
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;CUR=null;main()});
+ TAB==='users'?usersTab():ordersTab()}
+
+function usersTab(){
+ $('#tabc').innerHTML=`<div class="tools"><input type="search" id="qs" placeholder="Tìm theo tên hoặc email" aria-label="Tìm tài khoản" value="${esc(Q.s)}">
+ <select id="qf" aria-label="Lọc"><option value="all">Tất cả</option><option value="stu">Học viên đang học</option><option value="normal">Tài khoản thường</option><option value="locked">Đang khoá</option><option value="unv">Chưa xác nhận email</option></select>
+ <button class="btn" type="button" id="rl">Tải lại</button></div>
+ <div class="lay${CUR?' open':''}" id="lay"><div id="list"></div><aside class="card panel" id="panel" ${CUR?'':'hidden'} aria-label="Chi tiết tài khoản"></aside></div>`;
+ $('#qf').value=Q.f;
+ $('#qs').oninput=e=>{Q.s=e.target.value;renderList()};$('#qf').onchange=e=>{Q.f=e.target.value;renderList()};
+ $('#rl').onclick=async()=>{try{await load();main();toast('Đã tải lại')}catch(e){toast(e.message)}};
+ renderList();if(CUR)openUser(CUR,true)}
+
+function renderList(){
+ const s=norm(Q.s);let L=USERS.filter(u=>(!s||norm(u.name+' '+u.username).includes(s))&&(Q.f==='all'||(Q.f==='stu'&&isStu(u))||(Q.f==='normal'&&!isStu(u)&&!u.locked)||(Q.f==='locked'&&u.locked)||(Q.f==='unv'&&!u.verified)));
+ const k=Q.sort;L.sort((a,b)=>{const x=k==='name'?norm(a.name).localeCompare(norm(b.name)):(a[k]||0)-(b[k]||0);return x*Q.dir});
+ const th=(k,t,c='')=>`<th class="${c}" aria-sort="${Q.sort===k?(Q.dir>0?'ascending':'descending'):'none'}"><button type="button" data-s="${k}">${t}${Q.sort===k?(Q.dir>0?' ↑':' ↓'):''}</button></th>`;
+ $('#list').innerHTML=L.length?`<table class="tbl"><thead><tr>${th('name','Tài khoản')}<th>Trạng thái</th>${th('credits','Lượt tạo bài','num')}${th('nfull','Bài AC / nộp','num hide-m')}${th('created','Ngày tạo','hide-m')}${th('last_submit','Nộp gần nhất','hide-m')}</tr></thead><tbody>
+ ${L.map(u=>`<tr class="row${CUR===u.id?' sel':''}" tabindex="0" data-id="${u.id}"><td class="who"><b>${esc(u.name)}</b><span>${esc(u.username)}</span></td><td>${pills(u)}</td><td class="num">${u.credits}</td><td class="num hide-m">${u.nfull} / ${u.n}</td><td class="hide-m">${dt(u.created)}</td><td class="hide-m">${u.last_submit?dt(u.last_submit):'—'}</td></tr>`).join('')}</tbody></table>`
+ :`<div class="empty"><b>${USERS.length?'Không có tài khoản khớp bộ lọc':'Chưa có tài khoản nào'}</b>${USERS.length?'Thử bỏ bớt từ khoá hoặc chọn "Tất cả".':'Tài khoản xuất hiện ở đây khi học sinh tự đăng ký trên web.'}</div>`;
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;Q.dir=Q.sort===k?-Q.dir:(k==='name'?1:-1);Q.sort=k;renderList()});
+ document.querySelectorAll('tr.row').forEach(r=>{r.onclick=()=>openUser(+r.dataset.id);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openUser(+r.dataset.id)}}})}
+
+async function openUser(id,keep){CUR=id;$('#lay').classList.add('open');const P=$('#panel');P.hidden=false;
+ document.querySelectorAll('tr.row').forEach(r=>r.classList.toggle('sel',+r.dataset.id===id));
+ if(!keep)P.innerHTML='<p class="muted">Đang tải…</p>';
+ let d;try{d=await api('GET','/api/admin/user?id='+id)}catch(e){P.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+ const stu=isStu(d);
+ P.innerHTML=`<button class="btn btn--sm x" type="button" id="cls" aria-label="Đóng chi tiết">Đóng ✕</button><h3>${esc(d.name)}</h3><p class="sub">${esc(d.username)} · mã #${d.id}</p><div>${pills(d)}</div>
+ <dl class="kv" style="margin-top:12px"><dt>Ngày tạo</dt><dd>${dt(d.created)}</dd><dt>Học viên đến</dt><dd>${stu?dt(d.enrolled_until)+(d.course?' · lớp '+esc(d.course):''):'Không'}</dd><dt>Lượt tạo bài</dt><dd>${d.credits}</dd><dt>Phiên đăng nhập</dt><dd>${d.sessions}</dd><dt>Trang công khai</dt><dd><a href="./#u-${d.id}" target="_blank" rel="noopener">Xem hồ sơ</a></dd></dl>
+
+ <div class="sec"><h4>Thông tin</h4><form id="fi"><label class="f">Tên hiển thị<input type="text" name="name" value="${esc(d.name)}" maxlength="60"></label>
+ <label class="f">Ghi chú nội bộ <span style="font-weight:400;color:var(--muted)">(chỉ admin thấy)</span><textarea name="note" rows="2" maxlength="500">${esc(d.note||'')}</textarea></label><button class="btn btn--sm" type="submit">Lưu thông tin</button></form></div>
+
+ <div class="sec"><h4>Học viên của trung tâm</h4><p style="margin:0 0 8px;color:var(--muted);font-size:13px">Học viên được xem bài giảng riêng. Bật thêm số ngày hoặc tắt.</p>
+ <form id="fe" class="inl"><label class="f">Số ngày<input type="number" name="days" value="120" min="1" max="730"></label><label class="f">Lớp<select name="course"><option value="">—</option>${CLASSES.map(c=>`<option ${d.course===c?'selected':''}>${c}</option>`).join('')}</select></label><button class="btn btn--sm btn--p" type="submit">${stu?'Gia hạn':'Bật học viên'}</button></form>
+ ${stu?'<button class="btn btn--sm" type="button" id="unen" style="margin-top:8px">Tắt học viên</button>':''}</div>
+
+ <div class="sec"><h4>Lượt tạo bài</h4><form id="fc" class="inl"><label class="f">Số lượt (âm để trừ)<input type="number" name="n" value="5" min="-1000" max="1000"></label><label class="f">Lý do<input type="text" name="src" value="Gia sư tặng" maxlength="60"></label><button class="btn btn--sm btn--p" type="submit">Cập nhật</button></form></div>
+
+ <div class="sec"><h4>Bảo mật</h4><form id="fp" class="inl"><label class="f">Mật khẩu mới cho học sinh<input type="text" name="pw" minlength="6" autocomplete="off" placeholder="Ít nhất 6 ký tự"></label><button class="btn btn--sm" type="submit">Đặt lại</button></form>
+ <p style="margin:6px 0 10px;color:var(--muted);font-size:13px">Đặt lại sẽ đăng xuất học sinh khỏi mọi thiết bị. Gửi mật khẩu mới cho phụ huynh qua Zalo.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${d.verified?'':'<button class="btn btn--sm" type="button" id="ver">Xác nhận email thay học sinh</button>'}
+ <button class="btn btn--sm" type="button" id="lo" ${d.sessions?'':'disabled'}>Đăng xuất mọi thiết bị</button>
+ <button class="btn btn--sm ${d.locked?'':'btn--d'}" type="button" id="lk">${d.locked?'Mở khoá tài khoản':'Khoá tài khoản'}</button></div></div>
+
+ <div class="sec"><h4>Đơn hàng (${d.orders.length})</h4>${d.orders.length?`<table class="mini">${d.orders.map(o=>`<tr><td>${esc(o.code)}</td><td>${KIND[o.kind]||esc(o.kind)}</td><td class="num">${vnd(o.amount)}</td><td>${o.status==='paid'?'<span class="pill p-ok">Đã trả</span>':'<span class="pill p-warn">Chờ</span>'}</td></tr>`).join('')}</table>`:'<p class="muted" style="margin:0">Chưa có đơn.</p>'}</div>
+ <div class="sec"><h4>Bài nộp gần đây</h4>${d.subs.length?`<table class="mini">${d.subs.slice(0,15).map(s=>`<tr><td>${esc(s.problem)}</td><td class="num">${s.status==='done'?s.score+'/'+s.max:esc(s.status)}</td><td>${dtt(s.created)}</td></tr>`).join('')}</table>`:'<p class="muted" style="margin:0">Chưa nộp bài.</p>'}</div>
+ ${d.batches.length?`<div class="sec"><h4>Các đợt lượt</h4><table class="mini">${d.batches.map(b=>`<tr><td>${esc(b.source||'')}</td><td class="num">${b.remain}/${b.amount}</td><td>${b.expires?'HSD '+dt(b.expires):'Không hạn'}</td></tr>`).join('')}</table></div>`:''}`;
+ const act=async(p,b,msg)=>{try{await api('POST',p,{id:d.id,...b});toast(msg);await load();const keepTab=TAB;main();TAB=keepTab;openUser(d.id,true)}catch(e){toast(e.message)}};
+ $('#cls').onclick=()=>{CUR=null;P.hidden=true;$('#lay').classList.remove('open');document.querySelectorAll('tr.row').forEach(r=>r.classList.remove('sel'))};
+ $('#fi').onsubmit=e=>{e.preventDefault();const f=e.target;if(f.name.value.trim().length<2){toast('Tên cần ít nhất 2 ký tự');return}act('/api/admin/user_update',{name:f.name.value.trim(),note:f.note.value},'Đã lưu thông tin')};
+ $('#fe').onsubmit=e=>{e.preventDefault();const f=e.target;act('/api/admin/enroll',{days:+f.days.value||120,course:f.course.value||undefined},stu?'Đã gia hạn học viên':'Đã bật học viên')};
+ if($('#unen'))$('#unen').onclick=()=>{if(confirm('Tắt quyền học viên của '+d.name+'?'))act('/api/admin/enroll',{days:0},'Đã tắt học viên')};
+ $('#fc').onsubmit=e=>{e.preventDefault();const f=e.target,n=parseInt(f.n.value,10);if(!n){toast('Nhập số lượt khác 0');return}act('/api/admin/add_credits',{n,source:f.src.value||'Gia sư tặng'},n>0?`Đã cộng ${n} lượt`:`Đã trừ ${-n} lượt`)};
+ $('#fp').onsubmit=e=>{e.preventDefault();const pw=e.target.pw.value;if(pw.length<6){toast('Mật khẩu cần ít nhất 6 ký tự');return}if(confirm('Đặt mật khẩu mới cho '+d.name+'? Học sinh sẽ bị đăng xuất.'))act('/api/admin/reset_password',{password:pw},'Đã đặt lại mật khẩu')};
+ if($('#ver'))$('#ver').onclick=()=>act('/api/admin/user_update',{verified:true},'Đã xác nhận email');
+ $('#lo').onclick=()=>act('/api/admin/user_update',{logout_all:true},'Đã đăng xuất mọi thiết bị');
+ $('#lk').onclick=()=>{if(d.locked)act('/api/admin/user_update',{locked:false},'Đã mở khoá');else if(confirm('Khoá tài khoản '+d.name+'? Học sinh sẽ không đăng nhập được cho tới khi mở khoá.'))act('/api/admin/user_update',{locked:true},'Đã khoá tài khoản')};
+}
+
+function ordersTab(){
+ const L=ORDERS;
+ $('#tabc').innerHTML=L.length?`<table class="tbl"><thead><tr><th>Mã đơn</th><th>Tài khoản</th><th>Gói</th><th class="num">Số tiền</th><th class="hide-m">Tạo lúc</th><th>Trạng thái</th></tr></thead><tbody>
+ ${L.map(o=>`<tr><td>${esc(o.code)}</td><td>${esc(o.username)}</td><td>${KIND[o.kind]||esc(o.kind)}${o.qty&&o.kind!=='contest'?'':''}</td><td class="num">${vnd(o.amount)}</td><td class="hide-m">${dtt(o.created)}</td><td>${o.status==='paid'?`<span class="pill p-ok">Đã trả ${o.paid_at?dt(o.paid_at):''}</span>`:`<span class="pill p-warn">Chờ</span> <button class="btn btn--sm" type="button" data-pay="${o.id}">Xác nhận đã nhận tiền</button>`}</td></tr>`).join('')}</tbody></table>
+ <p style="color:var(--muted);font-size:13px">Đơn thường tự chuyển "Đã trả" khi SePay báo. Chỉ bấm xác nhận tay khi đã kiểm tra tiền vào tài khoản đúng mã đơn.</p>`
+ :'<div class="empty"><b>Chưa có đơn hàng</b>Đơn xuất hiện khi học sinh mua lượt tạo bài.</div>';
+ document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=async()=>{const o=ORDERS.find(x=>x.id===+b.dataset.pay);if(!confirm(`Xác nhận đã nhận ${vnd(o.amount)} cho đơn ${o.code}? Tài khoản sẽ được cộng lượt ngay.`))return;
+  try{await api('POST','/api/admin/mark_paid',{id:o.id});toast('Đã xác nhận đơn '+o.code);await load();main()}catch(e){toast(e.message)}})}
+
+if(DEMO){$('#demo').hidden=false;KEY='demo'}
+(async()=>{if(!KEY)return loginView();try{await load();$('#out').hidden=DEMO;main()}catch(e){loginView(e.message)}})();
+</script>
+</body>
+</html>

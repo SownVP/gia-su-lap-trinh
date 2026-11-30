@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ – Wik...</title>
+<meta name="description" content="Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ: Code của bạn có chạy kịp 1 giây và vừa 256 MB không? Biết trước khi bấm nộp. Bài giảng C++...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/do-phuc-tap/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ – Wik...">
+<meta property="og:description" content="Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ: Code của bạn có chạy kịp 1 giây và vừa 256 MB không? Biết trước khi bấm nộp. Bài giảng C++...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/do-phuc-tap/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ – Wik...">
+<meta name="twitter:description" content="Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ: Code của bạn có chạy kịp 1 giây và vừa 256 MB không? Biết trước khi bấm nộp. Bài giảng C++...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ", "item": "https://giasulaptrinh.io.vn/wiki/do-phuc-tap/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-do-phuc-tap">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ</div>
+    <h1 class="s-h1">Độ phức tạp thuật toán (Big‑O): thời gian và bộ nhớ</h1>
+    <p class="s-lead">Code của bạn có chạy kịp 1 giây và vừa 256 MB không? Biết trước khi bấm nộp</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-do-phuc-tap">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Vì sao cần độ phức tạp?</h2><p>Bạn nộp bài, ví dụ của đề đúng hết mà vẫn nhận <b>TLE</b> (quá thời gian) hay <b>MLE</b> (quá bộ nhớ)? Độ phức tạp, ký hiệu <b>Big-O</b>, giúp bạn biết trước code có chạy kịp và có vừa bộ nhớ không. Có hai loại: <b>độ phức tạp thời gian</b> và <b>độ phức tạp bộ nhớ</b>.</p></section><section class="s-sec"><h2>Big-O đếm cái gì?</h2><p>Big-O cho biết <b>số phép tính tăng nhanh thế nào khi n lớn lên</b>. Ta bỏ hằng số và các số hạng nhỏ: 3n + 5 vẫn là O(n), n²/2 + 100n vẫn là O(n²).</p><p>Vì sao được bỏ? Khi n = 10<sup>6</sup>, khác biệt giữa n và 3n chỉ là 3 lần, còn khác biệt giữa n và n² là một triệu lần. Thứ quyết định code kịp hay không là <b>bậc tăng</b>, không phải hằng số.</p></section><section class="s-sec"><h2>Nhận dạng nhanh trong code</h2><div class="dt-tbl"><table><thead><tr><th>Đoạn code</th><th>Độ phức tạp</th></tr></thead><tbody><tr><td>Vài phép tính, không có vòng lặp</td><td>O(1)</td></tr><tr><td>Một vòng <code>for (i = 0; i &lt; n; i++)</code></td><td>O(n)</td></tr><tr><td>Hai vòng lồng nhau, mỗi vòng chạy tới n</td><td>O(n²)</td></tr><tr><td>Vòng lặp mỗi bước chia đôi (<code>while (n &gt; 0) n /= 2;</code>)</td><td>O(log n)</td></tr><tr><td><code>for (i = 1; i * i &lt;= n; i++)</code></td><td>O(√n)</td></tr><tr><td><code>sort</code>, mỗi thao tác <code>set</code>/<code>map</code> × n lần</td><td>O(n log n)</td></tr><tr><td>Thử mọi tập con của n phần tử</td><td>O(2<sup>n</sup>)</td></tr></tbody></table></div><div class="wk-tip"><p>Hai vòng lặp <b>nối tiếp</b> nhau là O(n) + O(n) = O(n). Chỉ khi <b>lồng nhau</b> mới nhân lại thành O(n²).</p></div></section><section class="s-sec"><h2>Bảng tra: nhìn giới hạn đoán thuật toán</h2><p>Máy chấm làm được khoảng <b>10<sup>8</sup> phép tính đơn giản mỗi giây</b>. Từ đó:</p><div class="dt-tbl"><table><thead><tr><th>Giới hạn n</th><th>Độ phức tạp chấp nhận được</th><th>Thường là</th></tr></thead><tbody><tr><td>n ≤ 10–12</td><td>O(n!)</td><td>Thử mọi hoán vị</td></tr><tr><td>n ≤ 20–25</td><td>O(2<sup>n</sup>)</td><td>Quay lui, duyệt tập con</td></tr><tr><td>n ≤ 500</td><td>O(n³)</td><td>Ba vòng lặp, Floyd</td></tr><tr><td>n ≤ 5000</td><td>O(n²)</td><td>Hai vòng lặp, QHĐ hai chiều</td></tr><tr><td>n ≤ 10<sup>6</sup></td><td>O(n log n) hoặc O(n)</td><td>Sắp xếp, tiền tố, hai con trỏ</td></tr><tr><td>n ≤ 10<sup>9</sup>–10<sup>18</sup></td><td>O(√n), O(log n), O(1)</td><td>Công thức, nhị phân, luỹ thừa nhanh</td></tr></tbody></table></div></section><section class="s-sec"><h2>Độ phức tạp bộ nhớ</h2><p>Bộ nhớ cũng tính bằng Big-O: mảng n phần tử là O(n), bảng n × n là O(n²).</p><p>Mẹo nhẩm: giới hạn thường <b>256 MB</b>. Một <code>int</code> 4 byte, một <code>long long</code> 8 byte, nên 256 MB chứa khoảng <b>6·10<sup>7</sup> số int</b> hoặc <b>3·10<sup>7</sup> số long long</b>. <code>int a[1000000]</code> chỉ tốn 4 MB.</p><p>Bẫy hay gặp: <code>int dp[10000][10000]</code> là 10<sup>8</sup> số × 4 byte = <b>400 MB</b>, chắc chắn MLE.</p></section><section class="s-sec"><h2>Ví dụ: cùng một bài, hai cách</h2><p>Đếm số cặp (i &lt; j) có a<sub>i</sub> = a<sub>j</sub>, với n ≤ 2·10<sup>5</sup>. Cách 1 dùng hai vòng lặp, khoảng 2·10<sup>10</sup> phép tính nên TLE. Cách 2 sắp xếp để các số bằng nhau đứng cạnh nhau, mỗi nhóm c số góp c·(c−1)/2 cặp, chạy trong 0,02 giây.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

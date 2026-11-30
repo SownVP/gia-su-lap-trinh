@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modulo và luỹ thừa nhanh – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Modulo và luỹ thừa nhanh: &quot;In kết quả modulo 10^9+7&quot;: cộng trừ nhân chia theo modulo, luỹ thừa nhanh O(log n), tổ hợp. Bài giảng C++ kèm ví dụ và...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/modulo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Modulo và luỹ thừa nhanh – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Modulo và luỹ thừa nhanh: &quot;In kết quả modulo 10^9+7&quot;: cộng trừ nhân chia theo modulo, luỹ thừa nhanh O(log n), tổ hợp. Bài giảng C++ kèm ví dụ và...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/modulo/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modulo và luỹ thừa nhanh – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Modulo và luỹ thừa nhanh: &quot;In kết quả modulo 10^9+7&quot;: cộng trừ nhân chia theo modulo, luỹ thừa nhanh O(log n), tổ hợp. Bài giảng C++ kèm ví dụ và...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Modulo và luỹ thừa nhanh", "item": "https://giasulaptrinh.io.vn/wiki/modulo/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-modulo">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Modulo và luỹ thừa nhanh</div>
+    <h1 class="s-h1">Modulo và luỹ thừa nhanh</h1>
+    <p class="s-lead">&quot;In kết quả modulo 10^9+7&quot;: cộng trừ nhân chia theo modulo, luỹ thừa nhanh O(log n), tổ hợp</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-modulo">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Vì sao đề bắt lấy modulo?</h2><p>Khi kết quả rất lớn (số cách chọn, số đường đi…), nó vượt mọi kiểu số. Đề yêu cầu in <b>phần dư khi chia cho M</b>, thường M = 10<sup>9</sup> + 7 (một số nguyên tố). Ta lấy dư <b>sau mỗi phép tính</b> để các số luôn nhỏ.</p></section><section class="s-sec"><h2>Bốn phép tính theo modulo</h2><div class="dt-tbl"><table><thead><tr><th>Phép</th><th>Viết</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Cộng</td><td><code>(a + b) % M</code></td><td>a, b &lt; M thì tổng &lt; 2M, không tràn <code>long long</code></td></tr><tr><td>Trừ</td><td><code>((a - b) % M + M) % M</code></td><td>Cộng M để không ra số âm</td></tr><tr><td>Nhân</td><td><code>a * b % M</code></td><td>a, b &lt; M ≈ 10<sup>9</sup> nên tích &lt; 10<sup>18</sup>, vừa <code>long long</code></td></tr><tr><td>Chia</td><td><b>Không</b> được viết <code>a / b % M</code></td><td>Phải nhân với nghịch đảo modulo</td></tr></tbody></table></div></section><section class="s-sec"><h2>Luỹ thừa nhanh</h2><p>Tính a<sup>n</sup> mod M với n tới 10<sup>18</sup>. Nhân n lần là không thể. Ý tưởng:</p><ul><li>n chẵn: a<sup>n</sup> = (a<sup>n/2</sup>)².</li><li>n lẻ: a<sup>n</sup> = a · a<sup>n−1</sup>.</li></ul><p>Mỗi bước n giảm một nửa, nên chỉ cần khoảng 60 bước. Viết bằng vòng lặp theo <b>các bit của n</b>: duyệt từng bit, bit nào bằng 1 thì nhân kết quả với luỹ thừa hiện tại, rồi bình phương luỹ thừa.</p></section><section class="s-sec"><h2>Nghịch đảo modulo</h2><p>Chia cho b theo modulo nghĩa là nhân với số x sao cho b·x ≡ 1 (mod M). Khi M là <b>số nguyên tố</b> và b không chia hết cho M, định lý Fermat nhỏ cho:</p><p>x = b<sup>M−2</sup> mod M</p><p>Tính bằng luỹ thừa nhanh, O(log M).</p></section><section class="s-sec"><h2>Ví dụ</h2><p>Code mẫu tính a<sup>n</sup> mod M và (a / b) mod M với M = 10<sup>9</sup> + 7.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

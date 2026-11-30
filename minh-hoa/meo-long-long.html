@@ -1,0 +1,59 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="voi-lib.js"></script>
+<style>
+html,body{margin:0;background:#0B1220}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(1200px 900px at 50% 40%,#16233F 0%,#0B1220 70%);font-family:'Fira Sans','Be Vietnam Pro',sans-serif;color:#E2E8F0}
+.brand{position:absolute;left:60px;top:64px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;color:#fff}
+.brand .dot{width:72px;height:72px;border-radius:20px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ttl{position:absolute;left:60px;right:60px;top:175px;font-weight:800;font-size:78px;line-height:1.05;color:#fff}
+.ttl small{display:block;font-size:38px;font-weight:600;color:#7DD3FC;margin-top:10px}
+.cap{position:absolute;left:60px;right:60px;top:385px;height:125px;font-size:42px;font-weight:600;line-height:1.32;color:#F8FAFC}
+.stage{position:absolute;left:60px;right:60px;top:535px;height:490px;border-radius:30px;background:#0F172A;border:3px solid #1E293B;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;box-sizing:border-box;gap:24px}
+.vwrap{width:210px;height:191px}
+.vwrap svg{display:none!important}.vwrap svg.on{display:block!important}
+.big{font:800 48px/1.3 'DejaVu Sans Mono','JetBrains Mono',monospace;text-align:center;color:#F8FAFC}
+.pill{padding:14px 28px;border-radius:18px;font:800 36px 'DejaVu Sans Mono','JetBrains Mono',monospace;background:#1E293B;border:3px solid #334155;color:#E2E8F0;text-align:center}
+.pill.bad{background:rgba(248,113,113,.16);border-color:#F87171;color:#FCA5A5}
+.pill.ok{background:rgba(74,222,128,.16);border-color:#4ADE80;color:#86EFAC}
+.pill.warn{background:rgba(251,191,36,.16);border-color:#FBBF24;color:#FDE68A}
+.code{position:absolute;left:50px;right:50px;top:1080px;background:#0F172A;border:2px solid #1E293B;border-radius:28px;padding:28px 0;font:31px/1.65 'DejaVu Sans Mono','JetBrains Mono',monospace;color:#CBD5E1}
+.code div{padding:0 34px;white-space:pre;border-left:8px solid transparent}
+.code div.hl{background:rgba(56,189,248,.16);border-left-color:#38BDF8;color:#fff}
+.kw{color:#7DD3FC}.cm{color:#64748B}.nm{color:#FCA5A5}
+.foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:34px;font-weight:600;color:#7DD3FC}
+</style></head><body><div id="v">
+<div class="brand"><div class="dot" id="bdot"></div>GIA SƯ LẬP TRÌNH</div>
+<div class="ttl">Tránh tràn số int<small>Mẹo C++ · Kiểu 64-bit long long</small></div>
+<div class="cap" id="cap"></div>
+<div class="stage">
+  <div class="vwrap" id="voi"></div>
+  <div class="big" id="big"></div>
+  <div class="pill" id="pill"></div>
+</div>
+<div class="code" id="code"></div>
+<div class="foot">giasulaptrinh.io.vn · Wiki thuật toán miễn phí</div>
+</div><script>
+const CODE=["int a = 100000, b = 100000;", "long long s1 = a * b;        // SAI: tràn int!", "long long s2 = 1LL * a * b;  // ĐÚNG: ép về 64-bit"];
+const EV=[{"t0": 0, "dur": 2.5, "ex": "vui", "line": -1, "big": "100 000 × 100 000 = 10¹⁰", "pill": "Giới hạn int chỉ tới ~2,1 · 10⁹", "cls": "warn", "cap": "Hai số int nhân với nhau dễ vượt quá 2 tỷ và tràn số!"}, {"t0": 2.5, "dur": 3.2, "ex": "nghi", "line": 0, "big": "int a = 10⁵, b = 10⁵", "pill": "a và b đều vừa trong kiểu int", "cls": "", "cap": "Từng biến a, b thì không tràn, nhưng tích a × b thì có!"}, {"t0": 5.7, "dur": 3.5, "ex": "roi", "line": 1, "big": "a * b → 1410065408 ❌", "pill": "WA! Tràn int trước khi gán sang s1", "cls": "bad", "cap": "C++ tính a * b bằng kiểu int rồi mới gán sang long long!"}, {"t0": 9.2, "dur": 3.5, "ex": "mung", "line": 2, "big": "1LL * a * b → 10000000000 ✓", "pill": "AC! 1LL ép phép nhân sang 64-bit", "cls": "ok", "cap": "Nhân thêm 1LL ở đầu (hoặc khai báo long long) để tính đúng!"}, {"t0": 12.7, "dur": 3.3, "ex": "mung", "line": -1, "big": "long long tới 9 · 10¹⁸", "pill": "Nhớ: 1LL * a * b hoặc dùng long long", "cls": "ok", "cap": "Tổng, tích vượt 2·10⁹ → luôn dùng long long và 1LL!"}];
+const TOTAL=16.0;
+document.getElementById('bdot').innerHTML=VOI('vui',null,62);
+document.getElementById('voi').innerHTML=['vui','nghi','mung','roi'].map(e=>VOI(e,null,210).replace('<svg','<svg data-e="'+e+'"')).join('');
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(int|long)\b/g,'<span class="kw">$1</span>').replace(/\b(\d+)\b/g,'<span class="nm">$1</span>')}
+document.getElementById('code').innerHTML=CODE.map(s=>'<div>'+hl(s)+'</div>').join('');
+window.renderAt=function(t){
+  let e=EV[0]; for(const x of EV){if(t>=x.t0)e=x;else break}
+  document.getElementById('cap').textContent=e.cap;
+  document.getElementById('big').innerHTML=e.big;
+  const pl=document.getElementById('pill');
+  pl.className='pill '+(e.cls||'');
+  pl.textContent=e.pill;
+  document.querySelectorAll('.code div').forEach((d,i)=>d.classList.toggle('hl',e.line===i));
+  document.getElementById('voi').querySelectorAll('svg').forEach(s=>s.classList.toggle('on',s.dataset.e===(e.ex||'vui')));
+};
+/*AUTOPLAY*/if(!/[?&]render/.test(location.search)){document.documentElement.style.overflow='hidden';const v=document.getElementById('v');v.style.transformOrigin='0 0';
+ const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);v.style.transform='scale('+k+')';v.style.marginLeft=((innerWidth-1080*k)/2)+'px'};fit();addEventListener('resize',fit);
+ let st=performance.now();const loop=n=>{const t=((n-st)/1000)%(TOTAL+1.5);renderAt(Math.min(t,TOTAL));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ document.addEventListener('click',()=>{st=performance.now()});}
+window.TOTAL=TOTAL;{const q=new URLSearchParams(location.search);renderAt(q.has('t')?+q.get('t'):0)}
+</script></body></html>

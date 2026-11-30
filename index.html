@@ -3,10 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GIA SƯ LẬP TRÌNH</title>
+<title>GIA SƯ LẬP TRÌNH – Học C++ &amp; Thuật toán HSG</title>
+<meta name="description" content="Gia Sư Lập Trình C++ &amp; Thuật toán: khoá học từ con số 0 đến HSG Quốc gia, 29+ bài Wiki có minh hoạ, 140+ bài chấm tự động 24/7, Reels và Trò chơi.">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="GIA SƯ LẬP TRÌNH – Học C++ &amp; Thuật toán HSG">
+<meta property="og:description" content="Gia Sư Lập Trình C++ &amp; Thuật toán: khoá học từ con số 0 đến HSG Quốc gia, 29+ bài Wiki có minh hoạ, 140+ bài chấm tự động 24/7, Reels và Trò chơi.">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GIA SƯ LẬP TRÌNH – Học C++ &amp; Thuật toán HSG">
+<meta name="twitter:description" content="Gia Sư Lập Trình C++ &amp; Thuật toán: khoá học từ con số 0 đến HSG Quốc gia, 29+ bài Wiki có minh hoạ, 140+ bài chấm tự động 24/7, Reels và Trò chơi.">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<!-- GOOGLE_SEARCH_CONSOLE_META: dán thẻ <meta name="google-site-verification" content="..." /> vào dòng dưới đây -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"GIA SƯ LẬP TRÌNH","url":"https://giasulaptrinh.io.vn","logo":"https://giasulaptrinh.io.vn/img/logo.jpg","telephone":"+84889083645","sameAs":["https://www.facebook.com/profile.php?id=61597243402967","https://www.tiktok.com/@giasulaptrinh"]}</script>
 <link rel="icon" type="image/png" href="img/favicon.png">
-<script src="wiki.js?v=20261129b"></script><script src="pmeta.js?v=20261129b"></script>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="wiki.js?v=20261130a"></script><script src="pmeta.js?v=20261130a"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: giữ giọng và bố cục web cũ của Gia Sư Lập Trình, thân thiện với học sinh và phụ huynh
    IDEA: một trung tâm có nhiều "phòng": trang chủ, khoá học, bài tập, test, giảng viên, hỏi đáp
@@ -118,6 +132,13 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#475569}
 form.reg input[type=text],form.reg input[type=tel],form.reg select{background:#fff;border:1px solid var(--border-strong);border-radius:10px;padding:12px 14px;min-height:48px;color:var(--text-strong);font:16px var(--font)}
 form.reg input:focus,form.reg select:focus{border-color:var(--accent);outline:none}
 .days{display:flex;flex-wrap:wrap;gap:8px}
+.clspick{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#475569}.clspick legend{padding:0;margin-bottom:8px}
+.clsopt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--border-strong);border-radius:12px;padding:12px 14px;background:#fff;cursor:pointer}
+.clsopt:has(input:checked){border-color:var(--accent);background:#F0F9FF}.clsopt input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.clsopt.full{opacity:.55;cursor:not-allowed}.clsopt__b{display:flex;flex-direction:column;gap:3px;color:var(--text)}.clsopt__b b{color:var(--text-strong);font-size:15px}
+.clsopt__seat{align-self:flex-start;font-size:12px;font-weight:600;color:#047857;background:#ECFDF5;border-radius:99px;padding:2px 8px}.clsopt.full .clsopt__seat{color:#9a3412;background:#FFF7ED}
+.clsopt__t{font-weight:500;color:var(--text-strong)}.clsopt__d{font-size:13px;color:var(--muted)}
+form.reg.has-cls .newcls{display:none!important}
 .days label{display:flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--border-strong);border-radius:10px;padding:0 12px;cursor:pointer;color:var(--text-strong);background:#fff}
 .days label:has(input:checked){border-color:var(--accent);background:#F0F9FF}
 .slots-wrap{overflow-x:auto;border:1px solid var(--border-strong);border-radius:12px;background:#fff}
@@ -190,7 +211,8 @@ form.reg [aria-invalid=true]{border-color:#DC2626!important;background:#FEF2F2}
 /* teacher, faq */
 .teacher{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:center}
 .teacher img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:382/600;object-fit:cover;width:100%}
-.cert img{border-radius:16px;box-shadow:0 18px 44px rgba(15,23,42,.16)}
+.teacher__ph{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:382/600;width:100%;display:grid;place-items:center;background:linear-gradient(160deg,#DBEAFE,#BFDBFE);color:#1D4ED8;font-size:96px;font-weight:700;line-height:1}
+.cert img,.cert canvas{border-radius:16px;box-shadow:0 18px 44px rgba(15,23,42,.16)}.cert canvas{display:block;width:100%;height:auto;aspect-ratio:800/566;background:#f4f8fb}
 .faq details{border-bottom:1px solid var(--border);padding:16px 0}
 .faq summary{font-weight:600;color:var(--text-strong);font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .faq summary,.cfguide summary{list-style:none;display:flex;align-items:center;gap:10px}.faq summary::-webkit-details-marker,.cfguide summary::-webkit-details-marker{display:none}.faq summary::before,.cfguide summary::before{content:"";flex:none;width:0;height:0;border-left:7px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .2s}.faq details[open]>summary::before,.cfguide[open]>summary::before{transform:rotate(90deg)}
@@ -209,7 +231,7 @@ form.reg [aria-invalid=true]{border-color:#DC2626!important;background:#FEF2F2}
 .nav__toggle{display:inline-flex;align-items:center;justify-content:center}
 .nav__menu{display:none;position:absolute;inset:68px -24px auto;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--border);padding:8px 24px 16px;box-shadow:var(--shadow)}
 .nav__menu.is-open{display:flex}.nav__menu a:not(.btn){padding:12px 0}.nav__menu .btn{margin:8px 0 0}}
-@media(max-width:640px){.g2,.g3,.g4,.opts,.row2,.teacher{grid-template-columns:minmax(0,1fr)}.teacher img{max-width:220px}.page{padding:40px 0 64px}.section{padding:52px 0}.subnav{top:69px}.cta{padding:24px}}
+@media(max-width:640px){.g2,.g3,.g4,.opts,.row2,.teacher{grid-template-columns:minmax(0,1fr)}.teacher img,.teacher__ph{max-width:220px}.page{padding:40px 0 64px}.section{padding:52px 0}.subnav{top:69px}.cta{padding:24px}}
 .wcta{margin-top:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:24px;border-radius:16px;background:linear-gradient(135deg,#0F1A2E,#14305A);color:#E6EEF8}.wcta__txt{flex:1 1 380px;display:flex;flex-direction:column;gap:6px}.wcta__k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5CC8FF}.wcta h3{margin:0;font-size:20px;color:#fff;line-height:1.35}.wcta p{margin:0;color:#B9C7DA;font-size:15px;line-height:1.6}.wcta__btns{display:flex;flex-wrap:wrap;gap:10px}.wcta .btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.wcta .btn--ghost:hover{border-color:#fff}
 .wcta__list{list-style:none;margin:6px 0 2px;padding:0;display:flex;flex-direction:column;gap:6px}.wcta__list li{position:relative;padding-left:24px;color:#DCE6F2;font-size:15px;line-height:1.5}.wcta__list li::before{content:"✓";position:absolute;left:0;top:0;color:#5CC8FF;font-weight:700}.wcta__list b{color:#fff}
 .hl__card{display:flex;flex-direction:column;gap:10px;padding:28px}.hl__card h3{margin:0;font-size:20px}.hl__card p{margin:0;color:var(--text-muted,#5B6B82);line-height:1.65}.hl__ico{font-size:30px;line-height:1;display:block;height:78px;margin-bottom:6px}.hl__ico .voi-pose{width:auto!important;height:78px}.hero__proof{display:flex;gap:10px;align-items:center;margin:2px 0 6px;padding:10px 14px;border-radius:12px;background:#FEF9C3;color:#713F12;font-size:15px;line-height:1.45;max-width:560px}.hero__proof svg{flex:none}.hero__proof b{color:#713F12}
@@ -221,7 +243,7 @@ form.reg [aria-invalid=true]{border-color:#DC2626!important;background:#FEF2F2}
   <a class="nav__logo" href="#trang-chu"><img src="img/logo.jpg" alt="" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
   <button class="nav__toggle" id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Mở menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="nav__menu" id="menu">
-    <a href="#khoa-hoc">Khoá học</a><div class="nav__grp"><button type="button" class="nav__gbtn" aria-expanded="false" aria-controls="nav-hoc">Học tập<span class="nav__car" aria-hidden="true">▾</span></button><div class="nav__sub" id="nav-hoc"><a href="#wiki"><b>Wiki</b><small>Bài giảng theo chủ đề, có hoạt ảnh</small></a><a href="#bai-tap"><b>Bài tập</b><small>Kho bài chấm tự động, lọc theo độ khó</small></a><a href="#de-thi"><b>Contest</b><small>Đề thi chính thức và đề luyện tập</small></a><a href="#thong-ke"><b>Thống kê đề thi</b><small>Dạng bài hay ra, nên ôn gì trước</small></a><a href="#xep-hang"><b>Bảng xếp hạng</b><small>Điểm tích luỹ của mọi người</small></a></div></div><a href="#test">Test trình độ</a><a href="#giang-vien">Giảng viên</a>
+    <a href="#khoa-hoc">Khoá học</a><div class="nav__grp"><button type="button" class="nav__gbtn" aria-expanded="false" aria-controls="nav-hoc">Học tập<span class="nav__car" aria-hidden="true">▾</span></button><div class="nav__sub" id="nav-hoc"><a href="#wiki"><b>Wiki</b><small>Bài giảng theo chủ đề, có hoạt ảnh</small></a><a href="#bai-tap"><b>Bài tập</b><small>Kho bài chấm tự động, lọc theo độ khó</small></a><a href="#reels"><b>Reels kiến thức</b><small>Lướt nhanh minh hoạ và mẹo C++</small></a><a href="#tro-choi"><b>Trò chơi</b><small>Đoán output, xếp code, robot Bé VOI</small></a><a href="#de-thi"><b>Contest</b><small>Đề thi chính thức và đề luyện tập</small></a><a href="#tu-dien"><b>Từ điển hàm C++</b><small>Tra cứu hàm có sẵn, ví dụ, lỗi hay gặp</small></a><a href="#thong-ke"><b>Thống kê đề thi</b><small>Dạng bài hay ra, nên ôn gì trước</small></a><a href="#xep-hang"><b>Bảng xếp hạng</b><small>Điểm tích luỹ của mọi người</small></a></div></div><a href="#test">Test trình độ</a><a href="#giang-vien">Giảng viên</a>
     <a class="nav__acc" id="nav-acc" href="#ho-so" data-acc>Đăng nhập</a>
     <a class="btn btn--primary btn--sm" href="#dang-ky" title="Đăng ký học với gia sư">Đăng ký học</a>
   </div>
@@ -230,7 +252,7 @@ form.reg [aria-invalid=true]{border-color:#DC2626!important;background:#FEF2F2}
 <main id="app"></main>
 
 <footer class="footer"><div class="container footer__inner">
-  <div class="footer__brand-block"><img class="footer__logo" src="img/logo.jpg" alt=""><div><div class="footer__brand">GIA SƯ LẬP TRÌNH</div><p class="muted">© 2026 Trịnh Văn Sơn. All rights reserved.</p></div></div>
+  <div class="footer__brand-block"><img class="footer__logo" src="img/logo.jpg" alt="" width="48" height="48" loading="lazy"><div><div class="footer__brand">GIA SƯ LẬP TRÌNH</div><p class="muted">© 2026 Trịnh Văn Sơn. All rights reserved.</p></div></div>
   <nav class="footer__nav" aria-label="Liên kết nhanh"><strong>Liên kết nhanh</strong><a href="#trang-chu">Trang chủ</a><a href="#hoi-dap">Câu hỏi thường gặp</a><a href="#tao-bai">Tạo bài cho giáo viên</a><a href="#dang-ky">Đăng ký học</a></nav><address><strong>Thông tin liên hệ</strong><span>Email: trinhvanson0807@gmail.com</span><span>Điện thoại / Zalo: 0889 083 645</span><span>Facebook: <a href="https://www.facebook.com/sownDev">Trịnh Văn Sơn</a></span><span>Hỗ trợ: 20h – 23h hằng ngày</span></address>
 </div></footer>
 
@@ -272,23 +294,35 @@ const COURSES=[
 // Video học thử cho từng khoá: dán link nhúng YouTube dạng https://www.youtube.com/embed/<mã>
 const VIDEOS={'kh-co-ban':[],'kh-thi-dau':[],'kh-nang-cao':[]};
 const TEACHERS=[
- {name:'Trịnh Văn Sơn',img:'img/tvs.jpg',role:'Người sáng lập · Cựu học sinh THPT chuyên Hạ Long · Sinh viên Đại học Bách khoa Hà Nội',items:['Giải Nhì HSG Quốc gia môn Tin học 2024','Giải Ba HSG Quốc gia môn Tin học 2025','Kinh nghiệm giảng dạy từ nhập môn lập trình, ôn thi vào 10 chuyên Tin, đến ôn thi HSG cấp tỉnh và thi chọn đội tuyển Quốc gia','Học trò: 02 em đỗ trường chuyên, một số em đạt giải trong các kì thi; hiện 02 em đang theo học','Dạy theo cách hiểu bản chất: giải thích trực quan từng bước, không học thuộc code'],note:'Trực tiếp dạy và chữa code từng học viên.'},
- {name:'Tạ Vũ Quang',img:'img/tvq.jpg',role:'Cựu học sinh THPT chuyên Lương Văn Tụy · Sinh viên K71 IT1, Đại học Bách khoa Hà Nội',items:['Giải Khuyến khích HSG Quốc gia môn Tin học năm lớp 11 và lớp 12','Huy chương Vàng Trại hè Hùng Vương năm lớp 10, Huy chương Đồng năm lớp 12','Huy chương Đồng Olympic Tin học Miền Trung – Tây Nguyên, bảng Siêu Cúp, năm lớp 11','Giải Nhất HSG tỉnh lớp 12, giải Nhì lớp 11, giải Ba lớp 9','Giải Nhất HSG thành phố và giải Nhì Tin học trẻ cấp thành phố năm lớp 9','Giải Khuyến khích vòng chung kết CSP Marathon'],note:'Dạy các tối Thứ 2, 3, 5, 6, 7 · 19h30 – 21h30.'}
+ {name:'Trịnh Văn Sơn',img:'img/tvs.jpg',role:'Cựu học sinh THPT chuyên Hạ Long · Sinh viên IT1-K71, Đại học Bách khoa Hà Nội',items:['Giải Nhì HSG Quốc gia môn Tin học 2024','Giải Ba HSG Quốc gia môn Tin học 2025','Kinh nghiệm giảng dạy từ nhập môn lập trình, ôn thi vào 10 chuyên Tin, đến ôn thi HSG cấp tỉnh và thi chọn đội tuyển Quốc gia','Học trò: 02 em đỗ trường chuyên, một số em đạt giải trong các kì thi; hiện 02 em đang theo học','Dạy theo cách hiểu bản chất: giải thích trực quan từng bước, không học thuộc code'],note:'Trực tiếp dạy và chữa code từng học viên.'},
+ {name:'Tạ Vũ Quang',img:'img/tvq.jpg',role:'Cựu học sinh THPT chuyên Lương Văn Tụy · Sinh viên K71 IT1, Đại học Bách khoa Hà Nội',items:['Giải Khuyến khích HSG Quốc gia môn Tin học năm lớp 11 và lớp 12','Huy chương Vàng Trại hè Hùng Vương năm lớp 10, Huy chương Đồng năm lớp 12','Huy chương Đồng Olympic Tin học Miền Trung – Tây Nguyên, bảng Siêu Cúp, năm lớp 11','Giải Nhất HSG tỉnh lớp 12, giải Nhì lớp 11, giải Ba lớp 9','Giải Nhất HSG thành phố và giải Nhì Tin học trẻ cấp thành phố năm lớp 9','Giải Khuyến khích vòng chung kết CSP Marathon'],note:'Trực tiếp dạy và chữa code từng học viên.'},
+ {name:'Vũ Hoàng Hiệp',img:'img/vhh.jpg',role:'Cựu học sinh THPT chuyên Hạ Long · Sinh viên IT1-K71, Đại học Bách khoa Hà Nội',items:['Giải Ba HSG Quốc gia môn Tin học năm 2026','Giải Nhất HSG tỉnh môn Tin học 4 năm liền: 2023, 2024, 2025, 2026','Huy chương Bạc kì thi HSG khu vực Duyên hải và Đồng bằng Bắc Bộ năm 2024','Huy chương Bạc Trại hè Hùng Vương năm 2025','Huy chương Bạc Olympic Đại học Quốc gia Hà Nội năm 2024','Huy chương Bạc Olympic Chuyên KHTN năm 2024 và năm 2025'],note:'Trực tiếp dạy và chữa code từng học viên.'},
+ {name:'Nguyễn Phúc Thanh',img:'img/npt.jpg',role:'Cựu học sinh THPT chuyên Hạ Long · Sinh viên IT1-K71, Đại học Bách khoa Hà Nội',items:['Giải Khuyến khích HSG Quốc gia môn Tin học','Giải Ba và giải Khuyến khích kì thi chọn học sinh giỏi cấp tỉnh môn Tin học','Giải Ba và giải Nhì kì thi Tin học trẻ năm 2022 (bảng phần mềm sáng tạo)','9,25 điểm môn Tin học kì thi tốt nghiệp THPT năm 2026','Nhiều kinh nghiệm tham gia các kì thi Tin học các cấp'],note:'Trực tiếp dạy và chữa code từng học viên.'}
 ];
 const courseOf=id=>COURSES.find(c=>c.id===id);
 
-function courseCard(c){return`<a class="card course" href="#${c.id}"><img src="${c.img}" alt="" loading="lazy"><div class="course__body"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.title)}</h3><p>${esc(c.short)}</p><div class="course__meta"><span><b>${vnd(c.fee)}</b>/buổi</span><span class="course__go">Xem chi tiết →</span></div></div></a>`}
+function courseCard(c){return`<a class="card course" href="#${c.id}"><img src="${c.img}" alt="" width="500" height="300" loading="lazy"><div class="course__body"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.title)}</h3><p>${esc(c.short)}</p><div class="course__meta"><span><b>${vnd(c.fee)}</b>/buổi</span><span class="course__go">Xem chi tiết →</span></div></div></a>`}
 
 const DAYS=[['Thứ 2','T2'],['Thứ 3','T3'],['Thứ 4','T4'],['Thứ 5','T5'],['Thứ 6','T6'],['Thứ 7','T7'],['Chủ nhật','CN']];
+// LỚP ĐANG MỞ — hiện ở phần Đăng ký để học sinh chọn vào lớp có sẵn. Sửa "con" (số chỗ còn trống) khi có em vào/ra lớp; con = 0 thì lớp hiện "Đã đủ".
+const OPEN_CLASSES=[
+ {id:'S-T5',ten:'Lớp S-T5',thu:'Thứ 5',gio:'19h30–21h30',gs:'Trịnh Văn Sơn',kh:'kh-thi-dau',hoc:'Đang học thuật toán (Cấp 2: HSG THCS, vào 10 chuyên Tin) sau khi xong phần C++ cơ bản',hop:'Đã biết C++ cơ bản: rẽ nhánh, vòng lặp, mảng',si:6,con:4}
+];
 const SLOTS=['14h–16h','14h30–16h30','15h–17h','15h30–17h30','16h–18h','16h30–18h30','19h–21h','19h30–21h30','20h–22h','20h30–22h30'];
 function regForm(pre){return`<form class="reg" data-reg novalidate>
   <div class="row2"><label class="f"><span>Họ tên học sinh <b class="req" aria-hidden="true">*</b></span><input type="text" name="hs" autocomplete="name" required></label>
   <label class="f"><span>Học lớp <span class="hint">(không bắt buộc)</span></span><select name="lop"><option value="">Chọn lớp</option>${['Lớp 6','Lớp 7','Lớp 8','Lớp 9','Lớp 10','Lớp 11','Lớp 12','Khác'].map(x=>`<option>${x}</option>`).join('')}</select></label></div>
   <div class="row2"><label class="f"><span>Khoá học <b class="req" aria-hidden="true">*</b></span><select name="kh" required>${COURSES.map(c=>`<option value="${c.id}" ${pre===c.id?'selected':''}>${esc(c.title)}</option>`).join('')}<option value="chua-ro" ${!pre?'selected':''}>Chưa rõ, nhờ gia sư tư vấn</option></select></label>
   <label class="f"><span>Trường / tỉnh thi <span class="hint">(không bắt buộc)</span></span><input type="text" name="truong"></label></div>
+  ${OPEN_CLASSES.length?`<fieldset class="f clspick"><legend>Cách học <b class="req" aria-hidden="true">*</b></legend>
+  ${OPEN_CLASSES.map(k=>`<label class="clsopt${k.con>0?'':' full'}"><input type="radio" name="cach" value="${k.id}" ${k.con>0?'':'disabled'}><span class="clsopt__b"><b>Vào lớp ${esc(k.id)} đang học</b> <span class="clsopt__seat">${k.con>0?`còn ${k.con}/${k.si} chỗ`:'Đã đủ'}</span><span class="clsopt__t">🗓 Tối ${esc(k.thu)}, ${esc(k.gio)} · Gia sư ${esc(k.gs)} · Online</span><span class="clsopt__d">${esc(k.hoc)}. Phù hợp: ${esc(k.hop)}.</span></span></label>`).join('')}
+  <label class="clsopt"><input type="radio" name="cach" value="moi" checked><span class="clsopt__b"><b>Xếp lớp mới theo lịch rảnh</b><span class="clsopt__d">Chọn các khung giờ rảnh bên dưới, gia sư ghép con với các bạn cùng trình độ, cùng lịch.</span></span></label>
+  </fieldset>`:''}
   <label class="f"><span>Nguyện vọng gia sư <span class="hint">(không bắt buộc)</span></span><select name="gs"><option value="">Không yêu cầu, xếp theo lịch phù hợp</option>${TEACHERS.map(t=>`<option>${esc(t.name)}</option>`).join('')}</select></label>
+  <div class="newcls" style="display:flex;flex-direction:column;gap:16px">
   <div class="f" style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#475569"><span>Lịch rảnh <b class="req" aria-hidden="true">*</b> <span class="hint">(tích tất cả khung giờ con có thể học, mỗi buổi 2 giờ)</span></span><div class="slots-wrap"><table class="slots"><thead><tr><th scope="col">Giờ</th>${DAYS.map(d=>`<th scope="col">${d[1]}</th>`).join('')}</tr></thead><tbody>${SLOTS.map((s,i)=>`<tr${i===6?' class="gap"':''}><th scope="row">${s}</th>${DAYS.map(d=>`<td><label><input type="checkbox" name="slot" value="${d[0]}|${s}" aria-label="${d[0]} ${s}"></label></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
   <div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#475569"><span>Mong muốn học mấy buổi mỗi tuần <b class="req" aria-hidden="true">*</b></span><div class="days">${[1,2,3].map(n=>`<label><input type="radio" name="bpt" value="${n}" ${n===1?'checked':''}> ${n} buổi/tuần</label>`).join('')}</div></div>
+  </div>
   <div class="row2"><label class="f"><span>Tên phụ huynh <b class="req" aria-hidden="true">*</b></span><input type="text" name="ph" required></label><label class="f"><span>SĐT / Zalo phụ huynh <b class="req" aria-hidden="true">*</b></span><input type="tel" name="sdt" inputmode="tel" required></label></div>
   <button class="btn btn--primary" type="submit">Tạo phiếu đăng ký</button><p class="err" role="alert"></p>
   <div class="sent" hidden style="display:flex;flex-direction:column;gap:12px"><p class="sendst" aria-live="polite"><b>Đang gửi phiếu cho trung tâm…</b></p><div class="msg"></div><div class="btn-row"><button class="btn btn--primary btn--sm" type="button" data-copy>Sao chép phiếu</button><a class="btn btn--ghost btn--sm" href="https://zalo.me/0889083645">Mở Zalo của gia sư</a></div><p class="muted" aria-live="polite" data-copied></p></div>
@@ -421,13 +455,16 @@ ${(w.pro||[]).length?`<section class="wk-pro" id="hv" data-wk="${w.id}" data-cou
 <nav class="wnav" aria-label="Bài khác">${pv?`<a class="btn btn--ghost btn--sm" href="#w-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}${nx?`<a class="btn btn--ghost btn--sm" href="#w-${nx.id}">${esc(nx.t)} →</a>`:`<a class="btn btn--primary btn--sm" href="#test">Làm test trình độ</a>`}</nav>
 </div></section>`}
 const V={
+'reels':()=>`<section class="page" style="padding:20px 0 40px"><div class="container"><div id="rl"><p class="muted">Đang mở Reels kiến thức…</p></div></div></section>`,
+'tro-choi':()=>`<section class="page" style="padding:20px 0 40px"><div class="container"><div id="gm"><p class="muted">Đang mở Trò chơi…</p></div></div></section>`,
+'tu-dien':()=>`<section class="page"><div class="container narrow"><div id="td"><p class="muted">Đang mở từ điển…</p></div></div></section>`,
 'thong-ke':()=>tkView(),
 'bai-tap':()=>`<section class="page"><div class="container"><div id="bt" data-view="bai"><p class="muted">Đang tải danh sách bài…</p></div></div></section>`,
 'ho-so':()=>`<section class="page"><div class="container"><div id="bt" data-view="profile"><p class="muted">Đang mở trang cá nhân…</p></div></div></section>`,
 'xep-hang':()=>`<section class="page"><div class="container"><div id="bt" data-view="rank"><p class="muted">Đang tải bảng xếp hạng…</p></div></div></section>`,
 'trang-chu':()=>`<section class="page"><div class="container">
   <div class="hero"><div class="hero__text"><span class="pill">Lớp học lập trình thi đấu C++</span><h1>Làm chủ thuật toán - Chinh phục kì thi</h1><p class="lead">Xây dựng nền tảng lập trình vững chắc, bứt phá điểm số trên trường và sẵn sàng cho các kì thi Học sinh giỏi, thi chuyên Tin các cấp. Giảng viên đạt giải Quốc gia trực tiếp dạy.</p><p class="hero__proof"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="#FBBF24" stroke="#D97706" stroke-width="2"/><path d="M8 2l4 6 4-6" fill="none" stroke="#EF4444" stroke-width="3"/></svg><span>Gia sư đạt <b>Giải Nhì</b>, <b>Giải Ba</b> HSG Quốc gia môn Tin, <b>HCV</b> Trại hè Hùng Vương cùng nhiều giải cao ở các kì thi chính thức khác</span></p><div class="btn-row"><a class="btn btn--primary" href="#khoa-hoc">Xem các khoá học</a><a class="btn btn--ghost" href="#test">Làm test trình độ miễn phí</a></div></div>
-  <img src="img/hero.svg" alt="Góc học lập trình với máy tính báo bài đúng"></div>
+  <img src="img/hero.svg" alt="Góc học lập trình với máy tính báo bài đúng" width="560" height="420"></div>
   <dl class="stats"><div class="stat"><dt>Chủ đề Wiki</dt><dd>${WIKI.length}+</dd></div><div class="stat"><dt>Bài tập chấm tự động</dt><dd data-stat="probs">${NPROB()}+</dd></div><div class="stat"><dt>Hệ thống chấm bài</dt><dd>24/7</dd></div><div class="stat"><dt>Mỗi buổi 2 giờ</dt><dd>từ 125k</dd></div></dl>
 </div></section>
 <section class="section section--alt" id="sec-khoa-hoc" style="scroll-margin-top:68px"><div class="container"><div class="page-head" style="margin-bottom:28px"><span class="kicker">Khoá học</span><h2 style="margin:0">Chọn khoá học phù hợp</h2><p>Ba khoá học nối tiếp nhau, từ người mới bắt đầu đến đội tuyển quốc gia. Bấm vào từng khoá để xem kiến thức sẽ học, học phí và đăng ký.</p></div><div class="grid g3">${COURSES.map(courseCard).join('')}</div></div></section>
@@ -474,14 +511,14 @@ ${TK().cats.length?`<section class="section section--alt"><div class="container"
 <div class="btn-row" style="margin-top:20px;justify-content:center"><button class="btn btn--primary" type="button" id="grade">Nộp bài và xem kết quả</button></div><p class="err" id="qerr" role="alert" style="text-align:center;margin-top:8px"></p>
 <div id="after" hidden style="margin-top:24px;display:flex;flex-direction:column;gap:24px"><div class="result" id="result" aria-live="polite"></div><div class="card"><h3>Đăng ký học</h3><div id="testreg"></div></div></div></div></section>`,
 
-'giang-vien':()=>`<section class="page page--alt"><div class="container"><div class="page-head"><span class="kicker">Giảng viên</span><h1>Đội ngũ giảng viên</h1><p>Các gia sư đều từng thi Học sinh giỏi Quốc gia môn Tin, trực tiếp dạy và chữa code từng học viên.</p></div>
-<div style="display:flex;flex-direction:column;gap:56px">${TEACHERS.map(t=>`<div class="teacher"><img src="${t.img}" alt="${esc(t.name)}" loading="lazy"><div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:28px">${esc(t.name)}</h2><span class="kicker" style="font-size:15px">${esc(t.role)}</span><ul class="checks">${t.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="muted" style="font-size:15px">${esc(t.note)}</p></div></div>`).join('')}<div class="btn-row"><a class="btn btn--primary" href="#khoa-hoc">Xem khoá học</a></div></div>
-<div class="grid g2" style="margin-top:56px;align-items:center"><div style="display:flex;flex-direction:column;gap:12px"><span class="kicker">Chứng chỉ</span><h2 style="font-size:28px">Nhận chứng chỉ khi hoàn thành khoá học</h2><p class="muted" style="font-size:16px">Điều kiện: hoàn thành trên 80% số buổi học và điểm thi thử trung bình trên 60%.</p></div><figure class="cert" style="margin:0"><img src="img/cert.jpg" alt="Mẫu chứng chỉ hoàn thành khoá học Gia Sư Lập Trình" loading="lazy"></figure></div></div></section>`,
+'giang-vien':()=>`<section class="page page--alt"><div class="container"><div class="page-head"><span class="kicker">Giảng viên</span><h1>Đội ngũ giảng viên</h1><p>Các gia sư đều đạt giải Học sinh giỏi Quốc gia môn Tin, trực tiếp dạy và chữa code từng học viên.</p></div>
+<div style="display:flex;flex-direction:column;gap:56px">${TEACHERS.map(t=>`<div class="teacher">${t.img?`<img src="${t.img}" alt="${esc(t.name)}" loading="lazy">`:`<div class="teacher__ph" role="img" aria-label="${esc(t.name)}">${esc(t.name.trim().split(/\s+/).pop()[0])}</div>`}<div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:28px">${esc(t.name)}</h2><span class="kicker" style="font-size:15px">${esc(t.role)}</span><ul class="checks">${t.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="muted" style="font-size:15px">${esc(t.note)}</p></div></div>`).join('')}<div class="btn-row"><a class="btn btn--primary" href="#khoa-hoc">Xem khoá học</a></div></div>
+<div class="grid g2" style="margin-top:56px;align-items:center"><div style="display:flex;flex-direction:column;gap:12px"><span class="kicker">Chứng chỉ</span><h2 style="font-size:28px">Nhận chứng chỉ khi hoàn thành khoá học</h2><p class="muted" style="font-size:16px">Điều kiện: hoàn thành trên 80% số buổi học và điểm thi thử trung bình trên 60%.</p></div><figure class="cert" style="margin:0"><canvas data-cert role="img" aria-label="Mẫu chứng chỉ hoàn thành khoá học Gia Sư Lập Trình" width="800" height="566"></canvas></figure></div></div></section>`,
 
 'hoi-dap':()=>`<section class="page"><div class="container narrow"><div class="page-head"><span class="kicker">Thắc mắc thường gặp</span><h1>Câu hỏi giải đáp</h1></div><div class="faq">${FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
 <div class="cta" style="margin-top:40px"><div><h2>Còn câu hỏi khác?</h2><p class="muted" style="font-size:16px">Hỏi chatbot bất cứ lúc nào, hoặc nhắn Zalo 0889 083 645 (20h – 23h hằng ngày).</p></div><div class="btn-row"><button class="btn btn--ghost" type="button" onclick="window.openBot&&window.openBot()">Hỏi chatbot 24/7</button><a class="btn btn--primary" href="https://zalo.me/0889083645" target="_blank" rel="noopener noreferrer">Nhắn Zalo cho gia sư</a></div></div></div></section>`,
 
-'dang-ky':()=>`<section class="page page--alt"><div class="container narrow"><div class="page-head"><span class="kicker">Đăng ký</span><h1>Đăng ký khoá học</h1><p>Điền thông tin, chọn các khung giờ rảnh và số buổi mỗi tuần. Chưa làm test thì <a href="#test">làm test trình độ</a> trước để gia sư xếp đúng lớp.</p></div><div class="card">${regForm(null)}</div></div></section>`
+'dang-ky':()=>`<section class="page page--alt"><div class="container narrow"><div class="page-head"><span class="kicker">Đăng ký</span><h1>Đăng ký khoá học</h1><p>Điền thông tin, rồi chọn vào lớp đang mở hoặc chọn các khung giờ rảnh để gia sư xếp lớp mới. Chưa làm test thì <a href="#test">làm test trình độ</a> trước để gia sư xếp đúng lớp.</p></div><div class="card">${regForm(null)}</div></div></section>`
 };
 function courseView(c){
   return`<section class="page"><div class="container">
@@ -514,13 +551,15 @@ function alignTo(id){const t=++alignTok;const go=()=>{if(t!==alignTok)return;con
  const stop=()=>{alignTok++;['wheel','touchstart','keydown'].forEach(e=>removeEventListener(e,stop))};['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}))}
 function route(){
   const r0=(location.hash||'#trang-chu').slice(1);
-  const [r,sub]=r0.split('/');
-  const c=courseOf(r),wk=wikiOf(r),ex=examOf(r),lw=r.startsWith('luyen-')?wikiOf('w-'+r.slice(6)):null,kt=r.startsWith('kt-')?KT.find(k=>'kt-'+k.id===r):null,lam=r==='lam'&&sub?sub:null;
+  const [rPath]=r0.split('?');
+  const [r,sub]=rPath.split('/');
+  const c=courseOf(r),wk=wikiOf(r)||(r==='wiki'&&sub?wikiOf('w-'+sub):null),ex=examOf(r),lw=r.startsWith('luyen-')?wikiOf('w-'+r.slice(6)):null,kt=r.startsWith('kt-')?KT.find(k=>'kt-'+k.id===r):null,lam=r==='lam'&&sub?sub:null;
   const home=r==='khoa-hoc';
   app.innerHTML=lam?lamView(lam):kt?contestView(ktSet(kt)):lw?contestView(wkSet(lw)):ex?examView(ex):wk?wikiView(wk):c?courseView(c):home?V['trang-chu']():(V[r]||(/^u-\d+$/.test(r)?V['ho-so']:V['trang-chu']))();
-  const navKey=r==='xep-hang'||r==='thong-ke'?'bai-tap':kt||(lam&&lam.startsWith('test-'))?'test':ex||lw||lam?'de-thi':wk?'wiki':c||home?'khoa-hoc':(V[r]?r:'trang-chu');
+  document.body.classList.toggle('is-immersive',r==='reels'||r==='tro-choi');
+  const navKey=r==='xep-hang'||r==='thong-ke'||r==='tu-dien'||r==='reels'||r==='tro-choi'?'bai-tap':kt||(lam&&lam.startsWith('test-'))?'test':ex||lw||lam?'de-thi':wk?'wiki':c||home?'khoa-hoc':(V[r]?r:'trang-chu');
   document.querySelectorAll('.nav__menu a:not(.btn)').forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=(r==='thong-ke'?'Thống kê đề thi – ':lam?'Làm bài – ':kt?ktSet(kt).title+' – ':lw?lw.t+' – Contest – ':ex?ex.title+' – Contest – ':wk?wk.t+' – Wiki – ':c?c.title+' – ':'')+'GIA SƯ LẬP TRÌNH';
+  document.title=(r==='reels'?'Reels kiến thức – ':r==='tro-choi'?'Trò chơi – ':r==='thong-ke'?'Thống kê đề thi – ':lam?'Làm bài – ':kt?ktSet(kt).title+' – ':lw?lw.t+' – Contest – ':ex?ex.title+' – Contest – ':wk?wk.t+' – Wiki – ':c?c.title+' – ':'')+'GIA SƯ LẬP TRÌNH';
   if(home)alignTo('sec-khoa-hoc');else if(sub&&document.getElementById('s-'+sub))alignTo('s-'+sub);else{alignTok++;window.scrollTo({top:0,behavior:'instant'})}
 }
 window.addEventListener('hashchange',route);
@@ -538,6 +577,7 @@ app.addEventListener('click',async e=>{
     showResult(s,false);return}
   const cp=e.target.closest('[data-copy]');if(cp){const f=cp.closest('form');const out=f.querySelector('[data-copied]');try{await navigator.clipboard.writeText(f.querySelector('.msg').textContent);out.textContent='Đã sao chép. Mở Zalo của gia sư và dán vào tin nhắn.'}catch(_){out.textContent='Máy chưa cho sao chép tự động. Hãy bôi đen phiếu ở trên và sao chép thủ công.'}}
 });
+app.addEventListener('change',e=>{if(e.target.name==='cach'){const f=e.target.closest('form');f.classList.toggle('has-cls',e.target.value!=='moi');const k=OPEN_CLASSES.find(x=>x.id===e.target.value);if(k&&f.elements.kh)f.elements.kh.value=k.kh}});
 app.addEventListener('submit',e=>{
   const f=e.target.closest('form[data-reg]');if(!f)return;e.preventDefault();
   const v=n=>(f.elements[n]?.value||'').trim();const picked=[...f.querySelectorAll('input[name=slot]:checked')].map(x=>x.value.split('|'));const byDay=DAYS.map(d=>[d[0],picked.filter(p=>p[0]===d[0]).map(p=>p[1])]).filter(d=>d[1].length);const bpt=+(f.querySelector('input[name=bpt]:checked')?.value||1);const err=f.querySelector('.err');
@@ -545,8 +585,9 @@ app.addEventListener('submit',e=>{
   const miss=[['hs','họ tên học sinh'],['ph','tên phụ huynh'],['sdt','SĐT/Zalo phụ huynh']].filter(([n])=>!v(n));
   if(miss.length){miss.forEach(([n])=>f.elements[n].setAttribute('aria-invalid','true'));err.textContent='Vui lòng điền '+miss.map(m=>m[1]).join(', ')+'.';f.elements[miss[0][0]].focus();return}
   if(!/^[0-9+ .]{9,15}$/.test(v('sdt'))||v('sdt').replace(/\D/g,'').length<9){f.elements.sdt.setAttribute('aria-invalid','true');err.textContent='SĐT/Zalo chưa đúng, vui lòng kiểm tra lại (ví dụ 0912 345 678).';f.elements.sdt.focus();return}
-  if(!byDay.length){err.textContent='Chọn ít nhất một khung giờ rảnh để gia sư xếp lớp.';return}
-  if(byDay.length<bpt){err.textContent=`Muốn học ${bpt} buổi/tuần thì chọn giờ rảnh ở ít nhất ${bpt} ngày khác nhau.`;return}
+  const cach=f.querySelector('input[name=cach]:checked')?.value||'moi';const kc=OPEN_CLASSES.find(k=>k.id===cach);
+  if(!kc&&!byDay.length){err.textContent='Chọn ít nhất một khung giờ rảnh để gia sư xếp lớp.';return}
+  if(!kc&&byDay.length<bpt){err.textContent=`Muốn học ${bpt} buổi/tuần thì chọn giờ rảnh ở ít nhất ${bpt} ngày khác nhau.`;return}
   err.textContent='';const kh=courseOf(v('kh'));
   const t=lastTest?`${lastTest.newbie?'Chưa học lập trình':lastTest.score+'/10'} → lớp ${lastTest.level}`:'Chưa làm';
   f.querySelector('.msg').textContent=`ĐĂNG KÝ HỌC – Gia Sư Lập Trình
@@ -554,14 +595,14 @@ Học sinh: ${v('hs')} (${v('lop')||'chưa chọn lớp'})
 Khoá học: ${kh?kh.title:'Chưa rõ, nhờ gia sư tư vấn'}
 Trường/tỉnh: ${v('truong')||'—'}
 Kết quả test: ${t}
-Mong muốn: ${bpt} buổi/tuần
+${kc?`Chọn vào lớp: ${kc.ten} – tối ${kc.thu}, ${kc.gio} (gia sư ${kc.gs})`:`Xếp lớp mới theo lịch rảnh – ${bpt} buổi/tuần`}
 Nguyện vọng gia sư: ${v('gs')||'Không yêu cầu'}
-Lịch rảnh:
+${byDay.length?`Lịch rảnh${kc?' (nếu lớp không hợp)':''}:
 ${byDay.map(d=>`- ${d[0]}: ${d[1].join(', ')}`).join('\n')}
-Phụ huynh: ${v('ph')} – ${v('sdt')}`;
+`:''}Phụ huynh: ${v('ph')} – ${v('sdt')}`;
   const sent=f.querySelector('.sent'),st=f.querySelector('.sendst');sent.hidden=false;st.innerHTML='<b>Đang gửi phiếu cho trung tâm…</b>';
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;
-  const payload={hs:v('hs'),lop:v('lop'),kh:kh?kh.title:'Chưa rõ',truong:v('truong'),test:t,bpt,gs:v('gs'),slots:picked.map(p=>p.join('|')),ph:v('ph'),sdt:v('sdt'),ghichu:v('ghichu'),phieu:f.querySelector('.msg').textContent};
+  const payload={hs:v('hs'),lop:v('lop'),kh:kh?kh.title:'Chưa rõ',truong:v('truong'),test:t,bpt:kc?1:bpt,lopchon:kc?kc.id:'',gs:v('gs'),slots:picked.map(p=>p.join('|')),ph:v('ph'),sdt:v('sdt'),ghichu:v('ghichu'),phieu:f.querySelector('.msg').textContent};
   fetch('https://gia-su-chatbot.trinhvanson0807.workers.dev/dang-ky',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(()=>{st.innerHTML='<b>Đã gửi phiếu cho trung tâm.</b> Gia sư sẽ xếp lớp và gọi hoặc nhắn Zalo cho phụ huynh trong buổi tối (20h–23h). Muốn chắc chắn hơn, phụ huynh có thể gửi thêm phiếu dưới đây qua Zalo <b>0889 083 645</b>.'}).catch(()=>{st.innerHTML='<b>Bước cuối:</b> gửi phiếu này cho gia sư qua Zalo <b>0889 083 645</b>. Gia sư xếp lớp và phản hồi trong buổi tối (20h–23h).'}).finally(()=>{btn.disabled=false});
 });
 route();
@@ -585,8 +626,8 @@ const KB=[
  {k:['test','kiem tra','trinh do','danh gia','thi thu','dau vao'],chip:'Test trình độ',
   a:'Có 2 cách, đều miễn phí ạ:\n• Test nhanh 10 câu trên web, khoảng 20 phút\n• Bài thi trên Codeforces giống thi HSG: 3 bài, 60 phút',
   act:[['Làm test ngay','#test']]},
- {k:['thay','gia su','giao vien','giang vien','ai day','thanh tich','giai','quang','son'],chip:'Gia sư',
-  a:'Trung tâm có 2 gia sư đều đạt giải HSG Quốc gia Tin ạ:\n• Trịnh Văn Sơn: giải Nhì 2024, giải Ba 2025; đã dạy từ nhập môn, ôn thi vào 10 chuyên, HSG tỉnh đến thi chọn đội tuyển Quốc gia; 02 học trò đỗ chuyên, một số em đạt giải, hiện 02 em đang theo học\n• Tạ Vũ Quang: 2 năm Khuyến khích Quốc gia, HCV Trại hè Hùng Vương\nCả hai là sinh viên Bách khoa Hà Nội, trực tiếp dạy và chữa code.',
+ {k:['thay','gia su','giao vien','giang vien','ai day','thanh tich','giai','quang','son','hiep','phuc thanh'],chip:'Gia sư',
+  a:'Trung tâm có 4 gia sư, đều đạt giải Học sinh giỏi Quốc gia môn Tin ạ:\n• Trịnh Văn Sơn: giải Nhì 2024, giải Ba 2025; đã dạy từ nhập môn, ôn thi vào 10 chuyên, HSG tỉnh đến thi chọn đội tuyển Quốc gia; 02 học trò đỗ chuyên, một số em đạt giải, hiện 02 em đang theo học\n• Tạ Vũ Quang: 2 năm Khuyến khích Quốc gia, HCV Trại hè Hùng Vương\n• Vũ Hoàng Hiệp: giải Ba Quốc gia 2026, 4 năm liền giải Nhất HSG tỉnh, HCB Duyên hải – Đồng bằng Bắc Bộ, HCB Trại hè Hùng Vương\n• Nguyễn Phúc Thanh: giải Khuyến khích Quốc gia, giải HSG tỉnh, 9,25 điểm Tin thi tốt nghiệp THPT 2026\nCác gia sư đều trực tiếp dạy và chữa code.',
   act:[['Xem gia sư','#giang-vien']]},
  {k:['dang ky','ghi danh','dang ki','vao hoc','bat dau hoc','nhap hoc'],chip:'Đăng ký',
   a:'Đăng ký chỉ mất 1 phút ạ: điền tên, chọn khoá, tích giờ rảnh rồi gửi phiếu qua Zalo. Gia sư sẽ xếp lớp và báo lại.',
@@ -653,8 +694,11 @@ form.addEventListener('submit',e=>{e.preventDefault();ask(inp.value);inp.value='
 window.__botAnswer=answer;window.openBot=()=>toggle(true);
 })();
 </script>
-<link rel="stylesheet" href="judge.css?v=20261129b"><link rel="stylesheet" href="baitap.css?v=20261129b">
-<script src="judge.js?v=20261129b"></script>
-<script src="service.js?v=20261129b"></script><script src="baitap.js?v=20261129b"></script><script src="voi.js?v=20261129b"></script>
+<link rel="stylesheet" href="judge.css?v=20261130a"><link rel="stylesheet" href="baitap.css?v=20261130a"><link rel="stylesheet" href="reels.css?v=20261130a"><link rel="stylesheet" href="game.css?v=20261130a">
+<script defer src="judge.js?v=20261130a"></script>
+<script defer src="service.js?v=20261130a"></script><script defer src="baitap.js?v=20261130a"></script>
+<script defer src="cert.js?v=20261130a"></script><script defer src="tudien.js?v=20261130a"></script><script defer src="voi.js?v=20261130a"></script>
+<script defer src="reels-data.js?v=20261130a"></script><script defer src="reels.js?v=20261130a"></script>
+<script defer src="game-data.js?v=20261130a"></script><script defer src="game.js?v=20261130a"></script>
 </body>
 </html>

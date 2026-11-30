@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sắp xếp – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Sắp xếp: sort, sắp xếp theo nhiều tiêu chí, và vì sao sắp xếp là bước đầu của rất nhiều lời giải. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/sap-xep/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Sắp xếp – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Sắp xếp: sort, sắp xếp theo nhiều tiêu chí, và vì sao sắp xếp là bước đầu của rất nhiều lời giải. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/sap-xep/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sắp xếp – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Sắp xếp: sort, sắp xếp theo nhiều tiêu chí, và vì sao sắp xếp là bước đầu của rất nhiều lời giải. Bài giảng C++ kèm ví dụ và bài luyện tập chấm tự...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Sắp xếp", "item": "https://giasulaptrinh.io.vn/wiki/sap-xep/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-sap-xep">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Sắp xếp</div>
+    <h1 class="s-h1">Sắp xếp</h1>
+    <p class="s-lead">sort, sắp xếp theo nhiều tiêu chí, và vì sao sắp xếp là bước đầu của rất nhiều lời giải</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-sap-xep">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Vì sao sắp xếp quan trọng?</h2><p>Sắp xếp biến dữ liệu lộn xộn thành dữ liệu <b>có thứ tự</b>. Có thứ tự rồi thì:</p><ul><li>Các phần tử bằng nhau đứng cạnh nhau: đếm, gom nhóm, bỏ trùng dễ dàng.</li><li>Tìm kiếm nhị phân được: O(log n) mỗi lần tìm.</li><li>Nhiều bài tham lam chỉ đúng khi xét theo thứ tự (việc ngắn trước, hạn chót sớm trước…).</li></ul></section><section class="s-sec"><h2>Dùng sort của C++</h2><pre class="code"><code>void vi_du_sort(vector&lt;int&gt;&amp; a) {
+    sort(a.begin(), a.end());                    // tăng dần, O(n log n)
+    sort(a.begin(), a.end(), greater&lt;int&gt;());    // giảm dần
+}</code></pre><p>Với mảng tĩnh đánh số 1..n: <code>sort(a + 1, a + n + 1);</code>.</p></section><section class="s-sec"><h2>Các thuật toán sắp xếp cần biết</h2><div class="dt-tbl"><table><thead><tr><th>Thuật toán</th><th>Độ phức tạp</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Nổi bọt, chọn, chèn</td><td>O(n²)</td><td>Dễ hiểu, chỉ dùng n ≤ 5000; hay hỏi trong đề lý thuyết</td></tr><tr><td>Sắp xếp trộn (merge sort)</td><td>O(n log n)</td><td>Ổn định, dùng để đếm nghịch thế</td></tr><tr><td>Sắp xếp nhanh (quick sort)</td><td>O(n log n) trung bình</td><td><code>sort</code> của C++ dùng biến thể của nó</td></tr><tr><td>Đếm phân phối</td><td>O(n + V)</td><td>Khi giá trị nhỏ, xem bài <a href="#w-mang-danh-dau">Mảng đánh dấu</a></td></tr></tbody></table></div></section><section class="s-sec"><h2>Sắp xếp theo nhiều tiêu chí</h2><p>Cách gọn nhất: biến mỗi phần tử thành <code>pair</code> hoặc <code>tuple</code> theo thứ tự ưu tiên. Ví dụ xếp học sinh theo điểm giảm dần, bằng điểm thì theo tên tăng dần: sắp xếp các cặp <code>{-diem, ten}</code>.</p></section><section class="s-sec"><h2>Sắp xếp mà vẫn nhớ vị trí gốc</h2><p>Lưu cặp <code>{giá trị, chỉ số}</code> rồi sắp xếp. Sau khi sắp, <code>p[k].second</code> cho biết phần tử nhỏ thứ k nằm ở đâu trong dãy ban đầu.</p></section><section class="s-sec"><h2>Ví dụ: khoảng cách nhỏ nhất</h2><p>Tìm hai số có hiệu nhỏ nhất trong dãy. Sau khi sắp xếp, cặp tốt nhất chắc chắn là <b>hai số kề nhau</b>, nên chỉ cần xét n − 1 cặp thay vì n²/2 cặp.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

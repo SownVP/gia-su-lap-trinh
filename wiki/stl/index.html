@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STL: vector, pair, set, map – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="STL: vector, pair, set, map: vector, pair, sort, set, map, priority_queue: bộ công cụ có sẵn để code nhanh và đúng. Bài giảng C++ kèm ví dụ và bài...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/stl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="STL: vector, pair, set, map – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="STL: vector, pair, set, map: vector, pair, sort, set, map, priority_queue: bộ công cụ có sẵn để code nhanh và đúng. Bài giảng C++ kèm ví dụ và bài...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/stl/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STL: vector, pair, set, map – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="STL: vector, pair, set, map: vector, pair, sort, set, map, priority_queue: bộ công cụ có sẵn để code nhanh và đúng. Bài giảng C++ kèm ví dụ và bài...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "STL: vector, pair, set, map", "item": "https://giasulaptrinh.io.vn/wiki/stl/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-stl">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / STL: vector, pair, set, map</div>
+    <h1 class="s-h1">STL: vector, pair, set, map</h1>
+    <p class="s-lead">vector, pair, sort, set, map, priority_queue: bộ công cụ có sẵn để code nhanh và đúng</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-stl">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>STL là gì?</h2><p>STL (Standard Template Library) là thư viện có sẵn trong C++, gồm các <b>cấu trúc dữ liệu</b> và <b>thuật toán</b> đã được viết sẵn, chạy nhanh và đúng. Dùng thành thạo STL giúp code ngắn đi một nửa.</p></section><section class="s-sec"><h2>vector: mảng co giãn</h2><pre class="code"><code>void vi_du_vector() {
+    vector&lt;int&gt; v;            // rỗng
+    v.push_back(5);           // thêm cuối, O(1)
+    v.pop_back();             // xoá cuối, O(1)
+    vector&lt;int&gt; w(10, -1);    // 10 phần tử bằng -1
+    sort(w.begin(), w.end()); // sắp xếp tăng, O(n log n)
+    cout &lt;&lt; w.size() &lt;&lt; '\n';
+}</code></pre></section><section class="s-sec"><h2>pair: cặp hai giá trị</h2><p><code>pair&lt;int,int&gt; p = {3, 7};</code> truy cập <code>p.first</code>, <code>p.second</code>. Sắp xếp mảng <code>pair</code> sẽ so <code>first</code> trước, bằng nhau mới so <code>second</code>. Rất tiện khi cần sắp xếp kèm chỉ số gốc: lưu <code>{giá trị, chỉ số}</code>.</p></section><section class="s-sec"><h2>set và map</h2><div class="dt-tbl"><table><thead><tr><th>Cấu trúc</th><th>Lưu</th><th>Thao tác chính (O(log n))</th></tr></thead><tbody><tr><td><code>set&lt;int&gt;</code></td><td>Tập các giá trị <b>không trùng</b>, luôn tăng dần</td><td><code>insert</code>, <code>erase</code>, <code>count</code>, <code>lower_bound</code></td></tr><tr><td><code>multiset&lt;int&gt;</code></td><td>Như set nhưng cho phép trùng</td><td>Như trên; xoá một phần tử: <code>s.erase(s.find(x))</code></td></tr><tr><td><code>map&lt;K,V&gt;</code></td><td>Cặp khoá → giá trị, khoá không trùng, tăng dần</td><td><code>m[k]</code>, <code>count</code>, <code>erase</code>, <code>lower_bound</code></td></tr></tbody></table></div><p>Ví dụ đếm tần suất các số rất lớn (10<sup>18</sup>) mà không mảng nào chứa nổi: <code>map&lt;long long,int&gt; cnt; cnt[x]++;</code>.</p></section><section class="s-sec"><h2>queue, stack, priority_queue</h2><div class="dt-tbl"><table><thead><tr><th>Cấu trúc</th><th>Lấy ra phần tử</th><th>Dùng cho</th></tr></thead><tbody><tr><td><code>stack</code></td><td>Vào sau ra trước</td><td>Ngoặc, khử đệ quy</td></tr><tr><td><code>queue</code></td><td>Vào trước ra trước</td><td>BFS</td></tr><tr><td><code>priority_queue</code></td><td><b>Lớn nhất</b> trước</td><td>Tham lam, Dijkstra</td></tr></tbody></table></div><p>Muốn priority_queue lấy nhỏ nhất trước: <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; pq;</code>.</p></section><section class="s-sec"><h2>Hàm thuật toán hay dùng</h2><p><code>sort</code>, <code>reverse</code>, <code>max_element</code>, <code>min_element</code>, <code>accumulate</code> (tổng, nhớ ghi <code>0LL</code>), <code>count</code>, <code>unique</code> (bỏ trùng liền kề), <code>lower_bound</code>, <code>upper_bound</code>, <code>next_permutation</code> (hoán vị kế tiếp).</p></section><section class="s-sec"><h2>Ví dụ: số lần xuất hiện, in theo thứ tự</h2><p>Code mẫu dưới đọc n số, in các giá trị khác nhau tăng dần kèm số lần xuất hiện, và cho biết giá trị nhỏ nhất ≥ x bằng <code>lower_bound</code> trên set.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

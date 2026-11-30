@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng tiền tố – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Tổng tiền tố: Trả lời mỗi truy vấn tổng đoạn trong O(1), mảng hiệu để cộng cả đoạn, đếm đoạn có tổng K. Bài giảng C++ kèm ví dụ và bài luyện tập...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/tien-to/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tổng tiền tố – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Tổng tiền tố: Trả lời mỗi truy vấn tổng đoạn trong O(1), mảng hiệu để cộng cả đoạn, đếm đoạn có tổng K. Bài giảng C++ kèm ví dụ và bài luyện tập...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/tien-to/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tổng tiền tố – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Tổng tiền tố: Trả lời mỗi truy vấn tổng đoạn trong O(1), mảng hiệu để cộng cả đoạn, đếm đoạn có tổng K. Bài giảng C++ kèm ví dụ và bài luyện tập...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Tổng tiền tố", "item": "https://giasulaptrinh.io.vn/wiki/tien-to/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-tien-to">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Tổng tiền tố</div>
+    <h1 class="s-h1">Tổng tiền tố</h1>
+    <p class="s-lead">Trả lời mỗi truy vấn tổng đoạn trong O(1), mảng hiệu để cộng cả đoạn, đếm đoạn có tổng K</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-tien-to">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Bài toán</h2><p>Cho dãy a<sub>1</sub>..a<sub>n</sub> và q truy vấn, mỗi truy vấn hỏi tổng a<sub>l</sub> + … + a<sub>r</sub>. Cộng trực tiếp mỗi lần mất O(n), tổng O(n·q): với n = q = 10<sup>5</sup> là 10<sup>10</sup>, TLE.</p></section><section class="s-sec"><h2>Ý tưởng</h2><p>Tính trước <b>mảng tổng tiền tố</b> S, với S<sub>i</sub> = a<sub>1</sub> + a<sub>2</sub> + … + a<sub>i</sub> và S<sub>0</sub> = 0:</p><p>S<sub>i</sub> = S<sub>i−1</sub> + a<sub>i</sub></p><p>Tổng đoạn [l, r] là phần còn lại khi lấy tổng tới r bỏ đi tổng tới l − 1:</p><p>a<sub>l</sub> + … + a<sub>r</sub> = S<sub>r</sub> − S<sub>l−1</sub></p><p>Chuẩn bị O(n), mỗi truy vấn O(1).</p><div class="wk-tip"><p>Đánh số mảng từ 1 và đặt S<sub>0</sub> = 0 giúp công thức đúng cả khi l = 1, không cần if.</p></div></section><section class="s-sec"><h2>Ví dụ minh hoạ</h2><div class="dt-tbl"><table><thead><tr><th>i</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>a<sub>i</sub></td><td></td><td>3</td><td>−1</td><td>4</td><td>1</td><td>5</td></tr><tr><td>S<sub>i</sub></td><td>0</td><td>3</td><td>2</td><td>6</td><td>7</td><td>12</td></tr></tbody></table></div><p>Tổng đoạn [2, 4] = S<sub>4</sub> − S<sub>1</sub> = 7 − 3 = 4, đúng bằng −1 + 4 + 1.</p></section><section class="s-sec"><h2>Mảng hiệu: cộng cả đoạn trong O(1)</h2><p>Bài ngược lại: q thao tác "cộng v vào mọi phần tử từ l tới r", hỏi dãy cuối cùng. Dùng <b>mảng hiệu</b> D: thao tác chỉ là <code>D[l] += v; D[r+1] -= v;</code>. Làm xong mọi thao tác, lấy tổng tiền tố của D là ra lượng cộng thêm của từng vị trí. Tổng O(n + q).</p></section><section class="s-sec"><h2>Không chỉ có tổng</h2><p>Tiền tố dùng được cho mọi phép có <b>phép ngược</b>: tổng (ngược là trừ), XOR (ngược là chính nó), đếm số phần tử thoả điều kiện (biến mỗi phần tử thành 0/1 rồi lấy tổng). Không dùng trực tiếp cho min, max được (xem <a href="#w-sparse-table">Sparse table</a>).</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

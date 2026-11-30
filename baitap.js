@@ -93,6 +93,8 @@ function table(all,me){
 }
 async function mountList(box){
   const me=await G.me(),all=items();
+  const qPart=(location.hash||'').split('?')[1];
+  if(qPart){const tp=new URLSearchParams(qPart).get('topic');if(tp){const m=all.find(i=>i.href==='#w-'+tp||i.href==='#luyen-'+tp||i.code.startsWith(tp+'-')||i.topic===tp);if(m){S.src='';S.topic=m.topic;S.page=1}}}
   picking=/\/chon$/.test(location.hash);
   box.innerHTML=shell('bai',`<div class="bt-grid"><div class="bt-main" data-tbl>${table(all,me)}</div>${sidebar(all)}</div><div class="bt-pick" data-pickbar hidden></div>`);poses(box);
   const pbar=box.querySelector('[data-pickbar]');
@@ -161,6 +163,38 @@ const fmtT=t=>new Date(t*1000).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-
 function rankOf(us,all,id){if(!us)return null;const by={};all.forEach(i=>by[i.code]=i);
   const rs=us.map(u=>{let xp=0,ac=0;Object.entries(u.best).forEach(([c,b])=>{const i=by[c];if(!i)return;xp+=xpOf(i,b);if(b>=i.max)ac++});return{id:u.id,xp,ac}}).sort((a,b)=>b.xp-a.xp||b.ac-a.ac);
   const k=rs.findIndex(r=>r.id===id);if(k<0)return{n:rs.length};let rk=k;while(rk>0&&rs[rk-1].xp===rs[k].xp&&rs[rk-1].ac===rs[k].ac)rk--;return{rk:rk+1,n:rs.length}}
+/* ---------- lỗi hay gặp (từ các lần nộp) ---------- */
+const EV=[['WA','Sai kết quả'],['TLE','Quá thời gian'],['RE','Lỗi khi chạy'],['MLE','Quá bộ nhớ'],['CE','Lỗi biên dịch']];
+const CEK={undecl:'dùng biến, hàm chưa khai báo hoặc thiếu <code>#include</code>',syntax:'thiếu dấu <code>;</code>, thiếu hoặc thừa ngoặc',types:'dùng sai kiểu dữ liệu (ví dụ cộng xâu với số)',redef:'khai báo trùng tên hai lần',main:'thiếu hàm <code>main</code>'};
+function errTips(e){const v=e.verdicts,g=e.signals,t=[];
+  if(v.TLE){let x=`Kiểm tra độ phức tạp trước khi code: với <code>n</code> tới 10⁵ thường cần O(n log n) trở xuống, O(n²) sẽ quá thời gian.`;
+    if(g.slow_partial)x+=` Có <b>${g.slow_partial}</b> lần bạn đã ăn subtask nhỏ nhưng quá thời gian ở subtask lớn: cần một thuật toán nhanh hơn chứ không phải sửa lỗi nhỏ. Xem lại bài Độ phức tạp trong Wiki.`;
+    if(g.slow_io)x+=` <b>${g.slow_io}</b> lần dùng <code>cin</code> mà chưa thêm <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code> ở đầu <code>main</code>, dữ liệu lớn sẽ đọc rất chậm.`;
+    t.push([v.TLE,'TLE','Quá thời gian',x])}
+  if(v.WA){let x=`Tự thử các test biên trước khi nộp: <code>n = 1</code>, mọi số bằng nhau, số âm, giá trị lớn nhất. Tổng hoặc tích có thể vượt 2³¹ thì dùng <code>long long</code>.`;
+    if(g.wa_partial)x+=` Có <b>${g.wa_partial}</b> lần đúng subtask nhỏ nhưng sai subtask lớn: hay gặp nhất là tràn số <code>int</code> hoặc mảng khai báo thiếu phần tử.`;
+    t.push([v.WA,'WA','Sai kết quả',x])}
+  if(v.RE)t.push([v.RE,'RE','Lỗi khi chạy','Thường do truy cập mảng ngoài phạm vi (chỉ số âm hoặc vượt kích thước), chia cho 0, hoặc đệ quy quá sâu. Khai báo mảng dư vài phần tử và kiểm tra lại điều kiện vòng lặp.']);
+  if(v.MLE)t.push([v.MLE,'MLE','Quá bộ nhớ','Mảng khai báo quá lớn (ví dụ <code>int a[100000000]</code> đã tốn 400 MB) hoặc <code>vector</code> được thêm phần tử không giới hạn. Tính bộ nhớ: mỗi <code>int</code> 4 byte, mỗi <code>long long</code> 8 byte.']);
+  if(v.CE){const ks=Object.entries(e.ce||{}).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
+    t.push([v.CE,'CE','Lỗi biên dịch',(ks.length?'Hay gặp: '+ks.map(([k,n])=>`${CEK[k]} (${n} lần)`).join('; ')+'. ':'')+'Biên dịch thử trên máy trước khi nộp và đọc dòng <code>error</code> đầu tiên trong thông báo.'])}
+  t.sort((a,b)=>b[0]-a[0]);
+  if(g.first_test)t.push([0,'','Sai ngay test đầu tiên',`<b>${g.first_test}</b> lần nộp sai ngay từ test đầu tiên. Chạy thử các ví dụ trong đề trên máy trước khi nộp sẽ tiết kiệm nhiều lượt.`]);
+  return t.slice(0,4)}
+function errBlock(e,mine,by){
+  const h=`<h2>Lỗi hay gặp</h2>`;
+  if(e===null)return '';
+  if(!e||!e.total)return `<section class="card pf-sec pf-err-sec">${h}<p class="muted">${mine?'Bạn chưa có lần nộp nào đã chấm xong. Nộp bài để xem thống kê lỗi và gợi ý sửa.':'Chưa có lần nộp nào ở các bài công khai.'}</p></section>`;
+  const v=e.verdicts,fail=EV.reduce((s,[k])=>s+(v[k]||0),0),mx=Math.max(1,...EV.map(([k])=>v[k]||0));
+  const bars=EV.filter(([k])=>v[k]).map(([k,n])=>`<div class="pf-ebar"><span class="pf-ebar__l">${G.vBadge?G.vBadge(k):k} ${H(n)}</span><span class="pf-bar__t"><i class="${k}" style="width:${Math.round(v[k]*100/mx)}%"></i></span><span class="pf-bar__n">${v[k]}<small> · ${Math.round(v[k]*100/e.total)}%</small></span></div>`).join('');
+  const tips=mine?errTips(e):[];
+  const hard=(e.hard||[]).filter(x=>by[x.code]);
+  return `<section class="card pf-sec pf-err-sec">${h}
+    <p class="muted">${e.total} lần nộp${mine?'':' ở bài công khai'} · <b style="color:#15803D">${v.AC||0}</b> lần đúng hết · <b style="color:#B91C1C">${fail}</b> lần chưa đúng. Mỗi lần nộp tính theo lỗi của test đầu tiên bị sai.</p>
+    <div class="pf-egrid"><div>${fail?bars:'<p>Chưa có lần nộp nào bị lỗi. Rất tốt!</p>'}</div>
+    ${hard.length?`<div><h3>${mine?'Bài bạn sai nhiều lần nhất':'Bài sai nhiều lần nhất'}</h3><ul class="pf-hard">${hard.map(x=>`<li><a href="#lam/${H(x.code)}">${H(by[x.code].name)}</a><span>${G.vBadge?G.vBadge(x.main):x.main}</span><span class="muted">${x.fails} lần sai${x.ac?' · đã qua':''}</span></li>`).join('')}</ul></div>`:''}</div>
+    ${tips.length?`<h3>Gợi ý cho bạn</h3><ul class="pf-tips">${tips.map(([n,k,l,x])=>`<li><b>${H(l)}${n?` (${n} lần)`:''}.</b> ${x}</li>`).join('')}</ul>`:''}
+  </section>`}
 async function mountProfile(box){
   const h=location.hash.slice(1).split('/')[0],uid=/^u-\d+$/.test(h)?+h.slice(2):null;
   const me=await G.me();let u;
@@ -170,7 +204,7 @@ async function mountProfile(box){
     u={id:me.id,name:me.name,joined:me.joined,best:me.best||{},me:true,username:me.username,credits:me.credits}}
   else{try{u=await api('/api/user/'+uid)}catch(e){box.innerHTML=`<h1>Trang cá nhân</h1><p class="muted">${e.status===404?'Không tìm thấy người dùng này.':'Máy chấm đang cập nhật, bạn quay lại sau ít phút nhé.'}</p>`;return}}
   const all=items(),by={};all.forEach(i=>by[i.code]=i);
-  const [us,subs]=await Promise.all([loadRank(),u.me?api('/api/subs').then(r=>r.subs||[]).catch(()=>[]):Promise.resolve([])]);
+  const [us,subs,errs]=await Promise.all([loadRank(),u.me?api('/api/subs').then(r=>r.subs||[]).catch(()=>[]):Promise.resolve([]),u.errors!==undefined?Promise.resolve(u.errors):api('/api/user/'+u.id).then(r=>r.errors||null).catch(()=>null)]);
   let xp=0;const acL=[],trL=[];Object.entries(u.best).forEach(([c,b])=>{const i=by[c];if(!i)return;xp+=xpOf(i,b);(b>=i.max?acL:trL).push(i)});
   const rk=rankOf(us,all,u.id);
   const ws=String(u.name||'?').trim().split(/\s+/),ini=(ws[ws.length-1]||'?')[0].toUpperCase();
@@ -191,6 +225,7 @@ async function mountProfile(box){
     <p class="muted" style="font-size:14px;margin:8px 0 0">Mỗi bài đúng hết: ★ 10 · ★★ 20 · ★★★ 40 · ★★★★ 80 điểm.</p></section>
    <section class="card pf-sec"><h2>${u.me?'Lần nộp gần đây':'Bài đã đúng hết'}</h2>${u.me?(subs.length?`<ul class="pf-subs">${subs.slice(0,8).map(s=>{const i=by[s.problem],v=G.verdict?G.verdict(s):null;return`<li><a href="#lam/${H(s.problem)}">${H(i?i.name:s.problem)}</a><span>${v&&G.vBadge?G.vBadge(v):'<span class="muted">đang chấm</span>'}</span><span class="pf-sc">${s.status==='done'?s.score+'/'+s.max:''}</span><span class="muted">${fmtT(s.created)}</span></li>`}).join('')}</ul>`:'<p class="muted">Chưa nộp bài nào. <a href="#bai-tap">Chọn bài để làm →</a></p>'):(acL.length?`<div class="pf-chips">${acL.map(chip).join('')}</div>`:'<p class="muted">Chưa có bài nào.</p>')}</section>
   </div>
+  ${errBlock(errs,u.me,by)}
   <section class="pf-topics"><h2>Tiến độ theo chủ đề và đề thi</h2><p class="muted">Xanh: đúng hết · Đỏ: làm dở · Xám: chưa làm. Bấm vào bài để làm.</p>
    <div class="pf-tgrid">${gl.map(g=>{const a=g.list.filter(i=>(u.best[i.code]??-1)>=i.max).length;return`<div class="card pf-t${a===g.list.length?' done':''}"><div class="pf-t__h">${g.href?`<a href="${H(g.href)}">${H(g.name)}</a>`:`<b>${H(g.name)}</b>`}<span>${a}/${g.list.length}</span></div><div class="pf-chips">${g.list.map(chip).join('')}</div></div>`}).join('')}</div></section>`;
   document.title=(u.me?'Trang cá nhân':u.name)+' – GIA SƯ LẬP TRÌNH';

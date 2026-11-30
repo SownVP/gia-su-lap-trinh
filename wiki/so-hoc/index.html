@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Số học – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Số học: Số nguyên tố, sàng Eratosthenes, ước, ƯCLN, BCNN: phần toán xuất hiện trong gần như mọi đề HSG. Bài giảng C++ kèm ví dụ và bài luyện tập...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/so-hoc/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Số học – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Số học: Số nguyên tố, sàng Eratosthenes, ước, ƯCLN, BCNN: phần toán xuất hiện trong gần như mọi đề HSG. Bài giảng C++ kèm ví dụ và bài luyện tập...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/so-hoc/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Số học – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Số học: Số nguyên tố, sàng Eratosthenes, ước, ƯCLN, BCNN: phần toán xuất hiện trong gần như mọi đề HSG. Bài giảng C++ kèm ví dụ và bài luyện tập...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Số học", "item": "https://giasulaptrinh.io.vn/wiki/so-hoc/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-so-hoc">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Số học</div>
+    <h1 class="s-h1">Số học</h1>
+    <p class="s-lead">Số nguyên tố, sàng Eratosthenes, ước, ƯCLN, BCNN: phần toán xuất hiện trong gần như mọi đề HSG</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-so-hoc">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Số nguyên tố</h2><p>Số nguyên tố là số &gt; 1 chỉ có hai ước là 1 và chính nó. Kiểm tra một số n: thử chia cho i từ 2 tới √n, O(√n) (xem bài <a href="#w-vong-lap">Vòng lặp</a>).</p></section><section class="s-sec"><h2>Sàng Eratosthenes: mọi số nguyên tố ≤ N</h2><p>Khi cần biết <b>nhiều</b> số có nguyên tố không, kiểm tra từng số quá chậm. Sàng làm ngược lại: bắt đầu coi mọi số là nguyên tố, với mỗi số nguyên tố p thì <b>gạch bỏ các bội của p</b>. Số nào không bị gạch là nguyên tố.</p><p>Hai tối ưu quan trọng:</p><ul><li>Chỉ cần sàng với p ≤ √N.</li><li>Bắt đầu gạch từ p² (các bội nhỏ hơn đã bị gạch bởi số nguyên tố nhỏ hơn).</li></ul><p>Độ phức tạp O(N log log N), với N = 10<sup>7</sup> chạy khoảng 0,1 giây.</p></section><section class="s-sec"><h2>ƯCLN và BCNN</h2><p><b>Thuật toán Euclid:</b> ƯCLN(a, b) = ƯCLN(b, a mod b), dừng khi b = 0. Chạy O(log min(a, b)). C++17 có sẵn <code>gcd(a, b)</code> và <code>lcm(a, b)</code> trong thư viện <code>&lt;numeric&gt;</code>.</p><p>BCNN(a, b) = a / ƯCLN(a, b) · b. <b>Chia trước rồi nhân</b> để tránh tràn số.</p><p>ƯCLN của cả dãy: gộp dần, g = gcd(g, a<sub>i</sub>).</p></section><section class="s-sec"><h2>Đếm và liệt kê ước</h2><p>Duyệt i từ 1 tới √n, mỗi i chia hết cho ra cặp ước (i, n/i). Một số ≤ 10<sup>9</sup> có tối đa 1344 ước, ≤ 10<sup>18</sup> có tối đa khoảng 10<sup>5</sup> ước.</p></section><section class="s-sec"><h2>Tính chất chia hết hay dùng</h2><div class="dt-tbl"><table><thead><tr><th>Tính chất</th><th>Ứng dụng</th></tr></thead><tbody><tr><td>(a + b) mod m = ((a mod m) + (b mod m)) mod m</td><td>Lấy dư từng bước, không tràn số</td></tr><tr><td>a ⋮ b và a ⋮ c, ƯCLN(b, c) = 1 thì a ⋮ b·c</td><td>Kiểm tra chia hết cho 6 = 2·3, 12 = 4·3</td></tr><tr><td>Số chia hết cho 3 (9) khi tổng chữ số chia hết cho 3 (9)</td><td>Bài số rất lớn cho dạng xâu</td></tr><tr><td>Số ước lẻ khi và chỉ khi là số chính phương</td><td>Bài "bóng đèn bật tắt"</td></tr></tbody></table></div></section><section class="s-sec"><h2>Ví dụ</h2><p>Code mẫu sàng nguyên tố tới 10<sup>7</sup>, sau đó trả lời q câu hỏi "có bao nhiêu số nguyên tố trong [l, r]" bằng tổng tiền tố.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sắp xếp topo – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Sắp xếp topo: Sắp thứ tự các việc có ràng buộc &quot;A trước B&quot;: thuật toán Kahn, phát hiện chu trình, QHĐ trên DAG. Bài giảng C++ kèm ví dụ và bài...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/topo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Sắp xếp topo – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Sắp xếp topo: Sắp thứ tự các việc có ràng buộc &quot;A trước B&quot;: thuật toán Kahn, phát hiện chu trình, QHĐ trên DAG. Bài giảng C++ kèm ví dụ và bài...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/topo/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sắp xếp topo – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Sắp xếp topo: Sắp thứ tự các việc có ràng buộc &quot;A trước B&quot;: thuật toán Kahn, phát hiện chu trình, QHĐ trên DAG. Bài giảng C++ kèm ví dụ và bài...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Sắp xếp topo", "item": "https://giasulaptrinh.io.vn/wiki/topo/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-topo">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Sắp xếp topo</div>
+    <h1 class="s-h1">Sắp xếp topo</h1>
+    <p class="s-lead">Sắp thứ tự các việc có ràng buộc &quot;A trước B&quot;: thuật toán Kahn, phát hiện chu trình, QHĐ trên DAG</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-topo">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Bài toán</h2><p>Có n công việc và các ràng buộc "việc u phải làm trước việc v". Tìm một thứ tự làm mọi việc thoả hết ràng buộc. Ví dụ: môn học tiên quyết, các bước nấu ăn, thứ tự biên dịch các tệp.</p><p>Mô hình: đồ thị <b>có hướng</b>, cạnh u → v nghĩa là u trước v. Thứ tự cần tìm gọi là <b>thứ tự topo</b>: mọi cạnh đều đi từ trái sang phải.</p></section><section class="s-sec"><h2>Khi nào có lời giải?</h2><p>Chỉ khi đồ thị <b>không có chu trình</b> (gọi là DAG). Nếu có chu trình a → b → c → a thì a phải trước chính nó, vô lý.</p></section><section class="s-sec"><h2>Thuật toán Kahn (dùng hàng đợi)</h2><p><b>Bậc vào</b> của v là số cạnh đi vào v, tức số việc phải làm xong trước v.</p><ol><li>Đưa mọi đỉnh có bậc vào 0 vào hàng đợi (làm được ngay).</li><li>Lấy u ra, ghi u vào thứ tự. Với mỗi cạnh u → v, giảm bậc vào của v; nếu về 0 thì đưa v vào hàng đợi.</li><li>Hết hàng đợi: nếu đã ghi đủ n đỉnh thì đó là thứ tự topo; <b>thiếu</b> thì đồ thị có chu trình.</li></ol><p>Độ phức tạp O(n + m).</p></section><section class="s-sec"><h2>Thứ tự topo nhỏ nhất theo từ điển</h2><p>Đề hay yêu cầu "nếu có nhiều thứ tự, in thứ tự nhỏ nhất". Thay <code>queue</code> bằng <b>min-heap</b> (<code>priority_queue</code> với <code>greater</code>): luôn lấy đỉnh số hiệu nhỏ nhất trong các đỉnh làm được. O((n + m) log n).</p></section><section class="s-sec"><h2>Cách bằng DFS</h2><p>DFS, khi một đỉnh <b>thăm xong</b> (mọi đỉnh sau nó đã xong) thì thêm vào danh sách. Đảo ngược danh sách là thứ tự topo.</p></section><section class="s-sec"><h2>Ví dụ</h2><p>Code mẫu in thứ tự topo nhỏ nhất theo từ điển, hoặc IMPOSSIBLE nếu có chu trình.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>

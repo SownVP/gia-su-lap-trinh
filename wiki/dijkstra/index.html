@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đường đi ngắn nhất (Dijkstra) – Wiki C++ | Gia Sư Lập Trình</title>
+<meta name="description" content="Đường đi ngắn nhất (Dijkstra): Đường đi ngắn nhất khi cạnh có độ dài khác nhau: Dijkstra với priority_queue, truy vết, và khi nào phải dùng...">
+<link rel="canonical" href="https://giasulaptrinh.io.vn/wiki/dijkstra/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đường đi ngắn nhất (Dijkstra) – Wiki C++ | Gia Sư Lập Trình">
+<meta property="og:description" content="Đường đi ngắn nhất (Dijkstra): Đường đi ngắn nhất khi cạnh có độ dài khác nhau: Dijkstra với priority_queue, truy vết, và khi nào phải dùng...">
+<meta property="og:url" content="https://giasulaptrinh.io.vn/wiki/dijkstra/">
+<meta property="og:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Đường đi ngắn nhất (Dijkstra) – Wiki C++ | Gia Sư Lập Trình">
+<meta name="twitter:description" content="Đường đi ngắn nhất (Dijkstra): Đường đi ngắn nhất khi cạnh có độ dài khác nhau: Dijkstra với priority_queue, truy vết, và khi nào phải dùng...">
+<meta name="twitter:image" content="https://giasulaptrinh.io.vn/img/og.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/seo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://giasulaptrinh.io.vn/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://giasulaptrinh.io.vn/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Đường đi ngắn nhất (Dijkstra)", "item": "https://giasulaptrinh.io.vn/wiki/dijkstra/"}]}</script>
+</head>
+<body>
+<nav class="s-nav" aria-label="Điều hướng chính">
+  <div class="s-wrap s-nav__in">
+    <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
+    <div class="s-links">
+      <a href="/khoa-hoc/">Khoá học</a>
+      <a href="/wiki/">Wiki</a>
+      <a href="/bai-tap/">Bài tập</a>
+      <a href="/reels/">Reels</a>
+      <a href="/tro-choi/">Trò chơi</a>
+      <a href="/tu-dien/">Từ điển</a>
+      <a href="/hoi-dap/">Hỏi đáp</a>
+      <a class="s-btn" href="/#w-dijkstra">Mở bản tương tác</a>
+    </div>
+  </div>
+</nav>
+<main class="s-main">
+  <div class="s-wrap">
+    <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Đường đi ngắn nhất (Dijkstra)</div>
+    <h1 class="s-h1">Đường đi ngắn nhất (Dijkstra)</h1>
+    <p class="s-lead">Đường đi ngắn nhất khi cạnh có độ dài khác nhau: Dijkstra với priority_queue, truy vết, và khi nào phải dùng Bellman-Ford, Floyd</p>
+    <div class="s-cta">
+      <a class="s-btn" href="/#w-dijkstra">Mở bản tương tác →</a>
+      <a class="s-btn s-btn--ghost" href="/dang-ky/">Đăng ký học</a>
+    </div>
+    <section class="s-sec"><h2>Bài toán</h2><p>Đồ thị có trọng số <b>không âm</b> (độ dài đường, thời gian, chi phí). Tìm đường đi ngắn nhất từ đỉnh s tới mọi đỉnh. BFS không dùng được nữa vì đi ít cạnh chưa chắc ngắn.</p></section><section class="s-sec"><h2>Ý tưởng Dijkstra</h2><p>Giữ <code>d[v]</code> = độ dài đường đi ngắn nhất <b>đã biết</b> từ s tới v (ban đầu d[s] = 0, còn lại ∞). Lặp lại:</p><ol><li>Chọn đỉnh u <b>chưa chốt</b> có d[u] nhỏ nhất, <b>chốt</b> u: d[u] đã là đáp án cuối cùng.</li><li>Với mỗi cạnh (u, v, w): nếu d[u] + w &lt; d[v] thì cập nhật d[v] (gọi là <b>nới lỏng</b> cạnh).</li></ol><p>Vì sao đỉnh có d nhỏ nhất chốt được? Mọi đường khác tới u phải đi qua một đỉnh chưa chốt nào đó, mà các đỉnh này đã có d ≥ d[u], cộng thêm cạnh không âm thì không thể ngắn hơn. Đây là lý do Dijkstra <b>sai khi có cạnh âm</b>.</p></section><section class="s-sec"><h2>Cài đặt với priority_queue</h2><p>Dùng min-heap chứa cặp (d, đỉnh). Mỗi lần lấy cặp nhỏ nhất; nếu nó <b>cũ</b> (d lưu trong heap lớn hơn d[u] hiện tại) thì bỏ qua. Độ phức tạp O((n + m) log n).</p></section><section class="s-sec"><h2>Truy vết đường đi</h2><p>Khi nới lỏng thành công cạnh (u, v), ghi <code>par[v] = u</code>. Đi ngược từ đích theo <code>par</code> tới s, đảo lại là đường đi.</p></section><section class="s-sec"><h2>Ba thuật toán đường đi ngắn nhất</h2><div class="dt-tbl"><table><thead><tr><th>Thuật toán</th><th>Dùng khi</th><th>Độ phức tạp</th></tr></thead><tbody><tr><td>BFS</td><td>Mọi cạnh dài bằng nhau</td><td>O(n + m)</td></tr><tr><td><b>Dijkstra</b></td><td>Cạnh không âm, một nguồn</td><td>O((n + m) log n)</td></tr><tr><td>Bellman-Ford</td><td>Có cạnh âm, phát hiện chu trình âm</td><td>O(n·m)</td></tr><tr><td>Floyd-Warshall</td><td>Mọi cặp đỉnh, n ≤ 400</td><td>O(n³)</td></tr></tbody></table></div></section><section class="s-sec"><h2>Ví dụ</h2><p>Code mẫu đọc đồ thị có hướng, in khoảng cách ngắn nhất từ đỉnh 1 tới đỉnh n và một đường đi ngắn nhất.</p></section>
+  </div>
+</main>
+<footer class="s-foot">
+  <div class="s-wrap s-foot__in">
+    <div><strong>GIA SƯ LẬP TRÌNH</strong> · Email: trinhvanson0807@gmail.com · Zalo: 0889 083 645</div>
+    <div><a href="/">Trang chủ</a> · <a href="/giang-vien/">Giảng viên</a> · <a href="/thong-ke-de-thi/">Thống kê đề thi</a> · <a href="/tao-bai/">Tạo bài</a></div>
+  </div>
+</footer>
+</body>
+</html>
