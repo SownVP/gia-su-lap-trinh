@@ -38,3 +38,12 @@ img{max-width:100%;height:auto}
   .s-main{padding:24px 0 48px}
   .s-links{gap:4px}
 }
+.s-grp{position:relative}
+.s-gbtn{display:inline-flex;align-items:center;gap:4px;background:none;border:0;font:600 14px var(--font);color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.s-gbtn:hover,.s-gbtn[aria-expanded=true]{background:var(--bg-alt);color:var(--accent)}
+.s-grp:has(a[aria-current=page]) .s-gbtn,.s-gbtn.is-on{color:var(--accent);font-weight:700}
+.s-sub{display:none;position:absolute;top:100%;left:0;min-width:210px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:6px;box-shadow:0 10px 25px rgba(15,23,42,.12);flex-direction:column;gap:2px;z-index:20}
+.s-grp.is-open .s-sub,.s-grp:hover .s-sub{display:flex}
+.s-sub a{display:block;padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--text);text-decoration:none}
+.s-sub a:hover{background:var(--bg-alt);color:var(--accent)}
+.s-sub a[aria-current=page]{color:var(--accent);font-weight:700;background:#F0F9FF}

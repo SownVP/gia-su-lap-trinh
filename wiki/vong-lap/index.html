@@ -27,16 +27,36 @@
     <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
     <div class="s-links">
       <a href="/khoa-hoc/">Khoá học</a>
-      <a href="/wiki/">Wiki</a>
-      <a href="/bai-tap/">Bài tập</a>
-      <a href="/reels/">Reels</a>
-      <a href="/tro-choi/">Trò chơi</a>
-      <a href="/tu-dien/">Từ điển</a>
-      <a href="/hoi-dap/">Hỏi đáp</a>
+      <div class="s-grp">
+        <button type="button" class="s-gbtn" aria-expanded="false" aria-controls="s-hoc">Học tập <span aria-hidden="true">▾</span></button>
+        <div class="s-sub" id="s-hoc">
+          <a href="/wiki/" aria-current="page">Wiki</a>
+          <a href="/bai-tap/">Bài tập</a>
+          <a href="/#de-thi">Contest</a>
+          <a href="/#xep-hang">Bảng xếp hạng</a>
+        </div>
+      </div>
+      <div class="s-grp">
+        <button type="button" class="s-gbtn" aria-expanded="false" aria-controls="s-kp">Khám phá <span aria-hidden="true">▾</span></button>
+        <div class="s-sub" id="s-kp">
+          <a href="/reels/">Reels kiến thức</a>
+          <a href="/tro-choi/">Trò chơi</a>
+          <a href="/tu-dien/">Từ điển hàm C++</a>
+          <a href="/thong-ke-de-thi/">Thống kê đề thi</a>
+        </div>
+      </div>
+      <a href="/giang-vien/">Giảng viên</a>
+      <a href="/tao-bai/">Tạo bài</a>
       <a class="s-btn" href="/#w-vong-lap">Mở bản tương tác</a>
     </div>
   </div>
 </nav>
+<script>
+(()=>{const gs=[...document.querySelectorAll('.s-grp')];const set=(g,o)=>{g.classList.toggle('is-open',o);g.querySelector('.s-gbtn')?.setAttribute('aria-expanded',o)};
+gs.forEach(g=>g.querySelector('.s-gbtn')?.addEventListener('click',()=>{const nxt=!g.classList.contains('is-open');gs.forEach(x=>x!==g&&set(x,false));set(g,nxt)}));
+document.addEventListener('click',e=>{if(!e.target.closest('.s-grp'))gs.forEach(g=>set(g,false))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const op=gs.find(g=>g.classList.contains('is-open'));if(op){set(op,false);op.querySelector('.s-gbtn')?.focus()}}});})();
+</script>
 <main class="s-main">
   <div class="s-wrap">
     <div class="s-crumb"><a href="/">Trang chủ</a> / <a href="/wiki/">Wiki</a> / Vòng lặp</div>

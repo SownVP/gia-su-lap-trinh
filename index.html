@@ -50,10 +50,12 @@ p{margin:0}
 .nav__logo{color:var(--text-strong);text-decoration:none;font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .nav__logo img{height:36px;width:36px;border-radius:8px}
 .nav__menu{display:flex;align-items:center;gap:6px}
+.nav__menu a:not(.btn),.nav__gbtn{white-space:nowrap}
 .nav__menu a:not(.btn){color:#475569;text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px}
 .nav__menu a:not(.btn):hover{color:var(--text-strong);background:var(--bg-alt)}
 .nav__menu a[aria-current=page]{color:var(--accent);font-weight:700}
 .nav__menu .btn{margin-left:8px}
+@media(min-width:1181px) and (max-width:1280px){.nav__inner{gap:10px}.nav__menu{gap:2px}.nav__menu a:not(.btn),.nav__gbtn{padding:8px 7px;font-size:14px}.nav__menu .btn{margin-left:4px;padding:0 14px}}
 .nav__toggle{display:none;background:none;border:0;color:var(--text-strong);width:44px;height:44px;cursor:pointer}
 .page{padding:64px 0 88px;min-height:60vh}
 .page--alt{background:var(--bg-alt)}
@@ -243,7 +245,7 @@ form.reg [aria-invalid=true]{border-color:#DC2626!important;background:#FEF2F2}
   <a class="nav__logo" href="#trang-chu"><img src="img/logo.jpg" alt="" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
   <button class="nav__toggle" id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Mở menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="nav__menu" id="menu">
-    <a href="#khoa-hoc">Khoá học</a><div class="nav__grp"><button type="button" class="nav__gbtn" aria-expanded="false" aria-controls="nav-hoc">Học tập<span class="nav__car" aria-hidden="true">▾</span></button><div class="nav__sub" id="nav-hoc"><a href="#wiki"><b>Wiki</b><small>Bài giảng theo chủ đề, có hoạt ảnh</small></a><a href="#bai-tap"><b>Bài tập</b><small>Kho bài chấm tự động, lọc theo độ khó</small></a><a href="#reels"><b>Reels kiến thức</b><small>Lướt nhanh minh hoạ và mẹo C++</small></a><a href="#tro-choi"><b>Trò chơi</b><small>Đoán output, xếp code, robot Bé VOI</small></a><a href="#de-thi"><b>Contest</b><small>Đề thi chính thức và đề luyện tập</small></a><a href="#tu-dien"><b>Từ điển hàm C++</b><small>Tra cứu hàm có sẵn, ví dụ, lỗi hay gặp</small></a><a href="#thong-ke"><b>Thống kê đề thi</b><small>Dạng bài hay ra, nên ôn gì trước</small></a><a href="#xep-hang"><b>Bảng xếp hạng</b><small>Điểm tích luỹ của mọi người</small></a></div></div><a href="#test">Test trình độ</a><a href="#giang-vien">Giảng viên</a>
+    <a href="#khoa-hoc">Khoá học</a><div class="nav__grp"><button type="button" class="nav__gbtn" aria-expanded="false" aria-controls="nav-hoc">Học tập<span class="nav__car" aria-hidden="true">▾</span></button><div class="nav__sub" id="nav-hoc"><a href="#wiki"><b>Wiki</b><small>Bài giảng theo chủ đề, có hoạt ảnh</small></a><a href="#bai-tap"><b>Bài tập</b><small>Kho bài chấm tự động, lọc theo độ khó</small></a><a href="#de-thi"><b>Contest</b><small>Đề thi chính thức và đề luyện tập</small></a><a href="#xep-hang"><b>Bảng xếp hạng</b><small>Điểm tích luỹ của mọi người</small></a></div></div><div class="nav__grp"><button type="button" class="nav__gbtn" aria-expanded="false" aria-controls="nav-khampha">Khám phá<span class="nav__car" aria-hidden="true">▾</span></button><div class="nav__sub" id="nav-khampha"><a href="#reels"><b>Reels kiến thức</b><small>Lướt nhanh minh hoạ và mẹo C++</small></a><a href="#tro-choi"><b>Trò chơi</b><small>Đoán output, xếp code, robot Bé VOI</small></a><a href="#tu-dien"><b>Từ điển hàm C++</b><small>Tra cứu hàm có sẵn, ví dụ, lỗi hay gặp</small></a><a href="#thong-ke"><b>Thống kê đề thi</b><small>Dạng bài hay ra, nên ôn gì trước</small></a></div></div><a href="#test">Test trình độ</a><a href="#giang-vien">Giảng viên</a>
     <a class="nav__acc" id="nav-acc" href="#ho-so" data-acc>Đăng nhập</a>
     <a class="btn btn--primary btn--sm" href="#dang-ky" title="Đăng ký học với gia sư">Đăng ký học</a>
   </div>
@@ -557,7 +559,7 @@ function route(){
   const home=r==='khoa-hoc';
   app.innerHTML=lam?lamView(lam):kt?contestView(ktSet(kt)):lw?contestView(wkSet(lw)):ex?examView(ex):wk?wikiView(wk):c?courseView(c):home?V['trang-chu']():(V[r]||(/^u-\d+$/.test(r)?V['ho-so']:V['trang-chu']))();
   document.body.classList.toggle('is-immersive',r==='reels'||r==='tro-choi');
-  const navKey=r==='xep-hang'||r==='thong-ke'||r==='tu-dien'||r==='reels'||r==='tro-choi'?'bai-tap':kt||(lam&&lam.startsWith('test-'))?'test':ex||lw||lam?'de-thi':wk?'wiki':c||home?'khoa-hoc':(V[r]?r:'trang-chu');
+  const navKey=r==='xep-hang'||r==='thong-ke'||r==='tu-dien'||r==='reels'||r==='tro-choi'?r:kt||(lam&&lam.startsWith('test-'))?'test':ex||lw||lam?'de-thi':wk?'wiki':c||home?'khoa-hoc':(V[r]?r:'trang-chu');
   document.querySelectorAll('.nav__menu a:not(.btn)').forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.title=(r==='reels'?'Reels kiến thức – ':r==='tro-choi'?'Trò chơi – ':r==='thong-ke'?'Thống kê đề thi – ':lam?'Làm bài – ':kt?ktSet(kt).title+' – ':lw?lw.t+' – Contest – ':ex?ex.title+' – Contest – ':wk?wk.t+' – Wiki – ':c?c.title+' – ':'')+'GIA SƯ LẬP TRÌNH';
   if(home)alignTo('sec-khoa-hoc');else if(sub&&document.getElementById('s-'+sub))alignTo('s-'+sub);else{alignTok++;window.scrollTo({top:0,behavior:'instant'})}

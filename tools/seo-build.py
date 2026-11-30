@@ -74,6 +74,10 @@ def render_page(rel_url, title, desc, h1, lead, interactive_hash, body_html, cru
     for obj in (ld_objs or []):
         ld_scripts += f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>\n'
 
+    def nav_lnk(href, label):
+        cur = ' aria-current="page"' if rel_url == href or (href == "/wiki/" and rel_url.startswith("/wiki/")) else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+
     return f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -101,17 +105,37 @@ def render_page(rel_url, title, desc, h1, lead, interactive_hash, body_html, cru
   <div class="s-wrap s-nav__in">
     <a class="s-brand" href="/"><img src="/img/logo.jpg" alt="Logo Gia Sư Lập Trình" width="36" height="36">GIA SƯ LẬP TRÌNH</a>
     <div class="s-links">
-      <a href="/khoa-hoc/">Khoá học</a>
-      <a href="/wiki/">Wiki</a>
-      <a href="/bai-tap/">Bài tập</a>
-      <a href="/reels/">Reels</a>
-      <a href="/tro-choi/">Trò chơi</a>
-      <a href="/tu-dien/">Từ điển</a>
-      <a href="/hoi-dap/">Hỏi đáp</a>
+      {nav_lnk("/khoa-hoc/", "Khoá học")}
+      <div class="s-grp">
+        <button type="button" class="s-gbtn" aria-expanded="false" aria-controls="s-hoc">Học tập <span aria-hidden="true">▾</span></button>
+        <div class="s-sub" id="s-hoc">
+          {nav_lnk("/wiki/", "Wiki")}
+          {nav_lnk("/bai-tap/", "Bài tập")}
+          <a href="/#de-thi">Contest</a>
+          <a href="/#xep-hang">Bảng xếp hạng</a>
+        </div>
+      </div>
+      <div class="s-grp">
+        <button type="button" class="s-gbtn" aria-expanded="false" aria-controls="s-kp">Khám phá <span aria-hidden="true">▾</span></button>
+        <div class="s-sub" id="s-kp">
+          {nav_lnk("/reels/", "Reels kiến thức")}
+          {nav_lnk("/tro-choi/", "Trò chơi")}
+          {nav_lnk("/tu-dien/", "Từ điển hàm C++")}
+          {nav_lnk("/thong-ke-de-thi/", "Thống kê đề thi")}
+        </div>
+      </div>
+      {nav_lnk("/giang-vien/", "Giảng viên")}
+      {nav_lnk("/tao-bai/", "Tạo bài")}
       <a class="s-btn" href="/{e(interactive_hash)}">Mở bản tương tác</a>
     </div>
   </div>
 </nav>
+<script>
+(()=>{{const gs=[...document.querySelectorAll('.s-grp')];const set=(g,o)=>{{g.classList.toggle('is-open',o);g.querySelector('.s-gbtn')?.setAttribute('aria-expanded',o)}};
+gs.forEach(g=>g.querySelector('.s-gbtn')?.addEventListener('click',()=>{{const nxt=!g.classList.contains('is-open');gs.forEach(x=>x!==g&&set(x,false));set(g,nxt)}}));
+document.addEventListener('click',e=>{{if(!e.target.closest('.s-grp'))gs.forEach(g=>set(g,false))}});
+document.addEventListener('keydown',e=>{{if(e.key==='Escape'){{const op=gs.find(g=>g.classList.contains('is-open'));if(op){{set(op,false);op.querySelector('.s-gbtn')?.focus()}}}}}});}})();
+</script>
 <main class="s-main">
   <div class="s-wrap">
     {f'<div class="s-crumb">{crumb_html}</div>' if crumb_html else ''}
