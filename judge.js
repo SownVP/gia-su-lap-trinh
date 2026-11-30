@@ -152,7 +152,7 @@ function authForm(done){
      <label for="jdg-name">Họ và tên</label><input id="jdg-name" autocomplete="name" maxlength="60">
      <label for="jdg-em">Email</label><input id="jdg-em" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ban@gmail.com">
      <label for="jdg-pw">Mật khẩu</label><input id="jdg-pw" type="password" autocomplete="new-password" minlength="6">
-     <p class="jdg-muted" style="margin:4px 0 0">Ít nhất 6 ký tự. Mã xác nhận sẽ được gửi tới email của bạn.</p>
+     <p class="jdg-muted" style="margin:4px 0 0">Ít nhất 6 ký tự. Mã xác nhận sẽ được gửi tới email của bạn (có thể nằm trong mục <b>Thư rác/Spam</b>).</p>
      <div class="jdg-row"><button class="jdg-btn" type="submit">Gửi mã xác nhận</button></div><p class="jdg-err" role="alert"></p></form>`,
      async f=>{const r=await api('/api/register',{name:v(f,'jdg-name'),email:v(f,'jdg-em'),password:v(f,'jdg-pw')});codeStep(r.email,'verify')});
     bindTabs();
@@ -173,13 +173,13 @@ function authForm(done){
     body.querySelector('#jdg-back').onclick=e=>{e.preventDefault();login()};
   }
   function codeStep(em,kind){
-    form(`<p>Trung tâm đã gửi <b>mã 6 số</b> tới <b>${H(em)}</b>. Mở hộp thư (xem cả mục Spam/Quảng cáo) và nhập mã vào đây. Mã có hiệu lực 15 phút.</p><form class="jdg-f" novalidate>
+    form(`<p>Trung tâm đã gửi <b>mã 6 số</b> tới <b>${H(em)}</b>. Mở hộp thư và nhập mã vào đây. Mã có hiệu lực 15 phút.</p><p role="note" style="margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#FFF7ED;color:#9A3412;border:1px solid #FED7AA;font-size:14px">⚠️ <b>Không thấy email?</b> Hãy kiểm tra mục <b>Thư rác / Spam</b> và tab <b>Quảng cáo</b> trong Gmail. Thấy thư ở đó thì bấm <b>"Báo cáo không phải thư rác"</b> để các thư sau vào hộp thư chính.</p><form class="jdg-f" novalidate>
      <label for="jdg-code">Mã xác nhận</label><input id="jdg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="max-width:200px;font-size:22px;letter-spacing:6px">
      ${kind==='reset'?'<label for="jdg-pw">Mật khẩu mới</label><input id="jdg-pw" type="password" autocomplete="new-password" minlength="6">':''}
      <div class="jdg-row"><button class="jdg-btn" type="submit">${kind==='reset'?'Đặt mật khẩu mới':'Xác nhận'}</button><button class="btn btn--ghost btn--sm" type="button" id="jdg-rs">Gửi lại mã</button></div>
      <p class="jdg-err" role="alert"></p><p class="jdg-muted" id="jdg-rsm"></p></form>`,
      async f=>finish(await api(kind==='reset'?'/api/reset':'/api/verify',{email:em,code:v(f,'jdg-code'),...(kind==='reset'?{password:v(f,'jdg-pw')}:{})})));
-    body.querySelector('#jdg-rs').onclick=async()=>{const m=body.querySelector('#jdg-rsm');try{await api('/api/resend',{email:em,kind});m.textContent='Đã gửi mã mới.'}catch(x){m.textContent=x.message}};
+    body.querySelector('#jdg-rs').onclick=async()=>{const m=body.querySelector('#jdg-rsm');try{await api('/api/resend',{email:em,kind});m.textContent='Đã gửi mã mới. Nhớ xem cả mục Thư rác/Spam.'}catch(x){m.textContent=x.message}};
     body.querySelector('#jdg-code').focus();
   }
   register();
